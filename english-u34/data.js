@@ -18,11 +18,11 @@
    - u4l1-6 goes home at five〔p.m. 推定〕
    - u4l1-7 has dinner at six thirty〔圈選 have dinner，推定〕
    - u4l1-8 goes to bed at nine thirty〔圈選 go to bed，推定〕
-   - wk2-2 She is riding a bike〔推定：課本沒有 is + V-ing 整句，針對期中 rides / riding〕
-   - wk2-4 He is playing basketball〔推定，同上〕
+   - wk2-2 She is watching TV〔推定：課本沒有 is + V-ing 整句，針對期中 -s / -ing〕
+   - wk2-4 He is listening to music〔推定，同上〕
    - wk2-8 Jim is doing his homework〔推定，同上〕
    - wk3-1 Bella plays basketball → F〔習 p.24 名單推定〕
-   - wk3-2 Bella plays baseball → T〔習 p.24 名單推定〕
+   - wk3-2 Connie rides a bike → T〔習 p.24 名單推定〕
    - wk3-3 圖表一共 22 人 → T〔依名單加總，解答未印，推定〕
    - wk4-1 Lucas：No, he doesn't. He watches TV.〔習 p.24，人稱 he 依內容包推定〕
    - wk4-2 Bella：Yes, she does.〔習 p.24，人稱 she 依內容包推定〕
@@ -112,9 +112,9 @@
             q('u3l2-3', '選出正確的字。', 'My sister ___ English in her free time.', ['studies', 'studys', 'study'], '子音 + y 要去 y 加 -ies：study → studies。〔課 p.47〕'),
             q('u3l2-4', '選出正確的字。', 'She ___ jogging in her free time.', ['goes', 'go', 'going'], 'go 的第三人稱是 goes。〔課 p.47〕'),
             q('u3l2-5', 'I 的所有格是哪一個？', 'I go jogging in ___ free time.', ['my', 'his', 'their'], 'I → my。I go jogging in my free time.〔課 p.44〕'),
-            q('u3l2-6', 'you 的所有格是哪一個？', 'What do you do in ___ free time?', ['your', 'my', 'their'], 'you → your。〔課 p.44〕'),
+            q('u3l2-6', 'you 的所有格是哪一個？', 'Do you watch TV in ___ free time?', ['your', 'my', 'their'], 'you → your。Do you watch TV in your free time?〔課 p.44 句型改寫〕'),
             q('u3l2-7', 'he 的所有格是哪一個？', 'He listens to music in ___ free time.', ['his', 'her', 'their'], 'he → his。He listens to music in his free time.〔課 p.47〕'),
-            q('u3l2-8', 'she 的所有格是哪一個？', 'What does she do in ___ free time?', ['her', 'his', 'their'], 'she → her。What does she do in her free time?〔課 p.44〕'),
+            q('u3l2-8', 'she 的所有格是哪一個？', 'She plays the piano in ___ free time.', ['her', 'his', 'their'], 'she → her。She plays the piano in her free time.〔課 p.44、p.47 句型改寫〕'),
             q('u3l2-9', 'we 的所有格是哪一個？', 'We watch TV in ___ free time.', ['our', 'their', 'my'], 'we → our。習作格子是 in our free time。〔習 p.21、課 p.44〕'),
             q('u3l2-10', 'they 的所有格是哪一個？', 'They play basketball in ___ free time.', ['their', 'his', 'her'], 'they → their。〔課 p.44、p.47〕')
           ],
@@ -148,7 +148,7 @@
             spell('u3l4-2', '打籃球的那個字。', '🏀', 'basketball', ['i', 'o', 'r'], 'play basketball。中間有 ket，有兩個 l。〔課 p.44〕'),
             spell('u3l4-3', '上網的那個字。字首要大寫。', '💻', 'Internet', ['a', 'o', 'i'], 'surf the Internet。字首 I 要大寫，中間有兩個 e。〔課 p.44〕'),
             sentence('u3l4-4', '把字卡排成問句。', '你空閒的時候會做什麼？', ['What', 'do', 'you', 'do', 'in', 'your', 'free', 'time', '?'], ['does', 'is'], null, 'What do you do in your free time?〔課 p.44〕'),
-            sentence('u3l4-5', '把字卡排成一句話。', '她空閒時會看電視。', ['She', 'watches', 'TV', 'in', 'her', 'free', 'time', '.'], ['watch', 'does', 'is'], null, 'She watches TV in her free time.〔課 p.44〕'),
+            sentence('u3l4-5', '把字卡排成一句話。', 'Rocky 會打棒球。', ['Rocky', 'plays', 'baseball', '.'], ['play', 'does', 'is'], null, 'Rocky plays baseball. 一個人用 plays。〔課 p.52〕'),
             sentence('u3l4-6', '用完整的句子回答。', 'Mozart 空閒時會寫曲子嗎？', ['Yes,', 'he', 'does', '.'], ['is', 'do', "doesn't"], null, 'He writes music in his free time. 所以是 Yes, he does.〔課 p.42、習 p.24〕')
           ],
           recap: '拼的時候看中間有沒有漏字母。問句的第一個字要大寫，最後要有 ? 或 .。'
@@ -218,8 +218,8 @@
             listen('u4l3-3', '聽單字，圈出發音組合。', 'sh __ t', 'shout', ['ou', 'ow'], 'shout 的 ou。〔課 p.62〕'),
             listen('u4l3-4', '聽單字，圈出發音組合。', 'cl __ n', 'clown', ['ow', 'ou'], 'clown 的 ow。〔課 p.62〕'),
             listen('u4l3-5', '聽單字，圈出發音組合。', 'cl __ d', 'cloud', ['ou', 'ow'], 'cloud 的 ou。〔課 p.62〕'),
-            clockQ('u4l3-6', 'six thirty', [[6, 30], [6, 0], [7, 30]], 'six thirty 是 6 點 30 分。〔課 p.58〕'),
-            clockQ('u4l3-7', "eight o'clock", [[8, 0], [8, 15], [9, 0]], "eight o'clock 是 8 點整。〔課 p.54〕"),
+            clockQ('u4l3-6', 'seven twenty', [[7, 20], [7, 30], [2, 20]], 'seven twenty 是 7 點 20 分。〔習 p.30〕'),
+            clockQ('u4l3-7', 'nine thirty', [[9, 30], [9, 0], [10, 30]], 'nine thirty 是 9 點 30 分。〔課 p.58〕'),
             clockQ('u4l3-8', 'four thirty', [[4, 30], [4, 20], [5, 0]], 'four thirty 是 4 點 30 分。Eva takes a shower at four thirty.〔習 p.30〕')
           ],
           recap: 'ou：house, shout, cloud。ow：owl, clown。聽到時間就點對的時鐘。'
@@ -243,9 +243,9 @@
               why: 'He gets up at six thirty. 這句是對的。〔習 p.30〕'
             },
             {
-              id: 'u4l4-3', factKey: 'u4l4-3', q: '這句對不對？', stem: 'Eva gets up at six thirty.',
-              opts: ['F', 'T'], passage: JIM,
-              why: 'six thirty 是 Jim。Eva gets up at seven twenty。〔習 p.30〕'
+              id: 'u4l4-3', factKey: 'u4l4-3', q: '這句對不對？', stem: 'They watch TV after dinner.',
+              opts: ['T', 'F'], passage: JIM,
+              why: 'Jim and Eva have dinner with their mom and dad. After that, they watch TV. 這句是對的。〔習 p.30〕'
             },
             {
               id: 'u4l4-4', factKey: 'u4l4-4', q: '這句對不對？看清楚是 baseball 還是 basketball。', stem: 'Jim plays baseball at five.',
@@ -278,7 +278,7 @@
             spell('wk1-2', '腳踏車的那個字。字尾有 e。', '🚲', 'bike', ['a', 'o', 'r'], 'ride a bike。字尾 e 不要漏。〔課 p.44〕'),
             spell('wk1-3', '回家：go 後面的那個字。', '🏠', 'home', ['a', 'i', 'u'], 'go home。字尾 e 不要漏。〔課 p.58〕'),
             spell('wk1-4', '房子。發音是 ou。', '🏡', 'house', ['i', 'a', 'n'], 'house。中間是 ou，字尾有 e。〔課 p.62〕'),
-            spell('wk1-5', '洗澡：___ a shower 的第一個字。', '🚿', 'take', ['i', 'o', 'h'], 'take a shower。字尾 e 不要漏。〔課 p.58〕'),
+            spell('wk1-5', '「洗澡」這個片語的第一個字（動詞）。', '🚿', 'take', ['i', 'o', 'h'], 'take a shower。字尾 e 不要漏。〔課 p.58〕'),
             spell('wk1-6', '寫功課的那個字。', '✏️', 'homework', ['i', 'a', 'u'], 'do my homework。中間有 e，不要漏。〔課 p.58〕'),
             spell('wk1-7', '淋浴的那個字。', '🚿', 'shower', ['u', 'i', 'a'], 'take a shower。shower 是 ow。〔課 p.58、p.62〕'),
             spell('wk1-8', '澳洲。信箱上的國家，中間不要漏字母。', '🇦🇺', 'Australia', ['e', 'o', 'n'], 'Australia。中間是 ralia，不要漏 r。〔課 p.56〕')
@@ -293,12 +293,12 @@
           name: '動詞形式大對決',
           questions: [
             q('wk2-1', '沒有 is。選動詞的形。', 'She ___ a bike in her free time.', ['rides', 'riding', 'ride'], '沒有 is，第三人稱加 -s：rides。〔課 p.47〕'),
-            q('wk2-2', '句子裡有 is。選動詞的形。', 'She is ___ a bike.', ['riding', 'rides', 'ride'], '有 is，動詞用 -ing：is riding。這句是和 -s 對比的加強題。', true),
+            q('wk2-2', '句子裡有 is。選動詞的形。', 'She is ___ TV.', ['watching', 'watches', 'watch'], '有 is，動詞用 -ing：is watching。這句是和 -s 對比的加強題。', true),
             q('wk2-3', '沒有 is。選動詞的形。', 'He ___ basketball in his free time.', ['plays', 'playing', 'play'], '沒有 is，用 plays。〔課 p.47〕'),
-            q('wk2-4', '句子裡有 is。選動詞的形。', 'He is ___ basketball.', ['playing', 'plays', 'play'], '有 is，用 playing：is playing。這句是對比加強題。', true),
+            q('wk2-4', '句子裡有 is。選動詞的形。', 'He is ___ to music.', ['listening', 'listens', 'listen'], '有 is，用 listening：is listening。這句是對比加強題。', true),
             q('wk2-5', '選出正確的字。', 'Joy ___ up at eight o\'clock.', ['gets', 'getting', 'get'], 'get → gets。I get up at eight o\'clock. 她就是 gets。〔課 p.54、p.58〕'),
             q('wk2-6', '選出正確的字。', 'He ___ music in his free time.', ['writes', 'writing', 'write'], 'He writes music in his free time.〔課 p.42〕'),
-            q('wk2-7', '選出正確的字。', 'Eva ___ a shower at four thirty.', ['takes', 'taking', 'take'], 'take → takes。Eva takes a shower at four thirty.〔習 p.30〕'),
+            q('wk2-7', '選出正確的字。', 'Eva ___ dinner with her mom and dad.', ['has', 'having', 'have'], 'have → has。Eva 一個人就用 has。〔課 p.58、習 p.30〕'),
             q('wk2-8', '句子裡有 is。選動詞的形。', 'Jim is ___ his homework.', ['doing', 'does', 'do'], '有 is，用 doing：is doing。平常說 He does his homework. 這句是對比加強題。', true)
           ],
           recap: '沒有 be 動詞：he/she 用 -s。有 is / am / are：動詞用 -ing。does 和 is doing 不一樣。'
@@ -312,11 +312,11 @@
           time: 150,
           questions: [
             tf('wk3-1', '看圖表。這句對不對？', 'Bella plays basketball.', false, 'Bella 在 play baseball 那一列，不是 basketball。〔習 p.24〕', CHART, true),
-            tf('wk3-2', '看圖表。這句對不對？', 'Bella plays baseball.', true, 'play baseball：Mario, Jack, Leo, Bella, Wilson。〔習 p.24〕', CHART, true),
+            tf('wk3-2', '看圖表。這句對不對？', 'Connie rides a bike.', true, 'ride a bike 那一列只有 Connie。〔習 p.24〕', CHART, true),
             tf('wk3-3', '把每一列的人數加一加。這句對不對？', 'There are 22 people in the chart.', true, '3+6+4+1+2+1+5=22。每一列都要算。〔習 p.24〕', CHART, true),
             tf('wk3-4', '習作的句子是 Joe and I。這句對不對？', 'Joe and I are one person.', false, 'Joe and I 是兩個人。I 也要算進去。〔習 p.21〕'),
-            tf('wk3-5', '看文章。這句對不對？', 'Jim gets up at seven twenty.', false, 'seven twenty 是 Eva。Jim gets up at six thirty。〔習 p.30〕', JIM),
-            tf('wk3-6', '看文章。這句對不對？', 'Eva gets up at seven twenty.', true, 'Eva gets up at seven twenty. 文章裡有寫。〔習 p.30〕', JIM),
+            tf('wk3-5', '看文章。這句對不對？', "Jim and Eva go to school at seven o'clock.", false, 'They go to school at seven thirty. 不是七點整。〔習 p.30〕', JIM),
+            tf('wk3-6', '看文章。這句對不對？', "Jim and Eva have lunch together at twelve o'clock.", true, "Then, they have lunch together at twelve o'clock. 文章裡有寫。〔習 p.30〕", JIM),
             tf('wk3-7', '看文章。這句對不對？', 'Jim plays basketball at five.', true, 'Then, he plays basketball at five.〔習 p.30〕', JIM),
             tf('wk3-8', '把吃飯的人都數一數。這句對不對？', 'There are 3 people at dinner.', false, 'Jim, Eva, mom, and dad，一共 4 個人。〔習 p.30〕', JIM)
           ],
