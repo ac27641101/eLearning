@@ -10,7 +10,8 @@ const FILES = [
   'social-g5/data.js',
   'science-ch3/data.js',
   'science-ch4/data.js',
-  'english-u34/data.js'
+  'english-u34/data.js',
+  'chinese-exam/data.js'
 ];
 
 function loadUnits(file, root) {

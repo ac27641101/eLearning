@@ -28,6 +28,13 @@
       desc: '第十課到第十二課'
     },
     {
+      subject: 'chinese',
+      href: 'chinese-exam/',
+      icon: '📝',
+      title: '第參、肆單元\n・段考模擬考',
+      desc: '第七課到第十二課・他校段考題改寫'
+    },
+    {
       subject: 'math',
       href: 'math-u6/',
       icon: '➗',

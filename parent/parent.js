@@ -29,6 +29,14 @@
             { id: 'ch11', name: '第十一課 你一定會聽見的' },
             { id: 'ch12', name: '第十二課 藍色連身裙' }
           ]
+        },
+        {
+          chapter: 'chinese-exam',
+          name: '第參、肆單元・段考模擬考',
+          units: [
+            { id: 'mock1', name: '模擬考一' },
+            { id: 'mock2', name: '模擬考二' }
+          ]
         }
       ]
     },
@@ -153,7 +161,8 @@
             { id: 'u3', name: 'Free Time 休閒活動' },
             { id: 'u4', name: 'Daily Routines 作息時間' },
             { id: 'weak', name: '弱點加強' },
-            { id: 'exam', name: '模擬考', exam: true }
+            { id: 'exam', name: '模擬考', exam: true },
+            { id: 'exam2', name: '模擬考二・各校考題' }
           ]
         }
       ]
