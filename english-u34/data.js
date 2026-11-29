@@ -507,3 +507,621 @@
     };
   }
 })();
+
+/* 模擬考二：改寫自其他學校 Unit 3–4 考卷的筆試題，只收答案確定的題目，不含聽力和口說。
+   一般小單元的計分（30 題、1 題 1 顆星），不寫考卷分數；原本的「模擬考」完全不動。 */
+window.UNITS.push({
+ "id": "exam2",
+ "icon": "🏫",
+ "tag": "模擬考二",
+ "name": "模擬考二・各校考題",
+ "lessons": [
+  "選擇題",
+  "看圖和時鐘",
+  "閱讀和重組"
+ ],
+ "desc": "改寫自其他學校 Unit 3–4 考卷的筆試題。沒有聽力。答對 1 題 1 顆星，一共 30 題。",
+ "levels": [
+  {
+   "id": "x2l1",
+   "kind": "hand",
+   "type": "quiz",
+   "icon": "✏️",
+   "name": "選出對的答案",
+   "recap": "先看清楚問句在問什麼：What 問做什麼，What time 問幾點。No, she doesn't. 後面要補上她真正做的事。",
+   "questions": [
+    {
+     "id": "x2l1-1",
+     "factKey": "x2l1-1",
+     "qtype": "choice",
+     "q": "選出最合理的答案。",
+     "stem": "Tina likes to ___ in the ___ on weekends.",
+     "opts": [
+      "swim / gym",
+      "sing / library",
+      "drive / hospital"
+     ],
+     "why": "在 gym 可以 swim。library 要安靜，不能唱歌；小孩也不能開車。",
+     "infer": false
+    },
+    {
+     "id": "x2l1-2",
+     "factKey": "x2l1-2",
+     "qtype": "choice",
+     "q": "選出正確的回答。",
+     "stem": "A: What does Kevin do in his free time?  B: ___",
+     "opts": [
+      "He goes jogging in his free time.",
+      "He goes shopping with his mom on weekends.",
+      "I go shopping in my free time."
+     ],
+     "why": "問 Kevin（he）的 free time，要用 He … in his free time 回答。",
+     "infer": false
+    },
+    {
+     "id": "x2l1-3",
+     "factKey": "x2l1-3",
+     "qtype": "choice",
+     "q": "選出正確的字。",
+     "stem": "A: ___ do you do your homework?  B: I do ___ homework at 8:30.",
+     "opts": [
+      "What time / my",
+      "What sport / your",
+      "What / my"
+     ],
+     "why": "回答是 at 8:30，所以問 What time；I 的所有格是 my。",
+     "infer": false
+    },
+    {
+     "id": "x2l1-4",
+     "factKey": "x2l1-4",
+     "qtype": "choice",
+     "q": "選出最合理的答案。",
+     "stem": "A: What time does she ___?  B: At 6:30. She likes to sing in the bathroom.",
+     "opts": [
+      "take a shower",
+      "get up",
+      "do her homework",
+      "have dinner"
+     ],
+     "why": "在浴室唱歌，最可能是在洗澡：take a shower。",
+     "infer": false
+    },
+    {
+     "id": "x2l1-5",
+     "factKey": "x2l1-5",
+     "qtype": "choice",
+     "q": "選出正確的字。",
+     "stem": "Can I be ___ elf, too?",
+     "opts": [
+      "an",
+      "a",
+      "the"
+     ],
+     "why": "elf 開頭是母音 e，要用 an。Can I be an elf, too?",
+     "infer": false
+    },
+    {
+     "id": "x2l1-6",
+     "factKey": "x2l1-6",
+     "qtype": "choice",
+     "q": "選出正確的字。",
+     "stem": "A: What do you and your brother do on weekends?  B: ___ go hiking.",
+     "opts": [
+      "We",
+      "They",
+      "You",
+      "He"
+     ],
+     "why": "問 you and your brother，回答自己和哥哥兩個人，要用 We。",
+     "infer": false
+    },
+    {
+     "id": "x2l1-7",
+     "factKey": "x2l1-7",
+     "qtype": "choice",
+     "q": "選出最合理的答案。",
+     "stem": "A: Does Peppa listen to music on weekends?  B: No, she doesn't. ___",
+     "opts": [
+      "She studies English.",
+      "She like bananas.",
+      "She is from Japan now."
+     ],
+     "why": "No, she doesn't. 後面要說她週末真正做的事。She like 少了 s。",
+     "infer": false
+    },
+    {
+     "id": "x2l1-8",
+     "factKey": "x2l1-8",
+     "qtype": "choice",
+     "q": "選出最合理的答案。",
+     "stem": "My legs hurt. I can't ___, but I can play the piano.",
+     "opts": [
+      "ride a bike",
+      "study English",
+      "listen to music",
+      "read books"
+     ],
+     "why": "腳痛不能做要用腳的事：ride a bike。",
+     "infer": false
+    }
+   ]
+  },
+  {
+   "id": "x2l2",
+   "kind": "idea",
+   "type": "quiz",
+   "icon": "🕒",
+   "name": "看圖和時鐘",
+   "recap": "時鐘先看短針是幾點，再看長針是幾分。看表格時，找到那一列的時間再回答。",
+   "questions": [
+    {
+     "id": "x2l2-1",
+     "factKey": "x2l2-1",
+     "qtype": "choice",
+     "q": "選出最合理的答案。",
+     "stem": "A: What does David do in his free time?  B: He ___ in his free time. There are many games on it.",
+     "opts": [
+      "surfs the Internet",
+      "rides a bike in the park",
+      "plays baseball",
+      "goes jogging"
+     ],
+     "why": "上面有很多遊戲的，是網路：surfs the Internet。",
+     "infer": false
+    },
+    {
+     "id": "x2l2-2",
+     "factKey": "x2l2-2",
+     "qtype": "choice",
+     "q": "看圖，選出正確的句子。",
+     "stem": "",
+     "opts": [
+      "I go to school at six.",
+      "I go to school at seven.",
+      "I play baseball at six.",
+      "I go to school by car."
+     ],
+     "why": "時鐘是 6:00，背著書包走路去上學。",
+     "infer": false,
+     "art": "🕕🎒"
+    },
+    {
+     "id": "x2l2-3",
+     "factKey": "x2l2-3",
+     "qtype": "choice",
+     "q": "看圖，選出正確的句子。",
+     "stem": "",
+     "opts": [
+      "He plays baseball at four thirty.",
+      "He plays basketball at four thirty.",
+      "He rides a bike at four thirty.",
+      "He plays baseball at four."
+     ],
+     "why": "時鐘是 4:30，圖是棒球：plays baseball，不是 basketball。",
+     "infer": false,
+     "art": "🕟⚾"
+    },
+    {
+     "id": "x2l2-4",
+     "factKey": "x2l2-4",
+     "qtype": "choice",
+     "q": "看圖，選出正確的句子。",
+     "stem": "",
+     "opts": [
+      "She watches TV at eight.",
+      "She gets up at eight.",
+      "She goes home on foot.",
+      "She listens to music at eight."
+     ],
+     "why": "時鐘是 8:00，圖是電視：She watches TV at eight.",
+     "infer": false,
+     "art": "🕗📺"
+    },
+    {
+     "id": "x2l2-5",
+     "factKey": "x2l2-5",
+     "qtype": "choice",
+     "q": "點出對的時鐘。",
+     "stem": "He goes to bed at nine thirty.",
+     "clocks": [
+      [
+       9,
+       30
+      ],
+      [
+       10,
+       30
+      ],
+      [
+       6,
+       45
+      ],
+      [
+       3,
+       45
+      ]
+     ],
+     "why": "nine thirty 是 9 點 30 分：短針在 9 和 10 中間，長針指 6。",
+     "infer": false
+    },
+    {
+     "id": "x2l2-6",
+     "factKey": "x2l2-6",
+     "qtype": "choice",
+     "q": "點出對的時鐘。",
+     "stem": "He plays basketball at four fifty.",
+     "clocks": [
+      [
+       4,
+       50
+      ],
+      [
+       4,
+       15
+      ],
+      [
+       5,
+       20
+      ],
+      [
+       10,
+       20
+      ]
+     ],
+     "why": "four fifty 是 4 點 50 分：長針指 10，短針快到 5。",
+     "infer": false
+    },
+    {
+     "id": "x2l2-7",
+     "factKey": "x2l2-7",
+     "qtype": "choice",
+     "q": "看表格。It's 13:16. What is Jack doing?",
+     "stem": "",
+     "opts": [
+      "He is watching TV.",
+      "He is riding a bike.",
+      "He is eating dinner.",
+      "He is going home."
+     ],
+     "why": "13:16 是下午 1:16，在 1:15 看電視和 3:30 騎車中間，所以正在看電視。",
+     "infer": false,
+     "passage": "<div class=\"board\"><p class=\"board-q\">Jack's Day</p><p>12:30 pm　🍽️ have lunch</p><p>1:15 pm　📺 watch TV</p><p>3:30 pm　🚲 ride a bike</p><p>6:30 pm　🍲 have dinner</p></div>"
+    },
+    {
+     "id": "x2l2-8",
+     "factKey": "x2l2-8",
+     "qtype": "choice",
+     "q": "看表格，選出正確的回答。",
+     "stem": "Do Kate and her family go to HS WORLD on weekends?",
+     "opts": [
+      "No, they don't.",
+      "No, they aren't.",
+      "Yes, they are.",
+      "Yes, they do."
+     ],
+     "why": "週六、週日 CLOSED，所以不會去。問句用 Do，回答用 No, they don't.",
+     "infer": false,
+     "passage": "<div class=\"board\"><p class=\"board-q\">HS WORLD</p><p>Mon. – Fri.　OPEN</p><p>Sat.　CLOSED</p><p>Sun.　CLOSED</p></div>"
+    }
+   ]
+  },
+  {
+   "id": "x2l3",
+   "kind": "boss",
+   "type": "quiz",
+   "icon": "📖",
+   "name": "閱讀測驗",
+   "time": 210,
+   "recap": "先讀問題，再回文章找人名和時間。印度和臺灣、哥哥和妹妹的時間不要看混。",
+   "questions": [
+    {
+     "id": "x2l3-1",
+     "factKey": "x2l3-1",
+     "qtype": "choice",
+     "q": "讀對話，選出 (1) 的答案。",
+     "stem": "Bill: I am (1) now. I need to be there on time.",
+     "opts": [
+      "going to school",
+      "doing my homework",
+      "having lunch"
+     ],
+     "why": "一大早問 Where are you going?，Bill 正要去學校，而且要準時。",
+     "infer": false,
+     "passage": "<div class=\"passage\"><p><b>Jack:</b> Good morning, Bill. Where are you going?</p><p><b>Bill:</b> Good morning, Jack. I am <b>(1)</b> now. I need to be there on time.</p><p><b>Jack:</b> Wow, you are early! What time do you have lunch?</p><p><b>Bill:</b> I usually <b>(2)</b> at 12:30. After school, I <b>(3)</b> at 4:30 right away. I have to do my homework before dinner.</p><p><b>Jack:</b> What do you do after dinner?</p><p><b>Bill:</b> I usually surf the Internet for an hour with my tablet.</p></div>"
+    },
+    {
+     "id": "x2l3-2",
+     "factKey": "x2l3-2",
+     "qtype": "choice",
+     "q": "讀對話，選出 (2) 的答案。",
+     "stem": "Bill: I usually (2) at 12:30.",
+     "opts": [
+      "have lunch",
+      "watch TV",
+      "take a shower"
+     ],
+     "why": "Jack 問 What time do you have lunch?，所以是 have lunch。",
+     "infer": false,
+     "passage": "<div class=\"passage\"><p><b>Jack:</b> Good morning, Bill. Where are you going?</p><p><b>Bill:</b> Good morning, Jack. I am <b>(1)</b> now. I need to be there on time.</p><p><b>Jack:</b> Wow, you are early! What time do you have lunch?</p><p><b>Bill:</b> I usually <b>(2)</b> at 12:30. After school, I <b>(3)</b> at 4:30 right away. I have to do my homework before dinner.</p><p><b>Jack:</b> What do you do after dinner?</p><p><b>Bill:</b> I usually surf the Internet for an hour with my tablet.</p></div>"
+    },
+    {
+     "id": "x2l3-3",
+     "factKey": "x2l3-3",
+     "qtype": "choice",
+     "q": "讀對話，選出 (3) 的答案。",
+     "stem": "Bill: After school, I (3) at 4:30 right away.",
+     "opts": [
+      "go home",
+      "go to bed",
+      "get up"
+     ],
+     "why": "放學後馬上回家，晚餐前寫功課。",
+     "infer": false,
+     "passage": "<div class=\"passage\"><p><b>Jack:</b> Good morning, Bill. Where are you going?</p><p><b>Bill:</b> Good morning, Jack. I am <b>(1)</b> now. I need to be there on time.</p><p><b>Jack:</b> Wow, you are early! What time do you have lunch?</p><p><b>Bill:</b> I usually <b>(2)</b> at 12:30. After school, I <b>(3)</b> at 4:30 right away. I have to do my homework before dinner.</p><p><b>Jack:</b> What do you do after dinner?</p><p><b>Bill:</b> I usually surf the Internet for an hour with my tablet.</p></div>"
+    },
+    {
+     "id": "x2l3-4",
+     "factKey": "x2l3-4",
+     "qtype": "choice",
+     "q": "讀短文，選出正確的答案。",
+     "stem": "What time does Andrew do his homework?",
+     "opts": [
+      "At eight o'clock.",
+      "At seven thirty.",
+      "At eight thirty.",
+      "At nine o'clock."
+     ],
+     "why": "He does his homework at eight o'clock. 7:30 是 Stella。",
+     "infer": false,
+     "passage": "<div class=\"passage\"><p>Andrew and Stella are brother and sister. They go to school together at eight thirty. After school, Andrew plays basketball at four o'clock. Stella goes jogging at four thirty.</p><p>They go home at five thirty. Stella takes a shower first. Then, Andrew takes a shower at six thirty. Stella does her homework at seven thirty and surfs the Internet at eight thirty. Andrew doesn't surf the Internet. He does his homework at eight o'clock.</p><p>It's nine o'clock now. Andrew and Stella are watching TV with their mom and dad.</p></div>"
+    },
+    {
+     "id": "x2l3-5",
+     "factKey": "x2l3-5",
+     "qtype": "tf",
+     "q": "讀短文。這句對不對？",
+     "stem": "Andrew surfs the Internet at eight thirty.",
+     "opts": [
+      "F",
+      "T"
+     ],
+     "why": "Andrew doesn't surf the Internet. 8:30 上網的是 Stella。",
+     "infer": false,
+     "passage": "<div class=\"passage\"><p>Andrew and Stella are brother and sister. They go to school together at eight thirty. After school, Andrew plays basketball at four o'clock. Stella goes jogging at four thirty.</p><p>They go home at five thirty. Stella takes a shower first. Then, Andrew takes a shower at six thirty. Stella does her homework at seven thirty and surfs the Internet at eight thirty. Andrew doesn't surf the Internet. He does his homework at eight o'clock.</p><p>It's nine o'clock now. Andrew and Stella are watching TV with their mom and dad.</p></div>"
+    },
+    {
+     "id": "x2l3-6",
+     "factKey": "x2l3-6",
+     "qtype": "choice",
+     "q": "讀短文，選出正確的答案。",
+     "stem": "What do Nina and Adam NOT do on weekends?",
+     "opts": [
+      "Go jogging.",
+      "Watch TV.",
+      "Study English.",
+      "Do homework."
+     ],
+     "why": "週末寫功課、讀英文、看電視；慢跑是 Adam 放學後做的。",
+     "infer": false,
+     "passage": "<div class=\"passage\"><p>My name is Adam. My sister, Nina, and I are from India. In India, we get up at 5:50, eat breakfast at 6:10, and walk to school at 6:30. In Taiwan, we get up at 6:20, eat breakfast at 6:30, and go to school by MRT at 6:50.</p><p>I go jogging with my friends after school. Nina likes to surf the Internet in her free time. On weekends, we do our homework and study English. Then we watch TV together.</p></div>"
+    },
+    {
+     "id": "x2l3-7",
+     "factKey": "x2l3-7",
+     "qtype": "choice",
+     "q": "讀短文，選出正確的答案。",
+     "stem": "In Taiwan, what do Nina and Adam do after breakfast?",
+     "opts": [
+      "They go to school by MRT.",
+      "They walk to school.",
+      "They go jogging.",
+      "They watch TV."
+     ],
+     "why": "在臺灣 6:30 吃早餐，6:50 搭捷運上學。走路上學是在印度。",
+     "infer": false,
+     "passage": "<div class=\"passage\"><p>My name is Adam. My sister, Nina, and I are from India. In India, we get up at 5:50, eat breakfast at 6:10, and walk to school at 6:30. In Taiwan, we get up at 6:20, eat breakfast at 6:30, and go to school by MRT at 6:50.</p><p>I go jogging with my friends after school. Nina likes to surf the Internet in her free time. On weekends, we do our homework and study English. Then we watch TV together.</p></div>"
+    }
+   ]
+  },
+  {
+   "id": "x2l4",
+   "kind": "adv",
+   "type": "quiz",
+   "icon": "🧩",
+   "name": "重組和判斷",
+   "recap": "句子第一個字要大寫，最後要有句號、問號或驚嘆號。看筆記時，先找時間再判斷對錯。",
+   "questions": [
+    {
+     "id": "x2l4-1",
+     "factKey": "x2l4-1",
+     "qtype": "cloze",
+     "mode": "sentence",
+     "q": "把字卡排成正確的句子。",
+     "stem": "Where are you from?",
+     "tokens": [
+      "We",
+      "are",
+      "from",
+      "the",
+      "USA",
+      "."
+     ],
+     "extra": [
+      "is",
+      "in"
+     ],
+     "accept": [
+      [
+       "We",
+       "are",
+       "from",
+       "the",
+       "USA",
+       "."
+      ]
+     ],
+     "why": "We are from the USA. 國名 USA 前面要加 the。",
+     "infer": false
+    },
+    {
+     "id": "x2l4-2",
+     "factKey": "x2l4-2",
+     "qtype": "cloze",
+     "mode": "sentence",
+     "q": "把字卡排成正確的問句。",
+     "stem": "用英文問：Gigi 和 Henry 週末做什麼？",
+     "tokens": [
+      "What",
+      "do",
+      "Gigi",
+      "and",
+      "Henry",
+      "do",
+      "on",
+      "weekends",
+      "?"
+     ],
+     "extra": [
+      "does",
+      "is"
+     ],
+     "accept": [
+      [
+       "What",
+       "do",
+       "Gigi",
+       "and",
+       "Henry",
+       "do",
+       "on",
+       "weekends",
+       "?"
+      ],
+      [
+       "What",
+       "do",
+       "Henry",
+       "and",
+       "Gigi",
+       "do",
+       "on",
+       "weekends",
+       "?"
+      ]
+     ],
+     "why": "兩個人用 do：What do Gigi and Henry do on weekends?",
+     "infer": false
+    },
+    {
+     "id": "x2l4-3",
+     "factKey": "x2l4-3",
+     "qtype": "cloze",
+     "mode": "sentence",
+     "q": "把字卡排成正確的句子。",
+     "stem": "It's December 25th. What do you say?",
+     "tokens": [
+      "Merry",
+      "Christmas",
+      "to",
+      "you",
+      "!"
+     ],
+     "extra": [
+      "Happy",
+      "for"
+     ],
+     "accept": [
+      [
+       "Merry",
+       "Christmas",
+       "to",
+       "you",
+       "!"
+      ]
+     ],
+     "why": "聖誕節快樂：Merry Christmas to you!",
+     "infer": false
+    },
+    {
+     "id": "x2l4-4",
+     "factKey": "x2l4-4",
+     "qtype": "cloze",
+     "mode": "sentence",
+     "q": "把字卡排成正確的句子。",
+     "stem": "What time do you walk the dog?",
+     "tokens": [
+      "I",
+      "walk",
+      "the",
+      "dog",
+      "at",
+      "3:30",
+      "pm",
+      "."
+     ],
+     "extra": [
+      "walks",
+      "on"
+     ],
+     "accept": [
+      [
+       "I",
+       "walk",
+       "the",
+       "dog",
+       "at",
+       "3:30",
+       "pm",
+       "."
+      ]
+     ],
+     "why": "I walk the dog at 3:30 pm. 時間前面用 at。",
+     "infer": false
+    },
+    {
+     "id": "x2l4-5",
+     "factKey": "x2l4-5",
+     "qtype": "tf",
+     "q": "看筆記。這句對不對？",
+     "stem": "Jane gets up before 8:00.",
+     "opts": [
+      "T",
+      "F"
+     ],
+     "why": "Jane 7:30 起床，比 8:00 早，所以是對的。",
+     "infer": false,
+     "passage": "<div class=\"board\"><p class=\"board-q\">Jane's Notebook</p><p>7:30　get up</p><p>8:30　take the school bus</p><p>10:00　PE class</p><p>12:30　have lunch</p><p>3:00　go to the library</p></div>"
+    },
+    {
+     "id": "x2l4-6",
+     "factKey": "x2l4-6",
+     "qtype": "tf",
+     "q": "看筆記。這句對不對？",
+     "stem": "Jane has PE class in the afternoon.",
+     "opts": [
+      "F",
+      "T"
+     ],
+     "why": "PE class 在 10:00，是上午。下午 3:00 是去圖書館。",
+     "infer": false,
+     "passage": "<div class=\"board\"><p class=\"board-q\">Jane's Notebook</p><p>7:30　get up</p><p>8:30　take the school bus</p><p>10:00　PE class</p><p>12:30　have lunch</p><p>3:00　go to the library</p></div>"
+    },
+    {
+     "id": "x2l4-7",
+     "factKey": "x2l4-7",
+     "qtype": "tf",
+     "q": "看筆記。這句對不對？",
+     "stem": "Jane goes to the library at three.",
+     "opts": [
+      "T",
+      "F"
+     ],
+     "why": "3:00 go to the library，所以是對的。",
+     "infer": false,
+     "passage": "<div class=\"board\"><p class=\"board-q\">Jane's Notebook</p><p>7:30　get up</p><p>8:30　take the school bus</p><p>10:00　PE class</p><p>12:30　have lunch</p><p>3:00　go to the library</p></div>"
+    }
+   ]
+  }
+ ]
+});

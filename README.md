@@ -13,6 +13,7 @@
 - 國語
   - [五上國語・第參單元](chinese-u3/)（`chinese-u3`：`ch7`、`ch8`、`ch9`）
   - [第 4 單元・平凡中的特別](chinese-u4/)（`chinese-u4`：`ch10`、`ch11`、`ch12`）
+  - [第參、肆單元・段考模擬考](chinese-exam/)（`chinese-exam`：`mock1`、`mock2`）
 - 數學
   - [第 6 單元・異分母分數的加減](math-u6/)（`math-u6`：`6-1`、`6-2`、`6-3`）
   - [第 7 單元・線對稱圖形](math-u7/)（`math-u7`：`7-1`、`7-2`、`7-3`）
@@ -26,7 +27,7 @@
   - [第 3 單元・神奇的水溶液](science-ch3/)
   - [第 4 單元・力與運動](science-ch4/)
 - 英文
-  - [Unit 3–4・期末複習](english-u34/)
+  - [Unit 3–4・期末複習](english-u34/)（小單元含 `exam` 模擬考、`exam2` 模擬考二・各校考題）
 
 新單元只要把資料夾放進這個專案，再在 `assets/hub.js` 的 `UNITS` 陣列加一筆（填好 `subject`）。新頁面請在 `<head>` 引入 `assets/gate.js`（路徑用相對路徑）。
 
@@ -73,7 +74,7 @@ Email/Password 登入維持開啟。孩子帳號是 `ysc@kids.local`、`ytc@kids
 
 ## 發佈時要換版本
 
-GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261124e`），包含 `gate.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
+GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261129a`），包含 `gate.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
 
 ## 獎勵
 
@@ -104,6 +105,8 @@ GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要把頁面
 - [國語第參單元・60 分鐘](https://ac27641101.github.io/eLearning/chinese-u3/?preview=reward2)
 - [國語第肆單元・30 分鐘](https://ac27641101.github.io/eLearning/chinese-u4/?preview=reward1)
 - [國語第肆單元・60 分鐘](https://ac27641101.github.io/eLearning/chinese-u4/?preview=reward2)
+- [國語段考模擬考・30 分鐘](https://ac27641101.github.io/eLearning/chinese-exam/?preview=reward1)
+- [國語段考模擬考・60 分鐘](https://ac27641101.github.io/eLearning/chinese-exam/?preview=reward2)
 - [數學 U6・30 分鐘](https://ac27641101.github.io/eLearning/math-u6/?preview=reward1)
 - [數學 U6・60 分鐘](https://ac27641101.github.io/eLearning/math-u6/?preview=reward2)
 - [數學 U7・30 分鐘](https://ac27641101.github.io/eLearning/math-u7/?preview=reward1)
