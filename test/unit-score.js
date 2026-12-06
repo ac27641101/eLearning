@@ -167,7 +167,7 @@ function testPreviewDoesNotWrite() {
   assert.ok(!fn.includes('saveScore'));
   assert.ok(!fn.includes('S.save('));
   assert.ok(playSrc.includes('preview: true'));
-  ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34'].forEach(unit => {
+  ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34', 'social-exam', 'science-exam'].forEach(unit => {
     const src = fs.readFileSync(path.join(root, unit, 'game.js'), 'utf8');
     assert.ok(!src.includes('S.save('), unit);
     assert.ok(!src.includes('saveScore'), unit);
@@ -177,7 +177,7 @@ function testPreviewDoesNotWrite() {
 function testCopyAndSubjectLinks() {
   const dialog = '這一單元的星星和獎勵卡日期會清掉。用過的計分次數不會回來，不能清掉後再重新計分 3 次。其他單元不會動。';
   const play = fs.readFileSync(path.join(root, 'assets/subject-play.js'), 'utf8');
-  ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34'].forEach(unit => {
+  ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34', 'social-exam', 'science-exam'].forEach(unit => {
     const html = fs.readFileSync(path.join(root, unit, 'index.html'), 'utf8');
     const js = fs.readFileSync(path.join(root, unit, 'game.js'), 'utf8');
     assert.ok(!html.includes('回學習島'), unit);
@@ -186,13 +186,13 @@ function testCopyAndSubjectLinks() {
     assert.ok(!html.includes('resetBtn'), unit);
     assert.ok(!html.includes('style.css'), unit);
     const versions = {
-      '../assets/gate.js': '20261129c',
-      '../assets/subject.css': '20261129c',
-      '../assets/subject-play.js': '20261129c',
-      '../assets/unit-score.js': '20261129c',
-      '../assets/reward-approve.js': '20261129c',
-      'data.js': '20261129c',
-      'game.js': '20261129c'
+      '../assets/gate.js': '20261206a',
+      '../assets/subject.css': '20261206a',
+      '../assets/subject-play.js': '20261206a',
+      '../assets/unit-score.js': '20261206a',
+      '../assets/reward-approve.js': '20261206a',
+      'data.js': '20261206a',
+      'game.js': '20261206a'
     };
     Object.keys(versions).forEach(file => {
       assert.ok(html.includes(file + '?v=' + versions[file]), unit + ' ' + file);
@@ -258,10 +258,10 @@ function testCopyAndSubjectLinks() {
   const hubPage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(hubPage.includes('id="subjectBack"') && hubPage.includes('⬅ 回全部科目'));
   ['assets/gate.js', 'assets/hub.css', 'assets/hub.js'].forEach(file => {
-    assert.ok(hubPage.includes(file + '?v=20261129c'), 'hub ' + file);
+    assert.ok(hubPage.includes(file + '?v=20261206a'), 'hub ' + file);
   });
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-  assert.ok(readme.includes('?v=20261129c') && readme.includes('每次發佈'), 'readme tells you to bump the asset version');
+  assert.ok(readme.includes('?v=20261206a') && readme.includes('每次發佈'), 'readme tells you to bump the asset version');
   assert.strictEqual(S.ATTEMPT_LIMIT, 3);
   assert.strictEqual(S.NEED_MINUTES_30, 26);
   assert.strictEqual(S.NEED_MINUTES_60, 30);
@@ -269,12 +269,12 @@ function testCopyAndSubjectLinks() {
   assert.ok(play.includes("document.addEventListener('el-scores-ready', refreshAfterScores);"));
   assert.ok(play.includes('st.examBest = n'), 'a finished mock exam stores examBest');
   const parentPage = fs.readFileSync(path.join(root, 'parent/index.html'), 'utf8');
-  assert.ok(parentPage.includes('../assets/gate.js?v=20261129c'), 'parent gate');
-  assert.ok(parentPage.includes('../assets/reward-approve.js?v=20261129c'), 'parent approve');
-  assert.ok(parentPage.includes('parent.css?v=20261129c'), 'parent css');
-  assert.ok(parentPage.includes('parent.js?v=20261129c'), 'parent js');
+  assert.ok(parentPage.includes('../assets/gate.js?v=20261206a'), 'parent gate');
+  assert.ok(parentPage.includes('../assets/reward-approve.js?v=20261206a'), 'parent approve');
+  assert.ok(parentPage.includes('parent.css?v=20261206a'), 'parent css');
+  assert.ok(parentPage.includes('parent.js?v=20261206a'), 'parent js');
   ['../assets/hub.css', '../assets/unit-score.js'].forEach(file => {
-    assert.ok(parentPage.includes(file + '?v=20261129c'), 'parent ' + file);
+    assert.ok(parentPage.includes(file + '?v=20261206a'), 'parent ' + file);
   });
   assert.ok(parentPage.includes('⬅ 回學習島'));
 }
@@ -706,13 +706,13 @@ function testNewSubjects() {
     assert.ok(html.includes('id="homeBtn"'), dir);
     assert.ok(!html.includes('回學習島'), dir);
     const versions = {
-      '../assets/subject.css': '20261129c',
-      '../assets/subject-play.js': '20261129c',
-      '../assets/reward-approve.js': '20261129c',
-      'data.js': '20261129c',
-      'game.js': '20261129c',
-      '../assets/gate.js': '20261129c',
-      '../assets/unit-score.js': '20261129c'
+      '../assets/subject.css': '20261206a',
+      '../assets/subject-play.js': '20261206a',
+      '../assets/reward-approve.js': '20261206a',
+      'data.js': '20261206a',
+      'game.js': '20261206a',
+      '../assets/gate.js': '20261206a',
+      '../assets/unit-score.js': '20261206a'
     };
     Object.keys(versions).forEach(file => {
       assert.ok(html.includes(file + '?v=' + versions[file]), dir + ' ' + file);
@@ -1011,7 +1011,7 @@ function testRewardApproval() {
   assert.ok(!parentJs.includes('deleteDoc(fb.doc(fb.db, \'users\', uid, \'approvals\''));
   ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34', 'math-u6', 'chinese-u3', 'parent'].forEach(dir => {
     const html = fs.readFileSync(path.join(root, dir, 'index.html'), 'utf8');
-    assert.ok(html.includes('reward-approve.js?v=20261129c'), dir);
+    assert.ok(html.includes('reward-approve.js?v=20261206a'), dir);
     assert.ok(!html.includes('爸爸簽名'), dir);
   });
 }

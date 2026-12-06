@@ -20,6 +20,8 @@ const FILES = [
   'social-g5/data.js',
   'science-ch3/data.js',
   'science-ch4/data.js',
+  'social-exam/data.js',
+  'science-exam/data.js',
   'english-u34/data.js'
 ];
 

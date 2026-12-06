@@ -123,6 +123,14 @@
             { id: 'u3', name: '大航海時期對臺的影響' },
             { id: 'u4', name: '穿越時空遇見你' }
           ]
+        },
+        {
+          chapter: 'social-exam',
+          name: '第三、四單元・段考模擬考',
+          units: [
+            { id: 'mock1', name: '模擬考一' },
+            { id: 'mock2', name: '模擬考二' }
+          ]
         }
       ]
     },
@@ -147,6 +155,14 @@
             { id: 'u2', name: '力的測量' },
             { id: 'u3', name: '摩擦力' },
             { id: 'u4', name: '自由落體・總複習' }
+          ]
+        },
+        {
+          chapter: 'science-exam',
+          name: '第三、四單元・段考模擬考',
+          units: [
+            { id: 'mock1', name: '模擬考一' },
+            { id: 'mock2', name: '模擬考二' }
           ]
         }
       ]
