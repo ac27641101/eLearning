@@ -6,32 +6,47 @@
 
 ## 單元
 
-進站後先選科目（國語、數學、社會、自然、英文）。還沒有單元的科目仍會出現，上面寫「尚未開放」。點進科目後才看到單元，可以回到科目清單。
+單元清單和下面的預覽網址都由 `node scripts/gen-readme.js` 依總目錄 `assets/catalog.js` 產生，不要手改。
+
+進站後先看到「目前學期」（總目錄的 `currentSemester`，現在是五上）的五個科目，上方有「五上｜五下｜六上｜六下」四顆學期按鈕；切換學期不算一層，返回鍵仍是一次退一層。還沒有單元的學期顯示「即將推出」。網址：`#/subjects`＝目前學期、`#/g5b`＝五下、`#/g5b/math`＝五下數學；舊網址 `#/math` 仍是五上數學。
+
+選科目（國語、數學、社會、自然、英文）。還沒有單元的科目仍會出現，上面寫「尚未開放」。點進科目後才看到單元，可以回到科目清單。
 
 章節資料夾名稱和小單元 id 寫進雲端之後就不能改。
 
-- 國語
-  - [五上國語・第參單元](chinese-u3/)（`chinese-u3`：`ch7`、`ch8`、`ch9`）
-  - [第 4 單元・平凡中的特別](chinese-u4/)（`chinese-u4`：`ch10`、`ch11`、`ch12`）
-  - [第參、肆單元・段考模擬考](chinese-exam/)（`chinese-exam`：`mock1`、`mock2`）
-- 數學
-  - [第 6 單元・異分母分數的加減](math-u6/)（`math-u6`：`6-1`、`6-2`、`6-3`）
-  - [第 7 單元・線對稱圖形](math-u7/)（`math-u7`：`7-1`、`7-2`、`7-3`）
-  - [第 8 單元・整數四則運算](math-u8/)（`math-u8`：`8-1`、`8-2`、`8-3`、`8-4`）
-  - [第 9 單元・面積](math-u9/)（`math-u9`：`9-1`、`9-2`、`9-3`、`9-4`）
-  - [第 10 單元・柱體、錐體和球](math-u10/)（`math-u10`：`10-1`、`10-2`、`10-3`、`10-5`）
-- 社會
-  - [第 3 單元・臺灣的物產資源](social-ch3/)
-  - [第 4 單元・看見福爾摩沙](social-g5/)
-  - [第三、四單元・段考模擬考](social-exam/)（`social-exam`：`mock1`、`mock2`）
-- 自然
-  - [第 3 單元・神奇的水溶液](science-ch3/)
-  - [第 4 單元・力與運動](science-ch4/)
-  - [第三、四單元・段考模擬考](science-exam/)（`science-exam`：`mock1`、`mock2`）
-- 英文
-  - [Unit 3–4・期末複習](english-u34/)（小單元含 `exam` 模擬考、`exam2` 模擬考二・各校考題）
+<!-- catalog:units:start -->
+- 五年級上學期（`g5a`）：目前學期
+  - 國語
+    - [五上國語・第參單元](chinese-u3/)（`chinese-u3`：`ch7`、`ch8`、`ch9`）
+    - [第 4 單元・平凡中的特別](chinese-u4/)（`chinese-u4`：`ch10`、`ch11`、`ch12`）
+    - [第參、肆單元・段考模擬考](chinese-exam/)（`chinese-exam`：`mock1`、`mock2`）
+  - 數學
+    - [第 6 單元・異分母分數的加減](math-u6/)（`math-u6`：`6-1`、`6-2`、`6-3`）
+    - [第 7 單元・線對稱圖形](math-u7/)（`math-u7`：`7-1`、`7-2`、`7-3`）
+    - [第 8 單元・整數四則運算](math-u8/)（`math-u8`：`8-1`、`8-2`、`8-3`、`8-4`）
+    - [第 9 單元・面積](math-u9/)（`math-u9`：`9-1`、`9-2`、`9-3`、`9-4`）
+    - [第 10 單元・柱體、錐體和球](math-u10/)（`math-u10`：`10-1`、`10-2`、`10-3`、`10-5`）
+  - 社會
+    - [第 3 單元・臺灣的物產資源](social-ch3/)（`social-ch3`：`sugar`、`variety`、`agri-future`、`livestock`、`fishery`、`forest`、`forestry`、`mineral`、`railway`、`mountain-town`、`inquiry`、`review`）
+    - [第 4 單元・看見福爾摩沙](social-g5/)（`social-g5`：`u1`、`u2`、`u3`、`u4`）
+    - [第三、四單元・段考模擬考](social-exam/)（`social-exam`：`mock1`、`mock2`）
+  - 自然
+    - [第 3 單元・神奇的水溶液](science-ch3/)（`science-ch3`：`u1`、`u2`、`u3`、`u4`）
+    - [第 4 單元・力與運動](science-ch4/)（`science-ch4`：`u1`、`u2`、`u3`、`u4`）
+    - [第三、四單元・段考模擬考](science-exam/)（`science-exam`：`mock1`、`mock2`）
+  - 英文
+    - [Unit 3–4・期末複習](english-u34/)（`english-u34`：`u3`、`u4`、`weak`、`exam`、`exam2`）
+- 五年級下學期（`g5b`）
+  - 即將推出
+- 六年級上學期（`g6a`）
+  - 即將推出
+- 六年級下學期（`g6b`）
+  - 即將推出
+<!-- catalog:units:end -->
 
-新單元只要把資料夾放進這個專案，再在 `assets/hub.js` 的 `UNITS` 陣列加一筆（填好 `subject`）。新頁面請在 `<head>` 引入 `assets/gate.js`（路徑用相對路徑）。
+新單元用 `node scripts/new-chapter.js --semester g5b --subject math --unit u1 --title "第 1 單元・名稱" --units "1-1:名稱,1-2:名稱"` 產生資料夾，並自動登記在總目錄 `assets/catalog.js`（先標 `draft: true`，首頁和家長頁看不到）。題目做好、每個小單元 30 題、`node test/unit-score.js` 全過之後，拿掉 `draft: true`，再跑 `node scripts/gen-readme.js` 和 `node scripts/bump-version.js`。首頁、家長頁和測試都讀這份總目錄，不用再改 `hub.js` 或 `parent.js`。
+
+五上的舊章節在總目錄標 `legacy: true`，id 一個字都不能改（`test/catalog.js` 會擋）。新章節 id 用「學期-科目-單元」，例如 `g5b-math-u1`：只用小寫英數和 `-`，不能有 `__`。
 
 ## 登入
 
@@ -53,7 +68,7 @@
 
 ## 家長頁
 
-家長登入後，從學習島進 [家長頁](parent/)。每個孩子會列出國語、數學、社會、自然、英文的每個小單元：最好星星 / 30、已用次數 / 3、Switch 分鐘（0、30 或 60），錯題，以及這個孩子總共得到的 Switch 分鐘。英文模擬考如果有考卷分數，會顯示最好成績 / 100。
+家長登入後，從學習島進 [家長頁](parent/)。每個孩子的小單元依學期分組（學期 → 科目 → 章節）：目前學期預設打開，以前的學期收起來，標題列有那學期的 Switch 分鐘小計。上方的已獲得／已核准／待核准、兌換券清單和全家合計仍然包含所有學期。每個孩子會列出國語、數學、社會、自然、英文的每個小單元：最好星星 / 30、已用次數 / 3、Switch 分鐘（0、30 或 60），錯題，以及這個孩子總共得到的 Switch 分鐘。英文模擬考如果有考卷分數，會顯示最好成績 / 100。
 
 26 顆星是 30 分鐘，30 顆星是 60 分鐘。每個小單元分開算，再把分鐘加總。
 
@@ -76,7 +91,7 @@ Email/Password 登入維持開啟。孩子帳號是 `ysc@kids.local`、`ytc@kids
 
 ## 發佈時要換版本
 
-GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261206b`），包含 `gate.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
+GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要跑 `node scripts/bump-version.js`（或自己指定版本，例如 `node scripts/bump-version.js 20261207b`），把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261207d`），包含 `gate.js`、`catalog.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
 
 ## 獎勵
 
@@ -93,33 +108,35 @@ GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要把頁面
 
 家長想先看卡片、又不想幫孩子解鎖時，用預覽網址（只會打開預覽，不會寫下獲得日期）：
 
-- [社會 CH3・30 分鐘](https://ac27641101.github.io/eLearning/social-ch3/?preview=reward1)
-- [社會 CH3・60 分鐘](https://ac27641101.github.io/eLearning/social-ch3/?preview=reward2)
-- [社會 CH4・30 分鐘](https://ac27641101.github.io/eLearning/social-g5/?preview=reward1)
-- [社會 CH4・60 分鐘](https://ac27641101.github.io/eLearning/social-g5/?preview=reward2)
-- [自然 CH3・30 分鐘](https://ac27641101.github.io/eLearning/science-ch3/?preview=reward1)
-- [自然 CH3・60 分鐘](https://ac27641101.github.io/eLearning/science-ch3/?preview=reward2)
-- [自然 CH4・30 分鐘](https://ac27641101.github.io/eLearning/science-ch4/?preview=reward1)
-- [自然 CH4・60 分鐘](https://ac27641101.github.io/eLearning/science-ch4/?preview=reward2)
-- [英文 Unit 3–4・30 分鐘](https://ac27641101.github.io/eLearning/english-u34/?preview=reward1)
-- [英文 Unit 3–4・60 分鐘](https://ac27641101.github.io/eLearning/english-u34/?preview=reward2)
-- [國語第參單元・30 分鐘](https://ac27641101.github.io/eLearning/chinese-u3/?preview=reward1)
-- [國語第參單元・60 分鐘](https://ac27641101.github.io/eLearning/chinese-u3/?preview=reward2)
-- [國語第肆單元・30 分鐘](https://ac27641101.github.io/eLearning/chinese-u4/?preview=reward1)
-- [國語第肆單元・60 分鐘](https://ac27641101.github.io/eLearning/chinese-u4/?preview=reward2)
-- [國語段考模擬考・30 分鐘](https://ac27641101.github.io/eLearning/chinese-exam/?preview=reward1)
-- [國語段考模擬考・60 分鐘](https://ac27641101.github.io/eLearning/chinese-exam/?preview=reward2)
-- [社會段考模擬考・30 分鐘](https://ac27641101.github.io/eLearning/social-exam/?preview=reward1)
-- [社會段考模擬考・60 分鐘](https://ac27641101.github.io/eLearning/social-exam/?preview=reward2)
-- [自然段考模擬考・30 分鐘](https://ac27641101.github.io/eLearning/science-exam/?preview=reward1)
-- [自然段考模擬考・60 分鐘](https://ac27641101.github.io/eLearning/science-exam/?preview=reward2)
-- [數學 U6・30 分鐘](https://ac27641101.github.io/eLearning/math-u6/?preview=reward1)
-- [數學 U6・60 分鐘](https://ac27641101.github.io/eLearning/math-u6/?preview=reward2)
-- [數學 U7・30 分鐘](https://ac27641101.github.io/eLearning/math-u7/?preview=reward1)
-- [數學 U7・60 分鐘](https://ac27641101.github.io/eLearning/math-u7/?preview=reward2)
-- [數學 U8・30 分鐘](https://ac27641101.github.io/eLearning/math-u8/?preview=reward1)
-- [數學 U8・60 分鐘](https://ac27641101.github.io/eLearning/math-u8/?preview=reward2)
-- [數學 U9・30 分鐘](https://ac27641101.github.io/eLearning/math-u9/?preview=reward1)
-- [數學 U9・60 分鐘](https://ac27641101.github.io/eLearning/math-u9/?preview=reward2)
-- [數學 U10・30 分鐘](https://ac27641101.github.io/eLearning/math-u10/?preview=reward1)
-- [數學 U10・60 分鐘](https://ac27641101.github.io/eLearning/math-u10/?preview=reward2)
+<!-- catalog:preview:start -->
+- [五上國語・五上國語・第參單元・30 分鐘](https://ac27641101.github.io/eLearning/chinese-u3/?preview=reward1)
+- [五上國語・五上國語・第參單元・60 分鐘](https://ac27641101.github.io/eLearning/chinese-u3/?preview=reward2)
+- [五上國語・第 4 單元・平凡中的特別・30 分鐘](https://ac27641101.github.io/eLearning/chinese-u4/?preview=reward1)
+- [五上國語・第 4 單元・平凡中的特別・60 分鐘](https://ac27641101.github.io/eLearning/chinese-u4/?preview=reward2)
+- [五上國語・第參、肆單元・段考模擬考・30 分鐘](https://ac27641101.github.io/eLearning/chinese-exam/?preview=reward1)
+- [五上國語・第參、肆單元・段考模擬考・60 分鐘](https://ac27641101.github.io/eLearning/chinese-exam/?preview=reward2)
+- [五上數學・第 6 單元・異分母分數的加減・30 分鐘](https://ac27641101.github.io/eLearning/math-u6/?preview=reward1)
+- [五上數學・第 6 單元・異分母分數的加減・60 分鐘](https://ac27641101.github.io/eLearning/math-u6/?preview=reward2)
+- [五上數學・第 7 單元・線對稱圖形・30 分鐘](https://ac27641101.github.io/eLearning/math-u7/?preview=reward1)
+- [五上數學・第 7 單元・線對稱圖形・60 分鐘](https://ac27641101.github.io/eLearning/math-u7/?preview=reward2)
+- [五上數學・第 8 單元・整數四則運算・30 分鐘](https://ac27641101.github.io/eLearning/math-u8/?preview=reward1)
+- [五上數學・第 8 單元・整數四則運算・60 分鐘](https://ac27641101.github.io/eLearning/math-u8/?preview=reward2)
+- [五上數學・第 9 單元・面積・30 分鐘](https://ac27641101.github.io/eLearning/math-u9/?preview=reward1)
+- [五上數學・第 9 單元・面積・60 分鐘](https://ac27641101.github.io/eLearning/math-u9/?preview=reward2)
+- [五上數學・第 10 單元・柱體、錐體和球・30 分鐘](https://ac27641101.github.io/eLearning/math-u10/?preview=reward1)
+- [五上數學・第 10 單元・柱體、錐體和球・60 分鐘](https://ac27641101.github.io/eLearning/math-u10/?preview=reward2)
+- [五上社會・第 3 單元・臺灣的物產資源・30 分鐘](https://ac27641101.github.io/eLearning/social-ch3/?preview=reward1)
+- [五上社會・第 3 單元・臺灣的物產資源・60 分鐘](https://ac27641101.github.io/eLearning/social-ch3/?preview=reward2)
+- [五上社會・第 4 單元・看見福爾摩沙・30 分鐘](https://ac27641101.github.io/eLearning/social-g5/?preview=reward1)
+- [五上社會・第 4 單元・看見福爾摩沙・60 分鐘](https://ac27641101.github.io/eLearning/social-g5/?preview=reward2)
+- [五上社會・第三、四單元・段考模擬考・30 分鐘](https://ac27641101.github.io/eLearning/social-exam/?preview=reward1)
+- [五上社會・第三、四單元・段考模擬考・60 分鐘](https://ac27641101.github.io/eLearning/social-exam/?preview=reward2)
+- [五上自然・第 3 單元・神奇的水溶液・30 分鐘](https://ac27641101.github.io/eLearning/science-ch3/?preview=reward1)
+- [五上自然・第 3 單元・神奇的水溶液・60 分鐘](https://ac27641101.github.io/eLearning/science-ch3/?preview=reward2)
+- [五上自然・第 4 單元・力與運動・30 分鐘](https://ac27641101.github.io/eLearning/science-ch4/?preview=reward1)
+- [五上自然・第 4 單元・力與運動・60 分鐘](https://ac27641101.github.io/eLearning/science-ch4/?preview=reward2)
+- [五上自然・第三、四單元・段考模擬考・30 分鐘](https://ac27641101.github.io/eLearning/science-exam/?preview=reward1)
+- [五上自然・第三、四單元・段考模擬考・60 分鐘](https://ac27641101.github.io/eLearning/science-exam/?preview=reward2)
+- [五上英文・Unit 3–4・期末複習・30 分鐘](https://ac27641101.github.io/eLearning/english-u34/?preview=reward1)
+- [五上英文・Unit 3–4・期末複習・60 分鐘](https://ac27641101.github.io/eLearning/english-u34/?preview=reward2)
+<!-- catalog:preview:end -->

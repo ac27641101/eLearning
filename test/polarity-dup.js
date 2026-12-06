@@ -7,23 +7,8 @@ const path = require('path');
 const vm = require('vm');
 const assert = require('assert');
 
-const FILES = [
-  'chinese-u3/data.js',
-  'chinese-u4/data.js',
-  'chinese-exam/data.js',
-  'math-u6/data.js',
-  'math-u7/data.js',
-  'math-u8/data.js',
-  'math-u9/data.js',
-  'math-u10/data.js',
-  'social-ch3/data.js',
-  'social-g5/data.js',
-  'science-ch3/data.js',
-  'science-ch4/data.js',
-  'social-exam/data.js',
-  'science-exam/data.js',
-  'english-u34/data.js'
-];
+/* 檢查總目錄 assets/catalog.js 登記的每一個章節（新章節登記後自動納入）。 */
+const FILES = require('../assets/catalog.js').chapters.map(c => c.id + '/data.js');
 
 const NEG = /不是|不屬於|錯誤|不正確|為非|不符合|不會|不能|不可以|不適合|不包括|不包含|不需要|較不可能|\bNOT\b/;
 const BOILER = /讀一讀。?|這句話對不對？?|這句對不對？?|空格要填哪一個，?句子才符合課文？?|引號裡的注音是哪個(字|語詞)？?|括號裡填哪個語詞最恰當？?|選出正確的(字|答案|句子)。?|下列|哪一(個|項|種|句)|何者|課文|課本|說法|敘述|正確|錯誤|不正確|不是|不會/g;

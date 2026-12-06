@@ -8,182 +8,32 @@
     { account: 'ytc', email: 'ytc@kids.local' }
   ];
 
-  var CATALOG = [
-    {
-      subject: '國語',
-      chapters: [
-        {
-          chapter: 'chinese-u3',
-          name: '五上國語・第參單元',
-          units: [
-            { id: 'ch7', name: '第七課 美景閒情——詩兩首' },
-            { id: 'ch8', name: '第八課 葫蘆瓜' },
-            { id: 'ch9', name: '第九課 窗邊的鳴聲' }
-          ]
-        },
-        {
-          chapter: 'chinese-u4',
-          name: '第 4 單元・平凡中的特別',
-          units: [
-            { id: 'ch10', name: '第十課 敏銳觀察' },
-            { id: 'ch11', name: '第十一課 你一定會聽見的' },
-            { id: 'ch12', name: '第十二課 藍色連身裙' }
-          ]
-        },
-        {
-          chapter: 'chinese-exam',
-          name: '第參、肆單元・段考模擬考',
-          units: [
-            { id: 'mock1', name: '模擬考一' },
-            { id: 'mock2', name: '模擬考二' }
-          ]
-        }
-      ]
-    },
-    {
-      subject: '數學',
-      chapters: [
-        {
-          chapter: 'math-u6',
-          name: '第 6 單元・異分母分數的加減',
-          units: [
-            { id: '6-1', name: '6-1 異分母分數的加法' },
-            { id: '6-2', name: '6-2 異分母分數的減法' },
-            { id: '6-3', name: '6-3 分數的應用' }
-          ]
-        },
-        {
-          chapter: 'math-u7',
-          name: '第 7 單元・線對稱圖形',
-          units: [
-            { id: '7-1', name: '7-1 認識線對稱圖形' },
-            { id: '7-2', name: '7-2 對稱點、對稱邊和對稱角' },
-            { id: '7-3', name: '7-3～7-4 繪製線對稱圖形與應用' }
-          ]
-        },
-        {
-          chapter: 'math-u8',
-          name: '第 8 單元・整數四則運算',
-          units: [
-            { id: '8-1', name: '8-1 兩步驟連除問題' },
-            { id: '8-2', name: '8-2 多步驟問題' },
-            { id: '8-3', name: '8-3 分配律' },
-            { id: '8-4', name: '8-4 平均問題（含一題多解）' }
-          ]
-        },
-        {
-          chapter: 'math-u9',
-          name: '第 9 單元・面積',
-          units: [
-            { id: '9-1', name: '9-1 平行四邊形的面積' },
-            { id: '9-2', name: '9-2 三角形的面積' },
-            { id: '9-3', name: '9-3 梯形的面積' },
-            { id: '9-4', name: '9-4 複合圖形的面積' }
-          ]
-        },
-        {
-          chapter: 'math-u10',
-          name: '第 10 單元・柱體、錐體和球',
-          units: [
-            { id: '10-1', name: '10-1 柱體和錐體的分類與命名' },
-            { id: '10-2', name: '10-2 角柱和角錐的構成要素' },
-            { id: '10-3', name: '10-3～10-4 面與面的關係、柱體和錐體的展開圖' },
-            { id: '10-5', name: '10-5 球' }
-          ]
-        }
-      ]
-    },
-    {
-      subject: '社會',
-      chapters: [
-        {
-          chapter: 'social-ch3',
-          name: '第 3 單元・臺灣的物產資源',
-          units: [
-            { id: 'sugar', name: '蔗糖的興起', group: '第1課・豐饒的土地' },
-            { id: 'variety', name: '臺灣農業的多樣性', group: '第1課・豐饒的土地' },
-            { id: 'agri-future', name: '農業的挑戰與未來', group: '第1課・豐饒的土地' },
-            { id: 'livestock', name: '畜牧業的發展與轉變', group: '第1課・豐饒的土地' },
-            { id: 'fishery', name: '漁業的挑戰與未來', group: '第1課・豐饒的土地' },
-            { id: 'forest', name: '山林資源', group: '第2課・山中的故事' },
-            { id: 'forestry', name: '林場的轉型', group: '第2課・山中的故事' },
-            { id: 'mineral', name: '礦物資源', group: '第2課・山中的故事' },
-            { id: 'railway', name: '鐵道與聚落', group: '第2課・山中的故事' },
-            { id: 'mountain-town', name: '山城新風貌', group: '第2課・山中的故事' },
-            { id: 'inquiry', name: '如何讓臺灣物產資源和地方生活永續發展？', group: '探究實作' },
-            { id: 'review', name: '全課總複習', group: '總複習' }
-          ]
-        },
-        {
-          chapter: 'social-g5',
-          name: '第 4 單元・看見福爾摩沙',
-          units: [
-            { id: 'u1', name: '潟湖上的海上貿易' },
-            { id: 'u2', name: '大航海時期來臺的人們' },
-            { id: 'u3', name: '大航海時期對臺的影響' },
-            { id: 'u4', name: '穿越時空遇見你' }
-          ]
-        },
-        {
-          chapter: 'social-exam',
-          name: '第三、四單元・段考模擬考',
-          units: [
-            { id: 'mock1', name: '模擬考一' },
-            { id: 'mock2', name: '模擬考二' }
-          ]
-        }
-      ]
-    },
-    {
-      subject: '自然',
-      chapters: [
-        {
-          chapter: 'science-ch3',
-          name: '第 3 單元・神奇的水溶液',
-          units: [
-            { id: 'u1', name: '水溶液中的物質' },
-            { id: 'u2', name: '水溶液的酸鹼性' },
-            { id: 'u3', name: '水溶液的導電性' },
-            { id: 'u4', name: '科學閱讀・總複習' }
-          ]
-        },
-        {
-          chapter: 'science-ch4',
-          name: '第 4 單元・力與運動',
-          units: [
-            { id: 'u1', name: '地球引力' },
-            { id: 'u2', name: '力的測量' },
-            { id: 'u3', name: '摩擦力' },
-            { id: 'u4', name: '自由落體・總複習' }
-          ]
-        },
-        {
-          chapter: 'science-exam',
-          name: '第三、四單元・段考模擬考',
-          units: [
-            { id: 'mock1', name: '模擬考一' },
-            { id: 'mock2', name: '模擬考二' }
-          ]
-        }
-      ]
-    },
-    {
-      subject: '英文',
-      chapters: [
-        {
-          chapter: 'english-u34',
-          name: 'Unit 3–4・期末複習',
-          units: [
-            { id: 'u3', name: 'Free Time 休閒活動' },
-            { id: 'u4', name: 'Daily Routines 作息時間' },
-            { id: 'weak', name: '弱點加強' },
-            { id: 'exam', name: '模擬考', exam: true },
-            { id: 'exam2', name: '模擬考二・各校考題' }
-          ]
-        }
-      ]
-    }
-  ];
+  /* 科目、章節、小單元都從總目錄 assets/catalog.js 來（ELCatalog）。 */
+  var CAT = window.ELCatalog;
+  var CATALOG = CAT.subjects.map(function (subject) {
+    return {
+      subject: subject.name,
+      chapters: CAT.chaptersOf('', subject.id).map(function (chapter) {
+        return { chapter: chapter.id, semester: chapter.semester, name: chapter.parentName, units: chapter.units };
+      })
+    };
+  }).filter(function (subject) { return subject.chapters.length > 0; });
+
+  /* 家長頁依學期分組：學期 → 科目 → 章節。沒有單元的學期不列。
+     目前學期預設打開，以前的學期收起來（標題列有這學期的分鐘小計）。 */
+  var SEMESTER_VIEW = CAT.semesters.map(function (sem) {
+    return {
+      id: sem.id,
+      name: sem.name,
+      full: sem.full,
+      subjects: CATALOG.map(function (subject) {
+        return {
+          subject: subject.subject,
+          chapters: subject.chapters.filter(function (block) { return block.semester === sem.id; })
+        };
+      }).filter(function (subject) { return subject.chapters.length > 0; })
+    };
+  }).filter(function (sem) { return sem.subjects.length > 0; });
 
   var knownIds = {};
   CATALOG.forEach(function (subject) {
@@ -225,6 +75,21 @@
     return Object.keys(child.scores).reduce(function (sum, key) {
       return sum + UnitScore.switchMinutes(child.scores[key]);
     }, 0);
+  }
+
+  /* 某一學期的 Switch 分鐘小計（只是把那學期的小單元加起來，總數仍是 totalMinutes）。 */
+  function semesterMinutes(child, sem) {
+    if (!child.scores) return 0;
+    var sum = 0;
+    sem.subjects.forEach(function (subject) {
+      subject.chapters.forEach(function (block) {
+        block.units.forEach(function (unit) {
+          var raw = child.scores[block.chapter + '__' + unit.id];
+          if (raw) sum += UnitScore.switchMinutes(raw);
+        });
+      });
+    });
+    return sum;
   }
 
   function examBits(child) {
@@ -339,8 +204,11 @@
       subject.chapters.forEach(function (block) {
         block.units.forEach(function (unit) {
           if (!unitPlayed(child, block.chapter, unit)) return;
+          var semName = block.semester !== CAT.currentSemester && CAT.semester(block.semester)
+            ? CAT.semester(block.semester).name + '・'
+            : '';
           rows.push({
-            name: block.name + '・' + unit.name,
+            name: semName + block.name + '・' + unit.name,
             at: playedStamp(child, block.chapter, unit.id)
           });
         });
@@ -432,10 +300,17 @@
         return '模擬考最好 ' + item.examBest + ' / 100';
       }).join('　') + '</p>';
     }
-    CATALOG.forEach(function (subject) {
-      var open = subjectHasPlay(child, subject) ? ' open' : '';
-      html += '<details class="subject-fold"' + open + '><summary>' + esc(subject.subject) + '</summary>';
-      subject.chapters.forEach(function (block) { html += chapterHtml(child, block); });
+    SEMESTER_VIEW.forEach(function (sem) {
+      var semOpen = sem.id === CAT.currentSemester ? ' open' : '';
+      html += '<details class="semester-fold" data-semester="' + esc(sem.id) + '"' + semOpen + '>' +
+        '<summary><span class="sem-name">' + esc(sem.full) + '</span>' +
+        '<span class="sem-min">Switch ' + semesterMinutes(child, sem) + ' 分鐘</span></summary>';
+      sem.subjects.forEach(function (subject) {
+        var open = subjectHasPlay(child, subject) ? ' open' : '';
+        html += '<details class="subject-fold"' + open + '><summary>' + esc(subject.subject) + '</summary>';
+        subject.chapters.forEach(function (block) { html += chapterHtml(child, block); });
+        html += '</details>';
+      });
       html += '</details>';
     });
     html += extraHtml(child);

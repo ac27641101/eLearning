@@ -6,16 +6,8 @@ const path = require('path');
 const vm = require('vm');
 const assert = require('assert');
 
-const FILES = [
-  'social-ch3/data.js',
-  'social-g5/data.js',
-  'science-ch3/data.js',
-  'science-ch4/data.js',
-  'english-u34/data.js',
-  'chinese-exam/data.js',
-  'social-exam/data.js',
-  'science-exam/data.js'
-];
+/* 檢查總目錄 assets/catalog.js 登記的每一個章節（新章節登記後自動納入）。 */
+const FILES = require('../assets/catalog.js').chapters.map(c => c.id + '/data.js');
 
 function loadUnits(file, root) {
   const window = {};
@@ -86,7 +78,12 @@ function report(rows) {
 }
 
 function assertUnique(rows) {
-  const bad = rows.filter(row => row.missing.length || row.dups.length);
+  const known = require('./known-gaps.js').factKey;
+  const keyOf = row => row.file + '/' + row.id;
+  const failing = row => row.missing.length || row.dups.length;
+  const fixed = known.filter(k => !rows.some(row => keyOf(row) === k && failing(row)));
+  assert.deepStrictEqual(fixed, [], 'these are fixed now; remove them from test/known-gaps.js factKey');
+  const bad = rows.filter(row => failing(row) && !known.includes(keyOf(row)));
   assert.strictEqual(
     bad.length,
     0,

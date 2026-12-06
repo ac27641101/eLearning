@@ -5,16 +5,8 @@ const path = require('path');
 const vm = require('vm');
 const assert = require('assert');
 
-const FILES = [
-  'social-ch3/data.js',
-  'social-g5/data.js',
-  'science-ch3/data.js',
-  'science-ch4/data.js',
-  'english-u34/data.js',
-  'chinese-exam/data.js',
-  'social-exam/data.js',
-  'science-exam/data.js'
-];
+/* 檢查總目錄 assets/catalog.js 登記的每一個章節（新章節登記後自動納入）。 */
+const FILES = require('../assets/catalog.js').chapters.map(c => c.id + '/data.js');
 
 function loadUnits(file, root) {
   const window = {};
@@ -79,7 +71,11 @@ function report(rows) {
 
 function assertWithinLimit(rows) {
   assert.ok(rows.length >= 20, 'expected every live 小單元');
-  const over = rows.filter(row => row.ratio > 0.30);
+  const known = require('./known-gaps.js').optionLength;
+  const keyOf = row => row.file + '/' + row.id;
+  const fixed = known.filter(k => !rows.some(row => keyOf(row) === k && row.ratio > 0.30));
+  assert.deepStrictEqual(fixed, [], 'these are fixed now; remove them from test/known-gaps.js optionLength');
+  const over = rows.filter(row => row.ratio > 0.30 && !known.includes(keyOf(row)));
   over.forEach(row => {
     console.error(
       'TOO LONG: ' + row.file + ' ' + row.id + ' ' + row.name +
