@@ -4,7 +4,8 @@
    重要：章節 id（= 資料夾名）和小單元 id 已寫進孩子的雲端成績
    （users/{uid}/scores/{章節}__{小單元}），一個字都不能改。
    legacy: true 是五上的舊章節，名稱維持原樣，不套用新的命名規則。
-   新章節 id 用「學期-科目-單元」，例如 g5b-math-u1；只用小寫英數和 -，不能有 __。 */
+   新章節 id 用「學期-科目-單元」，例如 g5b-math-u1；只用小寫英數和 -，不能有 __。
+   新章節請用 node scripts/new-chapter.js 產生，先標 draft: true，題目做好、測試全過再拿掉。 */
 (function (root) {
   'use strict';
 
@@ -266,6 +267,7 @@
         { id: 'exam2', name: '模擬考二・各校考題' }
       ]
     }
+    /* scripts/new-chapter.js 會把新章節加在這一行上面 */
     ]
   };
 
@@ -281,8 +283,10 @@
     return CATALOG.chapters.filter(function (c) { return c.id === id; })[0] || null;
   }
 
-  function chaptersOf(semesterId, subjectId) {
+  /* draft: true 的章節還在做，首頁和家長頁都不顯示。includeDrafts 只給測試和工具用。 */
+  function chaptersOf(semesterId, subjectId, includeDrafts) {
     return CATALOG.chapters.filter(function (c) {
+      if (c.draft && !includeDrafts) return false;
       return (!semesterId || c.semester === semesterId) && (!subjectId || c.subject === subjectId);
     });
   }

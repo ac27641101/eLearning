@@ -12,6 +12,8 @@ const root = path.join(__dirname, '..');
 require(path.join(root, 'assets/unit-score.js'));
 const S = global.UnitScore;
 const CAT = require(path.join(root, 'assets/catalog.js'));
+/* 版本號只看首頁 index.html；scripts/bump-version.js 一次換掉全站。 */
+const VERSION = /assets\/hub\.js\?v=([0-9a-z]+)/.exec(fs.readFileSync(path.join(root, 'index.html'), 'utf8'))[1];
 
 const IDS = ['lv1', 'lv2', 'lv3', 'lv4'];
 const ISO = '2026-11-12';
@@ -187,13 +189,13 @@ function testCopyAndSubjectLinks() {
     assert.ok(!html.includes('resetBtn'), unit);
     assert.ok(!html.includes('style.css'), unit);
     const versions = {
-      '../assets/gate.js': '20261207a',
-      '../assets/subject.css': '20261207a',
-      '../assets/subject-play.js': '20261207a',
-      '../assets/unit-score.js': '20261207a',
-      '../assets/reward-approve.js': '20261207a',
-      'data.js': '20261207a',
-      'game.js': '20261207a'
+      '../assets/gate.js': VERSION,
+      '../assets/subject.css': VERSION,
+      '../assets/subject-play.js': VERSION,
+      '../assets/unit-score.js': VERSION,
+      '../assets/reward-approve.js': VERSION,
+      'data.js': VERSION,
+      'game.js': VERSION
     };
     Object.keys(versions).forEach(file => {
       assert.ok(html.includes(file + '?v=' + versions[file]), unit + ' ' + file);
@@ -259,10 +261,10 @@ function testCopyAndSubjectLinks() {
   const hubPage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(hubPage.includes('id="subjectBack"') && hubPage.includes('⬅ 回全部科目'));
   ['assets/gate.js', 'assets/hub.css', 'assets/hub.js'].forEach(file => {
-    assert.ok(hubPage.includes(file + '?v=20261207a'), 'hub ' + file);
+    assert.ok(hubPage.includes(file + '?v=' + VERSION), 'hub ' + file);
   });
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-  assert.ok(readme.includes('?v=20261207a') && readme.includes('每次發佈'), 'readme tells you to bump the asset version');
+  assert.ok(readme.includes('?v=' + VERSION) && readme.includes('每次發佈'), 'readme tells you to bump the asset version');
   assert.strictEqual(S.ATTEMPT_LIMIT, 3);
   assert.strictEqual(S.NEED_MINUTES_30, 26);
   assert.strictEqual(S.NEED_MINUTES_60, 30);
@@ -270,12 +272,12 @@ function testCopyAndSubjectLinks() {
   assert.ok(play.includes("document.addEventListener('el-scores-ready', refreshAfterScores);"));
   assert.ok(play.includes('st.examBest = n'), 'a finished mock exam stores examBest');
   const parentPage = fs.readFileSync(path.join(root, 'parent/index.html'), 'utf8');
-  assert.ok(parentPage.includes('../assets/gate.js?v=20261207a'), 'parent gate');
-  assert.ok(parentPage.includes('../assets/reward-approve.js?v=20261207a'), 'parent approve');
-  assert.ok(parentPage.includes('parent.css?v=20261207a'), 'parent css');
-  assert.ok(parentPage.includes('parent.js?v=20261207a'), 'parent js');
+  assert.ok(parentPage.includes('../assets/gate.js?v=' + VERSION), 'parent gate');
+  assert.ok(parentPage.includes('../assets/reward-approve.js?v=' + VERSION), 'parent approve');
+  assert.ok(parentPage.includes('parent.css?v=' + VERSION), 'parent css');
+  assert.ok(parentPage.includes('parent.js?v=' + VERSION), 'parent js');
   ['../assets/hub.css', '../assets/unit-score.js'].forEach(file => {
-    assert.ok(parentPage.includes(file + '?v=20261207a'), 'parent ' + file);
+    assert.ok(parentPage.includes(file + '?v=' + VERSION), 'parent ' + file);
   });
   assert.ok(parentPage.includes('⬅ 回學習島'));
 }
@@ -707,13 +709,13 @@ function testNewSubjects() {
     assert.ok(html.includes('id="homeBtn"'), dir);
     assert.ok(!html.includes('回學習島'), dir);
     const versions = {
-      '../assets/subject.css': '20261207a',
-      '../assets/subject-play.js': '20261207a',
-      '../assets/reward-approve.js': '20261207a',
-      'data.js': '20261207a',
-      'game.js': '20261207a',
-      '../assets/gate.js': '20261207a',
-      '../assets/unit-score.js': '20261207a'
+      '../assets/subject.css': VERSION,
+      '../assets/subject-play.js': VERSION,
+      '../assets/reward-approve.js': VERSION,
+      'data.js': VERSION,
+      'game.js': VERSION,
+      '../assets/gate.js': VERSION,
+      '../assets/unit-score.js': VERSION
     };
     Object.keys(versions).forEach(file => {
       assert.ok(html.includes(file + '?v=' + versions[file]), dir + ' ' + file);
@@ -1016,7 +1018,7 @@ function testRewardApproval() {
   assert.ok(!parentJs.includes('deleteDoc(fb.doc(fb.db, \'users\', uid, \'approvals\''));
   ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34', 'math-u6', 'chinese-u3', 'parent'].forEach(dir => {
     const html = fs.readFileSync(path.join(root, dir, 'index.html'), 'utf8');
-    assert.ok(html.includes('reward-approve.js?v=20261207a'), dir);
+    assert.ok(html.includes('reward-approve.js?v=' + VERSION), dir);
     assert.ok(!html.includes('爸爸簽名'), dir);
   });
 }

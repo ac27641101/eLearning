@@ -229,6 +229,111 @@ function testPagesLoadCatalog() {
   assert.ok(!/chapter: '[a-z0-9-]+'/.test(parentJs.replace(/function demoChildren[\s\S]*?\n  }\n/, '')), 'parent.js has no hard-coded chapter list');
 }
 
+function siteVersion() {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  return /assets\/hub\.js\?v=([0-9a-z]+)/.exec(html)[1];
+}
+
+function htmlFiles(dir) {
+  const out = [];
+  fs.readdirSync(dir, { withFileTypes: true }).forEach(d => {
+    if (['.git', 'node_modules', 'scripts'].includes(d.name)) return;
+    const full = path.join(dir, d.name);
+    if (d.isDirectory()) out.push.apply(out, htmlFiles(full));
+    else if (d.name.endsWith('.html')) out.push(full);
+  });
+  return out;
+}
+
+/* 全站每個本地 script／stylesheet 的 ?v= 都要跟首頁一樣（scripts/bump-version.js 一次換）。 */
+function testVersions() {
+  const v = siteVersion();
+  assert.ok(/^\d{8}[a-z]$/.test(v), 'version looks like 20261207a');
+  htmlFiles(root).forEach(file => {
+    const html = fs.readFileSync(file, 'utf8');
+    const refs = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))(\?v=[^"]*)?"/g)]
+      .filter(m => !/^https?:/.test(m[1]));
+    refs.forEach(m => assert.strictEqual(m[2], '?v=' + v, path.relative(root, file) + ' ' + m[1]));
+  });
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  assert.ok(readme.includes('`?v=' + v + '`'), 'README names the current version');
+  const B = require('../scripts/bump-version.js');
+  assert.strictEqual(B.nextVersion('20261207a', '20261207'), '20261207b');
+  assert.strictEqual(B.nextVersion('20261207c', '20261208'), '20261208a');
+}
+
+/* README 的單元清單和預覽網址由 scripts/gen-readme.js 產生，要跟總目錄一致。 */
+function testReadme(C) {
+  const G = require('../scripts/gen-readme.js');
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  assert.strictEqual(G.render(readme, C), readme, 'README.md is out of date: run node scripts/gen-readme.js');
+  C.chaptersOf('').forEach(c => {
+    assert.ok(readme.includes('](' + c.id + '/)'), c.id + ' listed in README');
+    assert.ok(readme.includes(c.id + '/?preview=reward2'), c.id + ' preview link');
+  });
+}
+
+/* 上線的章節（不是 draft）每個小單元都要剛好 30 題；draft 不會出現在首頁和家長頁。 */
+function testPublished(C) {
+  require('../assets/unit-score.js');
+  const S = global.UnitScore;
+  C.chapters.filter(c => !c.draft).forEach(c => {
+    loadUnits(c.id).forEach(u => {
+      assert.strictEqual(S.unitItemCount(u), 30, c.id + '/' + u.id + ' has 30 questions');
+    });
+  });
+  const drafts = C.chapters.filter(c => c.draft).map(c => c.id);
+  C.semesters.forEach(sem => {
+    C.chaptersOf(sem.id).forEach(c => assert.ok(!drafts.includes(c.id), c.id + ' draft hidden'));
+  });
+  assert.strictEqual(C.chaptersOf('', '', true).length, C.chapters.length);
+}
+
+/* scripts/new-chapter.js 在暫存的副本裡產生一個新章節，結果要通過命名、資料夾和小單元的檢查。 */
+function testNewChapterTool() {
+  const os = require('os');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'el-newch-'));
+  const copy = (rel) => {
+    const from = path.join(root, rel);
+    const to = path.join(tmp, rel);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    if (fs.statSync(from).isDirectory()) fs.cpSync(from, to, { recursive: true });
+    else fs.copyFileSync(from, to);
+  };
+  ['index.html', 'assets/catalog.js', 'scripts'].forEach(copy);
+  try {
+    const tool = require(path.join(tmp, 'scripts/new-chapter.js'));
+    const id = tool.create({ semester: 'g5b', subject: 'math', unit: 'u1', title: '第 1 單元・測試', units: '1-1:甲,1-2:乙' });
+    assert.strictEqual(id, 'g5b-math-u1');
+    const catFile = path.join(tmp, 'assets/catalog.js');
+    delete require.cache[require.resolve(catFile)];
+    const C = require(catFile);
+    const entry = C.chapter(id);
+    assert.ok(entry && entry.draft === true && entry.semester === 'g5b' && entry.subject === 'math', 'registered as draft');
+    assert.ok(!entry.legacy);
+    assert.ok(NEW_CHAPTER_ID.test(id));
+    assert.deepStrictEqual(entry.units.map(u => u.id), ['1-1', '1-2']);
+    assert.strictEqual(C.chaptersOf('g5b').length, 0, 'draft is hidden');
+    const html = fs.readFileSync(path.join(tmp, id, 'index.html'), 'utf8');
+    assert.ok(!html.includes('{{'), 'template filled');
+    assert.ok(html.includes('?v=' + siteVersion()), 'new page uses the site version');
+    assert.ok(html.includes('href="../' + tool.subjectHash('g5b', 'math') + '">⬅ 回科目</a>'), 'back goes to its subject');
+    assert.ok(html.includes('id="unitBackBtn">⬅ 回單元</button>'));
+    const game = fs.readFileSync(path.join(tmp, id, 'game.js'), 'utf8');
+    assert.ok(game.includes('"chapter": "' + id + '"'));
+    const window = {};
+    vm.runInContext(fs.readFileSync(path.join(tmp, id, 'data.js'), 'utf8'), vm.createContext({ window }));
+    const made = JSON.parse(JSON.stringify(window.UNITS));
+    assert.deepStrictEqual(made.map(u => u.id), ['1-1', '1-2']);
+    made.forEach(u => assert.deepStrictEqual(u.levels.map(l => l.id), ['hand', 'idea', 'boss', 'adv']));
+    assert.throws(() => tool.create({ semester: 'g5b', subject: 'math', unit: 'u1' }), /已經存在/);
+    assert.throws(() => tool.create({ semester: 'g7a', subject: 'math', unit: 'u2' }));
+    assert.throws(() => tool.create({ semester: 'g5b', subject: 'math', unit: 'U_2' }));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
 function main() {
   const C = loadCatalog();
   testShape(C);
@@ -236,6 +341,10 @@ function main() {
   testFrozenLegacy(C);
   testFolders(C);
   testPagesLoadCatalog();
+  testVersions();
+  testReadme(C);
+  testPublished(C);
+  testNewChapterTool();
   console.log('catalog check passed (' + C.chapters.length + ' 章節, ' + C.unitKeys().length + ' 小單元)');
 }
 
