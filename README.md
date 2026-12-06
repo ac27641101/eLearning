@@ -31,7 +31,9 @@
 - 英文
   - [Unit 3–4・期末複習](english-u34/)（小單元含 `exam` 模擬考、`exam2` 模擬考二・各校考題）
 
-新單元只要把資料夾放進這個專案，再在 `assets/hub.js` 的 `UNITS` 陣列加一筆（填好 `subject`）。新頁面請在 `<head>` 引入 `assets/gate.js`（路徑用相對路徑）。
+新單元只要把資料夾放進這個專案，再在總目錄 `assets/catalog.js` 的 `chapters` 加一筆（填好 `semester`、`subject`、小單元 `units`）。首頁、家長頁和測試都讀這份總目錄，不用再改 `hub.js` 或 `parent.js`。新頁面請在 `<head>` 引入 `assets/gate.js`（路徑用相對路徑）。
+
+五上的舊章節在總目錄標 `legacy: true`，id 一個字都不能改（`test/catalog.js` 會擋）。新章節 id 用「學期-科目-單元」，例如 `g5b-math-u1`：只用小寫英數和 `-`，不能有 `__`。
 
 ## 登入
 
@@ -76,7 +78,7 @@ Email/Password 登入維持開啟。孩子帳號是 `ysc@kids.local`、`ytc@kids
 
 ## 發佈時要換版本
 
-GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261206b`），包含 `gate.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
+GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261207a`），包含 `gate.js`、`catalog.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
 
 ## 獎勵
 

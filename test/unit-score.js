@@ -11,6 +11,7 @@ const vm = require('vm');
 const root = path.join(__dirname, '..');
 require(path.join(root, 'assets/unit-score.js'));
 const S = global.UnitScore;
+const CAT = require(path.join(root, 'assets/catalog.js'));
 
 const IDS = ['lv1', 'lv2', 'lv3', 'lv4'];
 const ISO = '2026-11-12';
@@ -186,13 +187,13 @@ function testCopyAndSubjectLinks() {
     assert.ok(!html.includes('resetBtn'), unit);
     assert.ok(!html.includes('style.css'), unit);
     const versions = {
-      '../assets/gate.js': '20261206b',
-      '../assets/subject.css': '20261206b',
-      '../assets/subject-play.js': '20261206b',
-      '../assets/unit-score.js': '20261206b',
-      '../assets/reward-approve.js': '20261206b',
-      'data.js': '20261206b',
-      'game.js': '20261206b'
+      '../assets/gate.js': '20261207a',
+      '../assets/subject.css': '20261207a',
+      '../assets/subject-play.js': '20261207a',
+      '../assets/unit-score.js': '20261207a',
+      '../assets/reward-approve.js': '20261207a',
+      'data.js': '20261207a',
+      'game.js': '20261207a'
     };
     Object.keys(versions).forEach(file => {
       assert.ok(html.includes(file + '?v=' + versions[file]), unit + ' ' + file);
@@ -258,10 +259,10 @@ function testCopyAndSubjectLinks() {
   const hubPage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(hubPage.includes('id="subjectBack"') && hubPage.includes('⬅ 回全部科目'));
   ['assets/gate.js', 'assets/hub.css', 'assets/hub.js'].forEach(file => {
-    assert.ok(hubPage.includes(file + '?v=20261206b'), 'hub ' + file);
+    assert.ok(hubPage.includes(file + '?v=20261207a'), 'hub ' + file);
   });
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-  assert.ok(readme.includes('?v=20261206b') && readme.includes('每次發佈'), 'readme tells you to bump the asset version');
+  assert.ok(readme.includes('?v=20261207a') && readme.includes('每次發佈'), 'readme tells you to bump the asset version');
   assert.strictEqual(S.ATTEMPT_LIMIT, 3);
   assert.strictEqual(S.NEED_MINUTES_30, 26);
   assert.strictEqual(S.NEED_MINUTES_60, 30);
@@ -269,12 +270,12 @@ function testCopyAndSubjectLinks() {
   assert.ok(play.includes("document.addEventListener('el-scores-ready', refreshAfterScores);"));
   assert.ok(play.includes('st.examBest = n'), 'a finished mock exam stores examBest');
   const parentPage = fs.readFileSync(path.join(root, 'parent/index.html'), 'utf8');
-  assert.ok(parentPage.includes('../assets/gate.js?v=20261206b'), 'parent gate');
-  assert.ok(parentPage.includes('../assets/reward-approve.js?v=20261206b'), 'parent approve');
-  assert.ok(parentPage.includes('parent.css?v=20261206b'), 'parent css');
-  assert.ok(parentPage.includes('parent.js?v=20261206b'), 'parent js');
+  assert.ok(parentPage.includes('../assets/gate.js?v=20261207a'), 'parent gate');
+  assert.ok(parentPage.includes('../assets/reward-approve.js?v=20261207a'), 'parent approve');
+  assert.ok(parentPage.includes('parent.css?v=20261207a'), 'parent css');
+  assert.ok(parentPage.includes('parent.js?v=20261207a'), 'parent js');
   ['../assets/hub.css', '../assets/unit-score.js'].forEach(file => {
-    assert.ok(parentPage.includes(file + '?v=20261206b'), 'parent ' + file);
+    assert.ok(parentPage.includes(file + '?v=20261207a'), 'parent ' + file);
   });
   assert.ok(parentPage.includes('⬅ 回學習島'));
 }
@@ -706,24 +707,24 @@ function testNewSubjects() {
     assert.ok(html.includes('id="homeBtn"'), dir);
     assert.ok(!html.includes('回學習島'), dir);
     const versions = {
-      '../assets/subject.css': '20261206b',
-      '../assets/subject-play.js': '20261206b',
-      '../assets/reward-approve.js': '20261206b',
-      'data.js': '20261206b',
-      'game.js': '20261206b',
-      '../assets/gate.js': '20261206b',
-      '../assets/unit-score.js': '20261206b'
+      '../assets/subject.css': '20261207a',
+      '../assets/subject-play.js': '20261207a',
+      '../assets/reward-approve.js': '20261207a',
+      'data.js': '20261207a',
+      'game.js': '20261207a',
+      '../assets/gate.js': '20261207a',
+      '../assets/unit-score.js': '20261207a'
     };
     Object.keys(versions).forEach(file => {
       assert.ok(html.includes(file + '?v=' + versions[file]), dir + ' ' + file);
     });
     assert.ok(game.includes('"chapter": "' + dir + '"'), dir);
-    assert.ok(hub.includes("href: '" + dir + "/'"), dir);
-    assert.ok(parentJs.includes("chapter: '" + dir + "'"), dir);
+    const entry = CAT.chapter(dir);
+    assert.ok(entry && entry.subject === spec.subject, dir + ' is in assets/catalog.js');
     const units = loadChapterUnits(dir);
     assert.deepStrictEqual(units.map(u => u.id), spec.ids, dir + ' unit ids');
     units.forEach(unit => {
-      assert.ok(parentJs.includes("id: '" + unit.id + "'"), unit.id);
+      assert.ok(entry.units.some(u => u.id === unit.id), unit.id);
       assert.strictEqual(unit.levels.length, 4, unit.id);
       assert.deepStrictEqual(unit.levels.map(lv => lv.id), ['hand', 'idea', 'boss', 'adv'], unit.id);
       assert.deepStrictEqual(unit.levels.map(lv => lv.kind), ['hand', 'idea', 'boss', 'adv'], unit.id);
@@ -794,9 +795,13 @@ function testNewSubjects() {
   });
   assert.strictEqual(questions, 720);
   assert.strictEqual(noTts, 5);
-  assert.ok(parentJs.includes('第七課 美景閒情——詩兩首'));
-  assert.ok(parentJs.includes('10-5 球'));
-  assert.ok(parentJs.includes('7-3～7-4 繪製線對稱圖形與應用'));
+  const unitNames = [];
+  CAT.chapters.forEach(c => c.units.forEach(u => unitNames.push(u.name)));
+  assert.ok(unitNames.includes('第七課 美景閒情——詩兩首'));
+  assert.ok(unitNames.includes('10-5 球'));
+  assert.ok(unitNames.includes('7-3～7-4 繪製線對稱圖形與應用'));
+  assert.ok(hub.includes('CAT.chaptersOf(CAT.currentSemester)'), 'hub reads the catalog');
+  assert.ok(parentJs.includes('CAT.chaptersOf('), 'parent reads the catalog');
   assert.ok(play.includes('ELApprove.voucherDecor'));
   assert.ok(play.includes('ELApprove.attach'));
   assert.ok(!play.includes('爸爸簽名'));
@@ -1011,7 +1016,7 @@ function testRewardApproval() {
   assert.ok(!parentJs.includes('deleteDoc(fb.doc(fb.db, \'users\', uid, \'approvals\''));
   ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34', 'math-u6', 'chinese-u3', 'parent'].forEach(dir => {
     const html = fs.readFileSync(path.join(root, dir, 'index.html'), 'utf8');
-    assert.ok(html.includes('reward-approve.js?v=20261206b'), dir);
+    assert.ok(html.includes('reward-approve.js?v=20261207a'), dir);
     assert.ok(!html.includes('爸爸簽名'), dir);
   });
 }
@@ -1036,3 +1041,4 @@ console.log('unit-score tests passed');
 require('./option-length.js').main();
 require('./fact-unique.js').main();
 require('./polarity-dup.js').main();
+require('./catalog.js').main();

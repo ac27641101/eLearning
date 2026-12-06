@@ -1,124 +1,20 @@
-/* 新增單元時，在 UNITS 加一筆，並放上同名資料夾。
-   href 用相對路徑（大小寫要和資料夾一樣）。
-   subject 用 SUBJECTS 的 id。沒有單元的科目仍會出現，標成「尚未開放」。 */
+/* 學習島首頁。新增單元時，在 assets/catalog.js 加一筆（或用 scripts/new-chapter.js），
+   再放上同名資料夾。沒有單元的科目仍會出現，標成「尚未開放」。 */
 (function () {
   'use strict';
 
-  var SUBJECTS = [
-    { id: 'chinese', name: '國語', icon: '📖' },
-    { id: 'math', name: '數學', icon: '🔢' },
-    { id: 'social', name: '社會', icon: '🧭' },
-    { id: 'science', name: '自然', icon: '🌿' },
-    { id: 'english', name: '英文', icon: '🔤' }
-  ];
-
-  var UNITS = [
-    {
-      subject: 'chinese',
-      href: 'chinese-u3/',
-      icon: '📖',
-      title: '五上國語\n第參單元',
-      desc: '第七課到第九課'
-    },
-    {
-      subject: 'chinese',
-      href: 'chinese-u4/',
-      icon: '✨',
-      title: '第 4 單元\n・平凡中的特別',
-      desc: '第十課到第十二課'
-    },
-    {
-      subject: 'chinese',
-      href: 'chinese-exam/',
-      icon: '📝',
-      title: '第參、肆單元\n・段考模擬考',
-      desc: '第七課到第十二課・他校段考題改寫'
-    },
-    {
-      subject: 'math',
-      href: 'math-u6/',
-      icon: '➗',
-      title: '第 6 單元\n・異分母分數的加減',
-      desc: '加法、減法、分數的應用'
-    },
-    {
-      subject: 'math',
-      href: 'math-u7/',
-      icon: '🔷',
-      title: '第 7 單元\n・線對稱圖形',
-      desc: '對稱軸、對稱點，和剪紙'
-    },
-    {
-      subject: 'math',
-      href: 'math-u8/',
-      icon: '✖️',
-      title: '第 8 單元\n・整數四則運算',
-      desc: '連除、多步驟、分配律、平均'
-    },
-    {
-      subject: 'math',
-      href: 'math-u9/',
-      icon: '📐',
-      title: '第 9 單元\n・面積',
-      desc: '平行四邊形、三角形、梯形'
-    },
-    {
-      subject: 'math',
-      href: 'math-u10/',
-      icon: '🔺',
-      title: '第 10 單元\n・柱體、錐體和球',
-      desc: '分類、構成要素、展開圖和球'
-    },
-    {
-      subject: 'social',
-      href: 'social-ch3/',
-      icon: '🌾',
-      title: '第 3 單元\n・臺灣的物產資源',
-      desc: '第三單元：田裡、牧場海洋、山林與山城'
-    },
-    {
-      subject: 'social',
-      href: 'social-g5/',
-      icon: '🧭',
-      title: '第 4 單元\n・看見福爾摩沙',
-      desc: '第四單元：從潟湖貿易走到大航海時代'
-    },
-    {
-      subject: 'social',
-      href: 'social-exam/',
-      icon: '📝',
-      title: '第三、四單元\n・段考模擬考',
-      desc: '物產資源和大航海時期・他校段考題改寫'
-    },
-    {
-      subject: 'science',
-      href: 'science-ch3/',
-      icon: '🧪',
-      title: '第 3 單元\n・神奇的水溶液',
-      desc: '第三單元：水溶液、酸鹼和導電'
-    },
-    {
-      subject: 'science',
-      href: 'science-ch4/',
-      icon: '🍎',
-      title: '第 4 單元\n・力與運動',
-      desc: '第四單元：地球引力、測量力和摩擦力'
-    },
-    {
-      subject: 'science',
-      href: 'science-exam/',
-      icon: '📝',
-      title: '第三、四單元\n・段考模擬考',
-      desc: '水溶液和力與運動・他校段考題改寫'
-    },
-    {
-      subject: 'english',
-      href: 'english-u34/',
-      icon: '📘',
-      title: 'Unit 3–4\n・期末複習',
-      desc: '休閒活動、作息時間、弱點加強、模擬考'
-    }
-  ];
+  /* 科目和單元都從總目錄 assets/catalog.js 來（ELCatalog），這裡不再另外列。 */
+  var CAT = window.ELCatalog;
+  var SUBJECTS = CAT.subjects;
+  var UNITS = CAT.chaptersOf(CAT.currentSemester).map(function (chapter) {
+    return {
+      subject: chapter.subject,
+      href: chapter.id + '/',
+      icon: chapter.icon,
+      title: chapter.title,
+      desc: chapter.desc
+    };
+  });
 
   var subjectList = document.getElementById('subject-list');
   var unitList = document.getElementById('unit-list');
