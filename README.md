@@ -68,7 +68,7 @@
 
 ## 家長頁
 
-家長登入後，從學習島進 [家長頁](parent/)。每個孩子會列出國語、數學、社會、自然、英文的每個小單元：最好星星 / 30、已用次數 / 3、Switch 分鐘（0、30 或 60），錯題，以及這個孩子總共得到的 Switch 分鐘。英文模擬考如果有考卷分數，會顯示最好成績 / 100。
+家長登入後，從學習島進 [家長頁](parent/)。每個孩子的小單元依學期分組（學期 → 科目 → 章節）：目前學期預設打開，以前的學期收起來，標題列有那學期的 Switch 分鐘小計。上方的已獲得／已核准／待核准、兌換券清單和全家合計仍然包含所有學期。每個孩子會列出國語、數學、社會、自然、英文的每個小單元：最好星星 / 30、已用次數 / 3、Switch 分鐘（0、30 或 60），錯題，以及這個孩子總共得到的 Switch 分鐘。英文模擬考如果有考卷分數，會顯示最好成績 / 100。
 
 26 顆星是 30 分鐘，30 顆星是 60 分鐘。每個小單元分開算，再把分鐘加總。
 
@@ -91,7 +91,7 @@ Email/Password 登入維持開啟。孩子帳號是 `ysc@kids.local`、`ytc@kids
 
 ## 發佈時要換版本
 
-GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要跑 `node scripts/bump-version.js`（或自己指定版本，例如 `node scripts/bump-version.js 20261207b`），把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261207c`），包含 `gate.js`、`catalog.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
+GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要跑 `node scripts/bump-version.js`（或自己指定版本，例如 `node scripts/bump-version.js 20261207b`），把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261207d`），包含 `gate.js`、`catalog.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
 
 ## 獎勵
 

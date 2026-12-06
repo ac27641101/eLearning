@@ -1045,3 +1045,4 @@ require('./fact-unique.js').main();
 require('./polarity-dup.js').main();
 require('./catalog.js').main();
 require('./hub-routes.js').main();
+require('./parent-fixture.js').main().catch(err => { console.error(err); process.exit(1); });

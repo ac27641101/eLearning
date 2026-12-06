@@ -14,10 +14,26 @@
     return {
       subject: subject.name,
       chapters: CAT.chaptersOf('', subject.id).map(function (chapter) {
-        return { chapter: chapter.id, name: chapter.parentName, units: chapter.units };
+        return { chapter: chapter.id, semester: chapter.semester, name: chapter.parentName, units: chapter.units };
       })
     };
   }).filter(function (subject) { return subject.chapters.length > 0; });
+
+  /* 家長頁依學期分組：學期 → 科目 → 章節。沒有單元的學期不列。
+     目前學期預設打開，以前的學期收起來（標題列有這學期的分鐘小計）。 */
+  var SEMESTER_VIEW = CAT.semesters.map(function (sem) {
+    return {
+      id: sem.id,
+      name: sem.name,
+      full: sem.full,
+      subjects: CATALOG.map(function (subject) {
+        return {
+          subject: subject.subject,
+          chapters: subject.chapters.filter(function (block) { return block.semester === sem.id; })
+        };
+      }).filter(function (subject) { return subject.chapters.length > 0; })
+    };
+  }).filter(function (sem) { return sem.subjects.length > 0; });
 
   var knownIds = {};
   CATALOG.forEach(function (subject) {
@@ -59,6 +75,21 @@
     return Object.keys(child.scores).reduce(function (sum, key) {
       return sum + UnitScore.switchMinutes(child.scores[key]);
     }, 0);
+  }
+
+  /* 某一學期的 Switch 分鐘小計（只是把那學期的小單元加起來，總數仍是 totalMinutes）。 */
+  function semesterMinutes(child, sem) {
+    if (!child.scores) return 0;
+    var sum = 0;
+    sem.subjects.forEach(function (subject) {
+      subject.chapters.forEach(function (block) {
+        block.units.forEach(function (unit) {
+          var raw = child.scores[block.chapter + '__' + unit.id];
+          if (raw) sum += UnitScore.switchMinutes(raw);
+        });
+      });
+    });
+    return sum;
   }
 
   function examBits(child) {
@@ -173,8 +204,11 @@
       subject.chapters.forEach(function (block) {
         block.units.forEach(function (unit) {
           if (!unitPlayed(child, block.chapter, unit)) return;
+          var semName = block.semester !== CAT.currentSemester && CAT.semester(block.semester)
+            ? CAT.semester(block.semester).name + '・'
+            : '';
           rows.push({
-            name: block.name + '・' + unit.name,
+            name: semName + block.name + '・' + unit.name,
             at: playedStamp(child, block.chapter, unit.id)
           });
         });
@@ -266,10 +300,17 @@
         return '模擬考最好 ' + item.examBest + ' / 100';
       }).join('　') + '</p>';
     }
-    CATALOG.forEach(function (subject) {
-      var open = subjectHasPlay(child, subject) ? ' open' : '';
-      html += '<details class="subject-fold"' + open + '><summary>' + esc(subject.subject) + '</summary>';
-      subject.chapters.forEach(function (block) { html += chapterHtml(child, block); });
+    SEMESTER_VIEW.forEach(function (sem) {
+      var semOpen = sem.id === CAT.currentSemester ? ' open' : '';
+      html += '<details class="semester-fold" data-semester="' + esc(sem.id) + '"' + semOpen + '>' +
+        '<summary><span class="sem-name">' + esc(sem.full) + '</span>' +
+        '<span class="sem-min">Switch ' + semesterMinutes(child, sem) + ' 分鐘</span></summary>';
+      sem.subjects.forEach(function (subject) {
+        var open = subjectHasPlay(child, subject) ? ' open' : '';
+        html += '<details class="subject-fold"' + open + '><summary>' + esc(subject.subject) + '</summary>';
+        subject.chapters.forEach(function (block) { html += chapterHtml(child, block); });
+        html += '</details>';
+      });
       html += '</details>';
     });
     html += extraHtml(child);
