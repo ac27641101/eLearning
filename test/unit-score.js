@@ -252,12 +252,12 @@ function testCopyAndSubjectLinks() {
   assert.ok(!clearFn.includes('rev + 1'), 'clearing stars does not spend a new revision');
 
   const hub = fs.readFileSync(path.join(root, 'assets/hub.js'), 'utf8');
-  assert.ok(hub.includes("id === 'subjects'"));
+  assert.ok(hub.includes("bits[0] === 'subjects'"));
   assert.ok(hub.includes('function showSubjects'));
   assert.ok(hub.includes('function showChapters'));
-  assert.ok(hub.includes('if (id) showChapters(id);'));
-  assert.ok(hub.includes("location.pathname + location.search + '#/subjects'"));
-  assert.ok(hub.includes('showSubjects();'));
+  assert.ok(hub.includes("return semesterId === CURRENT ? '#/subjects' : '#/' + semesterId;"));
+  assert.ok(hub.includes("location.pathname + location.search + target"));
+  /* 網址、學期切換、返回一層的行為測試在 test/hub-routes.js */
   const hubPage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.ok(hubPage.includes('id="subjectBack"') && hubPage.includes('⬅ 回全部科目'));
   ['assets/gate.js', 'assets/hub.css', 'assets/hub.js'].forEach(file => {
@@ -802,7 +802,7 @@ function testNewSubjects() {
   assert.ok(unitNames.includes('第七課 美景閒情——詩兩首'));
   assert.ok(unitNames.includes('10-5 球'));
   assert.ok(unitNames.includes('7-3～7-4 繪製線對稱圖形與應用'));
-  assert.ok(hub.includes('CAT.chaptersOf(CAT.currentSemester)'), 'hub reads the catalog');
+  assert.ok(hub.includes('CAT.chaptersOf(semesterId)'), 'hub reads the catalog');
   assert.ok(parentJs.includes('CAT.chaptersOf('), 'parent reads the catalog');
   assert.ok(play.includes('ELApprove.voucherDecor'));
   assert.ok(play.includes('ELApprove.attach'));
@@ -1044,3 +1044,4 @@ require('./option-length.js').main();
 require('./fact-unique.js').main();
 require('./polarity-dup.js').main();
 require('./catalog.js').main();
+require('./hub-routes.js').main();

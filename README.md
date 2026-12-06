@@ -8,7 +8,9 @@
 
 單元清單和下面的預覽網址都由 `node scripts/gen-readme.js` 依總目錄 `assets/catalog.js` 產生，不要手改。
 
-進站後先選科目（國語、數學、社會、自然、英文）。還沒有單元的科目仍會出現，上面寫「尚未開放」。點進科目後才看到單元，可以回到科目清單。
+進站後先看到「目前學期」（總目錄的 `currentSemester`，現在是五上）的五個科目，上方有「五上｜五下｜六上｜六下」四顆學期按鈕；切換學期不算一層，返回鍵仍是一次退一層。還沒有單元的學期顯示「即將推出」。網址：`#/subjects`＝目前學期、`#/g5b`＝五下、`#/g5b/math`＝五下數學；舊網址 `#/math` 仍是五上數學。
+
+選科目（國語、數學、社會、自然、英文）。還沒有單元的科目仍會出現，上面寫「尚未開放」。點進科目後才看到單元，可以回到科目清單。
 
 章節資料夾名稱和小單元 id 寫進雲端之後就不能改。
 
@@ -89,7 +91,7 @@ Email/Password 登入維持開啟。孩子帳號是 `ysc@kids.local`、`ytc@kids
 
 ## 發佈時要換版本
 
-GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要跑 `node scripts/bump-version.js`（或自己指定版本，例如 `node scripts/bump-version.js 20261207b`），把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261207b`），包含 `gate.js`、`catalog.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
+GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要跑 `node scripts/bump-version.js`（或自己指定版本，例如 `node scripts/bump-version.js 20261207b`），把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261207c`），包含 `gate.js`、`catalog.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
 
 ## 獎勵
 

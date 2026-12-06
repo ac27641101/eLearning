@@ -30,9 +30,9 @@ function args(argv) {
   return out;
 }
 
-/* 「回科目」回到這一學期的這一科。 */
+/* 「回科目」回到這一學期的這一科（首頁 #/<學期>/<科目>）。 */
 function subjectHash(semester, subject) {
-  return '#/' + subject;
+  return '#/' + semester + '/' + subject;
 }
 
 function q(text) {
