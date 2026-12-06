@@ -84,6 +84,13 @@
       desc: '第四單元：從潟湖貿易走到大航海時代'
     },
     {
+      subject: 'social',
+      href: 'social-exam/',
+      icon: '📝',
+      title: '第三、四單元\n・段考模擬考',
+      desc: '物產資源和大航海時期・他校段考題改寫'
+    },
+    {
       subject: 'science',
       href: 'science-ch3/',
       icon: '🧪',
@@ -96,6 +103,13 @@
       icon: '🍎',
       title: '第 4 單元\n・力與運動',
       desc: '第四單元：地球引力、測量力和摩擦力'
+    },
+    {
+      subject: 'science',
+      href: 'science-exam/',
+      icon: '📝',
+      title: '第三、四單元\n・段考模擬考',
+      desc: '水溶液和力與運動・他校段考題改寫'
     },
     {
       subject: 'english',
