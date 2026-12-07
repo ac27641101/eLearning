@@ -10,7 +10,6 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const vm = require('vm');
 
 const root = path.join(__dirname, '..');
 require(path.join(root, 'assets/unit-score.js'));
@@ -19,17 +18,9 @@ const S = global.UnitScore;
 const P = global.SubjectPlay;
 const { loadCatalog, loadUnits } = require('./catalog.js');
 
-/* 引擎裡瀏覽器專用的句子比對，抽出來在 Node 跑（同一份程式碼，不另外抄一份規則）。 */
-function engineSentence() {
-  const src = fs.readFileSync(path.join(root, 'assets/subject-play.js'), 'utf8');
-  const a = src.indexOf('  function canonSentence(tokens) {');
-  const b = src.indexOf('  function spellDiff(');
-  assert.ok(a > 0 && b > a, 'canonSentence / sentenceOk found in subject-play.js');
-  const ctx = vm.createContext({});
-  vm.runInContext(src.slice(a, b) + '\nthis.sentenceOk = sentenceOk;', ctx);
-  return ctx.sentenceOk;
-}
-const sentenceOk = engineSentence();
+/* 句子比對規則在 SubjectPlay.sentenceOk（與遊玩、測驗同一份程式，不另外抄）。 */
+assert.ok(typeof P.sentenceOk === 'function', 'sentenceOk is exported for Node dry-run');
+const sentenceOk = P.sentenceOk;
 
 const BANK_MODES = ['mc', 'card', 'keypad', 'tiles', 'order'];
 const PAPER_SINGLE = ['spell', 'sentence', 'form'];

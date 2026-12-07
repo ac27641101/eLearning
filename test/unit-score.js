@@ -1062,8 +1062,54 @@ function testRewardApproval() {
   });
 }
 
+
+/* 英文排句子：He's / He is 都算對時，正確英文仍出示課本寫法，並加上「你的寫法也對」。 */
+function testSentenceAltFeedback() {
+  require(path.join(root, 'assets/subject-play.js'));
+  const P = global.SubjectPlay;
+  assert.ok(P && P.altWritingNote && P.sentenceOk && P.showSentence, 'sentence helpers are exported');
+
+  const units = loadChapterUnits('english-u34');
+  const weak = units.find(u => u.id === 'weak');
+  let roy = null;
+  weak.levels.forEach(lv => lv.questions.forEach(q => { if (q.id === 'wk4-3') roy = q; }));
+  assert.ok(roy && roy.accept && roy.accept.length >= 2, 'wk4-3 Roy has alternates');
+  const canon = roy.tokens;
+  const altHes = roy.accept.find(a => a.some(t => String(t).replace(/[’‘]/g, "'") === "He's"));
+  assert.ok(altHes, 'wk4-3 accepts He\'s');
+  assert.strictEqual(P.showSentence(canon), "No, he isn't. He is twelve years old.");
+  assert.strictEqual(P.showSentence(altHes), "No, he isn't. He's twelve years old.");
+  assert.strictEqual(P.sentenceOk(canon, roy.accept), true);
+  assert.strictEqual(P.sentenceOk(altHes, roy.accept), true);
+  assert.strictEqual(P.altWritingNote(altHes, canon, true), '你的寫法也對');
+  assert.strictEqual(P.altWritingNote(canon, canon, true), '');
+  assert.strictEqual(P.altWritingNote(altHes, canon, false), '');
+  assert.strictEqual(P.altWritingNote(['He', 'is', 'ten'], canon, false), '');
+  assert.strictEqual(P.altWritingNote([], canon, true), '');
+
+  const exam = units.find(u => u.id === 'exam');
+  let h3 = null;
+  exam.levels.forEach(lv => lv.questions.forEach(q => { if (q.id === 'H3') h3 = q; }));
+  assert.ok(h3 && h3.mode === 'form', 'exam H3 is a form sentence');
+  const hesPlay = h3.accept.find(a => a.some(t => String(t).replace(/[’‘]/g, "'") === "He's"));
+  assert.ok(hesPlay, 'H3 accepts He\'s playing');
+  assert.strictEqual(P.sentenceOk(hesPlay, h3.accept), true);
+  assert.strictEqual(P.altWritingNote(hesPlay, h3.tokens, true), '你的寫法也對');
+  assert.strictEqual(P.altWritingNote(h3.tokens, h3.tokens, true), '');
+
+  const play = fs.readFileSync(path.join(root, 'assets/subject-play.js'), 'utf8');
+  assert.ok(play.includes('const note = altWritingNote(got, q.tokens, ok)'));
+  assert.ok(play.includes("note ? '<p class=\"alt-ok\">' + esc(note) + '</p>'"));
+  assert.ok(play.includes('note: (got, ok) => altWritingNote(got, q.tokens, ok)'));
+  assert.ok(play.includes('note: (got, ok) => altWritingNote(got && got.words, q.tokens, ok)'));
+  assert.ok(play.includes("it.ok && it.note ? ' <span class=\"alt-ok\">' + esc(it.note)"));
+  const css = fs.readFileSync(path.join(root, 'assets/subject.css'), 'utf8');
+  assert.ok(css.includes('.alt-ok{'));
+}
+
 testPartialRestartDoesNotBecomeLastRun();
 testNewSubjects();
+testSentenceAltFeedback();
 testRewardApproval();
 testLevelMarkAndReview();
 testPartialRunIsExplained();

@@ -75,12 +75,41 @@
     return s;
   }
 
+  /* 排句子題：accept 裡的縮寫（He's）和原型（He is）都算對。
+     畫面上的「正確英文」仍出示課本寫法；若孩子用了另一種對的寫法，另外註明「你的寫法也對」。 */
+  function showSentence(tokens) {
+    return tokens.join(' ').replace(/\s+([?.!,])/g, '$1');
+  }
+  function canonSentence(tokens) {
+    let s = tokens.map(t => String(t).replace(/[’‘]/g, "'")).join(' ');
+    s = s.replace(/\s+([?.!,])/g, '$1');
+    s = s.replace(/\s+/g, ' ').trim().toLowerCase();
+    s = s.replace(/\bdoesn't\b/g, 'does not');
+    s = s.replace(/\bdon't\b/g, 'do not');
+    s = s.replace(/\bisn't\b/g, 'is not');
+    s = s.replace(/\bshe's\b/g, 'she is');
+    s = s.replace(/\bhe's\b/g, 'he is');
+    s = s.replace(/\bit's\b/g, 'it is');
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  function sentenceOk(got, accepts) {
+    const g = canonSentence(got || []);
+    return (accepts || []).some(a => canonSentence(a) === g);
+  }
+  function altWritingNote(got, tokens, ok) {
+    if (!ok || !got || !got.length) return '';
+    return showSentence(got) !== showSentence(tokens) ? '你的寫法也對' : '';
+  }
+
   root.SubjectPlay = {
     cardSay: cardSay,
     spokenStem: spokenStem,
     parseValue: parseValue,
     valuesEqual: valuesEqual,
-    keypadPush: keypadPush
+    keypadPush: keypadPush,
+    showSentence: showSentence,
+    sentenceOk: sentenceOk,
+    altWritingNote: altWritingNote
   };
 
   if (typeof document === 'undefined') return;
@@ -1362,25 +1391,6 @@
       speakEN(text, +btn.dataset.rate).then(status => { if (status !== 'ok') showFallback(); });
     }));
   }
-  function showSentence(tokens) {
-    return tokens.join(' ').replace(/\s+([?.!,])/g, '$1');
-  }
-  function canonSentence(tokens) {
-    let s = tokens.map(t => String(t).replace(/[’‘]/g, "'")).join(' ');
-    s = s.replace(/\s+([?.!,])/g, '$1');
-    s = s.replace(/\s+/g, ' ').trim().toLowerCase();
-    s = s.replace(/\bdoesn't\b/g, 'does not');
-    s = s.replace(/\bdon't\b/g, 'do not');
-    s = s.replace(/\bisn't\b/g, 'is not');
-    s = s.replace(/\bshe's\b/g, 'she is');
-    s = s.replace(/\bhe's\b/g, 'he is');
-    s = s.replace(/\bit's\b/g, 'it is');
-    return s.replace(/\s+/g, ' ').trim();
-  }
-  function sentenceOk(got, accepts) {
-    const g = canonSentence(got || []);
-    return (accepts || []).some(a => canonSentence(a) === g);
-  }
   function spellDiff(answer, got) {
     const n = Math.max(answer.length, got.length);
     let html = '';
@@ -1562,7 +1572,8 @@
       if (actions) actions.classList.add('done');
       if (ok) { goodItem(q.id); bigCheck(); }
       else missItem(q.id, '句子還不對，這顆星拿不到。', { q: stripTags(q.q), a: yours, c: showSentence(q.tokens) });
-      $('why').innerHTML = nextBtn(index, total) + '<div class="explain" style="margin-top:10px">💡 ' + esc(q.why || '') + '<br>你排成：' + esc(yours) + '</div><p class="spell-fix">正確英文：' + esc(showSentence(q.tokens)) + '</p>';
+      const note = altWritingNote(got, q.tokens, ok);
+      $('why').innerHTML = nextBtn(index, total) + '<div class="explain" style="margin-top:10px">💡 ' + esc(q.why || '') + '<br>你排成：' + esc(yours) + '</div><p class="spell-fix">正確英文：' + esc(showSentence(q.tokens)) + '</p>' + (note ? '<p class="alt-ok">' + esc(note) + '</p>' : '');
       bindNext(next);
     });
   }
@@ -1755,6 +1766,7 @@
         ok: got => sentenceOk(got, q.accept),
         yours: got => (got && got.length) ? showSentence(got) : '（空白）',
         answer: () => showSentence(q.tokens),
+        note: (got, ok) => altWritingNote(got, q.tokens, ok),
         lock: () => tiles.lock()
       };
     }
@@ -1775,6 +1787,7 @@
         ok: got => !!(got && got.formOk && sentenceOk(got.words, q.accept)),
         yours: got => ((got && got.form) || '（沒圈）') + ' / ' + ((got && got.words && got.words.length) ? showSentence(got.words) : '（空白）'),
         answer: () => q.choices[0] + ' / ' + showSentence(q.tokens),
+        note: (got, ok) => altWritingNote(got && got.words, q.tokens, ok),
         lock() { tiles.lock(); box.querySelectorAll('.opt').forEach(b => { b.disabled = true; }); }
       };
     }
@@ -1815,7 +1828,7 @@
         html += '<h4 class="part-title">' + esc(PART_INFO[it.part] || it.part) + '</h4>';
         last = it.part;
       }
-      html += '<div class="paper-q ' + (it.ok ? 'q-ok' : 'q-bad') + '"><div class="q-line"><b>' + esc(it.id) + '</b> ' + esc(it.prompt) + ' ' + (it.ok ? '<span class="pen ok-mark">✔</span>' : '<span class="deduct">−' + it.points + '</span>') + '</div>';
+      html += '<div class="paper-q ' + (it.ok ? 'q-ok' : 'q-bad') + '"><div class="q-line"><b>' + esc(it.id) + '</b> ' + esc(it.prompt) + ' ' + (it.ok ? '<span class="pen ok-mark">✔</span>' : '<span class="deduct">−' + it.points + '</span>') + (it.ok && it.note ? ' <span class="alt-ok">' + esc(it.note) + '</span>' : '') + '</div>';
       if (!it.ok) html += '<div class="mark-row">你的答案 <s>' + esc(it.yours || '（空白）') + '</s>　正解 <span class="pen circle">' + esc(it.answer) + '</span></div>';
       html += '</div>';
     });
@@ -1829,7 +1842,7 @@
     if (!game || game.graded || game.over) return;
     game.graded = true;
     const items = qs.map(q => {
-      let ok, yours, answer;
+      let ok, yours, answer, note = '';
       if (q.group) {
         const got = groups[q.group].read(q);
         ok = got === q.answer;
@@ -1841,6 +1854,7 @@
         ok = w.ok(got);
         yours = w.yours(got);
         answer = w.answer();
+        note = w.note ? w.note(got, ok) : '';
         w.lock();
       }
       const promptText = q.prompt || q.stem || q.q || '';
@@ -1849,7 +1863,7 @@
         S.noteWrong(game.tally, q.id);
         S.rememberWrong(game.tally, { id: q.id, q: promptText, a: yours, c: answer });
       }
-      return { id: q.id, part: q.part, points: q.points, ok: ok, prompt: promptText, yours: yours, answer: answer, why: q.why || '' };
+      return { id: q.id, part: q.part, points: q.points, ok: ok, prompt: promptText, yours: yours, answer: answer, why: q.why || '', note: note };
     });
     if (items.some(it => !it.ok)) Sound.bad(); else Sound.ding();
     const saved = paperBag();
