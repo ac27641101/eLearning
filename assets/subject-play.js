@@ -280,7 +280,9 @@
     const b = S.best(st);
     const tag = S.earned(st, 'reward2') ? '60分鐘' : (S.earned(st, 'reward1') ? '30分鐘' : '');
     const exam = (u.id === 'exam' && typeof st.examBest === 'number') ? '<span class="p-score">考卷 ' + st.examBest + ' / 100</span>' : '';
-    return '<span class="p-score"><b>★ ' + b + '</b> / ' + S.STAR_MAX + (tag ? '・' + tag : '') + '</span>' + exam;
+    const prog = S.runProgressText(st, S.levelIds(u));
+    const going = prog ? '<span class="p-score">' + esc(prog) + '</span>' : '';
+    return '<span class="p-score"><b>★ ' + b + '</b> / ' + S.STAR_MAX + (tag ? '・' + tag : '') + '</span>' + going + exam;
   }
   function showModal(opts) {
     const buttons = opts.buttons || [{ label: '好！', value: true }];
@@ -455,7 +457,7 @@
     if (lessons.length && $('lesson')) {
       const cards = lessons.map(ls => {
         const names = (ls.units || []).map(u => esc(u.name)).join('<br>');
-        const stars = (ls.units || []).map(u => esc(u.tag || u.name) + ' ★' + S.best(loadScore(u))).join('　');
+        const stars = (ls.units || []).map(u => esc(u.tag || u.name) + ' ★' + S.best(loadScore(u)) + (S.runProgress(loadScore(u), S.levelIds(u)) ? '（進行中）' : '')).join('　');
         return '<button type="button" class="portal px" data-lesson="' + esc(ls.id) + '"><span class="p-icon">' + ls.icon + '</span><span class="p-lv">' + esc(ls.tag) + '</span><span class="p-name">' + esc(ls.name) + '</span><span class="p-desc">' + names + '</span><span class="p-score">' + stars + '</span></button>';
       });
       (root.STANDALONE || []).forEach(u => cards.push(unitPortal(u)));
@@ -561,7 +563,7 @@
       banner.textContent = '練習模式，這次不會算星星';
     } else if (replay) {
       banner.hidden = false;
-      banner.textContent = '這一關這次已經算過了，再玩不會改分數。';
+      banner.textContent = S.replayText(st, level.id);
     } else banner.hidden = true;
     if (level.time) startTimer(level.time);
     if (level.paper) renderPaper(level);

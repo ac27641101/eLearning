@@ -366,6 +366,26 @@
     return ids.filter(id => Object.prototype.hasOwnProperty.call(state.run.levels, id)).length;
   }
 
+  /* 這次已經玩了幾關、還沒四關都算完：單元星星（最好一次）要到四關都玩完才會變，
+     所以進行中的單元會顯示 ★0，要另外讓孩子看得到進度。只讀，不改任何資料。 */
+  function runProgress(state, ids) {
+    const list = ids || [];
+    if (!state || !state.run || isPractice(state) || !list.length) return null;
+    const done = runDoneCount(state, list);
+    if (!done || done >= list.length) return null;
+    return { done: done, total: list.length };
+  }
+
+  function runProgressText(state, ids) {
+    const p = runProgress(state, ids);
+    return p ? '進行中 ' + p.done + ' / ' + p.total + ' 關，四關玩完才算進星星' : '';
+  }
+
+  function replayText(state, levelId) {
+    const n = runLevelStars(state, levelId);
+    return '這一關這次已經算過了' + (n === null ? '' : '（★ ' + n + '）') + '，再玩不會改分數。四關都玩完，才會算進單元的星星。';
+  }
+
   /* 完成一關。練習模式、或這一關在本次已經算過，都不寫入。
      四關都完成才把加總放進 scores（最多 3 次），並在跨過 26 / 30 時記下獎勵日期。 */
   function commitLevel(state, info) {
@@ -879,6 +899,9 @@
     levelIds: levelIds,
     runLevelStars: runLevelStars,
     runDoneCount: runDoneCount,
+    runProgress: runProgress,
+    runProgressText: runProgressText,
+    replayText: replayText,
     commitLevel: commitLevel,
     restartRun: restartRun,
     memoryStorage: memoryStorage,

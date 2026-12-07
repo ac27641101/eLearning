@@ -46,7 +46,7 @@ h1.lobby-title{
 }
 .session-chip a,.session-chip button{
   border:3px solid var(--ink);border-radius:999px;background:#c08a55;color:#fff;
-  font:900 14px/1 var(--font);padding:8px 10px;min-height:40px;text-decoration:none;cursor:pointer;
+  font:900 14px/1 var(--font);padding:8px 10px;min-height:44px;text-decoration:none;cursor:pointer;
 }
 .session-chip a{background:#ff9800}
 .session-chip a:focus-visible,.session-chip button:focus-visible{outline:4px solid var(--orange);outline-offset:2px}

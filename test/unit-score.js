@@ -32,6 +32,45 @@ function finishRun(state, total) {
   return last.state;
 }
 
+/* 回報：數學 6-3 列表顯示 0 顆星，一打開卻說「這一關這次已經算過了」。
+   原因是還沒四關都玩完：單元星星只看算完的幾次，進行中的 run 不算。
+   這是設計，不是壞掉；要做到的是：資料完全不動，畫面講清楚「進行中」。 */
+function testPartialRunIsExplained() {
+  const ids = ['hand', 'idea', 'boss', 'adv'];
+  let s = S.emptyState();
+  assert.strictEqual(S.runProgress(s, ids), null, 'no run → no progress note');
+  assert.strictEqual(S.runProgressText(s, ids), '');
+  const first = S.commitLevel(s, { levelId: 'hand', stars: 5, levelIds: ids, iso: ISO });
+  s = first.state;
+  assert.strictEqual(S.best(s), 0, 'a partial run never changes the unit stars');
+  assert.deepStrictEqual(s.scores, []);
+  assert.deepStrictEqual(S.runProgress(s, ids), { done: 1, total: 4 });
+  assert.ok(/進行中 1 \/ 4 關/.test(S.runProgressText(s, ids)));
+  assert.ok(/已經算過了（★ 5）/.test(S.replayText(s, 'hand')));
+  assert.ok(/四關都玩完/.test(S.replayText(s, 'hand')));
+  assert.strictEqual(S.replayText(s, 'idea').indexOf('（★'), -1, 'unplayed level has no star text');
+  const again = S.commitLevel(s, { levelId: 'hand', stars: 8, levelIds: ids, iso: ISO });
+  assert.strictEqual(again.replay, true);
+  assert.strictEqual(again.wrote, false);
+  assert.deepStrictEqual(again.state, s, 'replaying never changes saved data');
+  ['idea', 'boss'].forEach(id => { s = S.commitLevel(s, { levelId: id, stars: 3, levelIds: ids, iso: ISO }).state; });
+  assert.deepStrictEqual(S.runProgress(s, ids), { done: 3, total: 4 });
+  const done = S.commitLevel(s, { levelId: 'adv', stars: 2, levelIds: ids, iso: ISO });
+  assert.strictEqual(done.completed, true);
+  assert.deepStrictEqual(done.state.scores, [13]);
+  assert.strictEqual(S.runProgress(done.state, ids), null, 'finished → no progress note');
+  const used3 = { scores: [1, 2, 3], rewards: {}, run: { levels: { hand: 1 } }, rev: 0 };
+  assert.strictEqual(S.runProgress(S.normalize(used3), ids), null, 'practice mode shows no progress note');
+  const before = JSON.stringify(s);
+  S.runProgressText(s, ids); S.replayText(s, 'hand');
+  assert.strictEqual(JSON.stringify(s), before, 'the helpers only read');
+  /* 子的畫面和引擎用同一個鍵：math-u6 / 6-3 */
+  const box = S.memoryStorage();
+  S.save('math-u6', '6-3', s, box);
+  assert.strictEqual(S.load('math-u6', '6-3', box).run.levels.hand, 5);
+  assert.strictEqual(S.docId('math-u6', '6-3'), 'math-u6__6-3');
+}
+
 function testThreeScoresStayUsed() {
   const box = S.memoryStorage();
   let state = S.emptyState();
@@ -1027,6 +1066,7 @@ testPartialRestartDoesNotBecomeLastRun();
 testNewSubjects();
 testRewardApproval();
 testLevelMarkAndReview();
+testPartialRunIsExplained();
 testThreeScoresStayUsed();
 testOneScoreLeavesTwoChances();
 testTwoScoresLeaveOneChance();
