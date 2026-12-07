@@ -90,7 +90,7 @@ a.px-btn{text-decoration:none;display:inline-flex;align-items:center;justify-con
 .lv-card .lv-st{font-size:22px;color:#3a2a12;font-weight:900}
 .lv-card .lv-st.muted{font-size:14px;font-weight:700;color:#8a7a64}
 .lv-card .lv-st b{color:#6b3a00}
-.lv-review{align-self:flex-start;background:#8d6e63;font-size:15px;padding:6px 12px}
+.lv-review{align-self:flex-start;background:#8d6e63;font-size:15px;padding:6px 12px;min-height:44px}
 .wrong-item{margin:10px 0;padding-top:8px;border-top:2px solid rgba(0,0,0,.12);text-align:left}
 .ans-bad{color:#b3261e}
 .ans-good{color:#2d7a34}
@@ -344,6 +344,34 @@ body.reward-open{overflow:hidden}
 @media (min-width:700px) and (orientation:portrait) and (min-height:900px){
   .opt-char{min-height:140px;font-size:72px}
   .key{min-height:84px;font-size:36px}
+}
+
+/* iPad Air 直式（820x1180）：有圖又有鍵盤時，略縮小方格圖和按鍵，避免「檢查」被 100dvh 裁掉。 */
+@media (min-width:700px) and (orientation:portrait) and (min-height:900px){
+  #play:has(.figwrap):has(.keypad) .gridfig{width:min(100%,340px)}
+  #play:has(.figwrap):has(.keypad) .figwrap{margin-bottom:6px}
+  #play:has(.figwrap):has(.keypad) .key-screen{min-height:64px;font-size:32px;padding:6px 12px}
+  #play:has(.figwrap):has(.keypad) .key{min-height:60px;font-size:28px;padding:6px}
+  #play:has(.figwrap):has(.keypad) .key-hint{margin:4px 0;font-size:15px}
+  #play:has(.figwrap):has(.keypad) .check-btn{min-height:52px;margin-top:8px;font-size:22px}
+}
+
+/* iPad Air 橫式（1180x820）：有圖的題目改成左圖右答，鍵盤整組都看得到、不必往下捲。 */
+@media (min-width:1000px) and (orientation:landscape) and (max-height:900px){
+  #play:not(.arrange-on) #stage:has(.figwrap){
+    display:grid;grid-template-columns:minmax(220px,1fr) minmax(300px,1.15fr);
+    gap:8px 16px;align-items:center;
+  }
+  #play:not(.arrange-on) #stage:has(.figwrap) .figwrap{grid-column:1;grid-row:1;margin:0;align-self:center}
+  #play:not(.arrange-on) #stage:has(.figwrap) .panel{grid-column:2;grid-row:1;min-width:0}
+  #play:not(.arrange-on) #stage:has(.figwrap) .gridfig{width:min(100%,360px)}
+  #play:not(.arrange-on) .key-screen{min-height:56px;font-size:30px;padding:6px 12px}
+  #play:not(.arrange-on) .key{min-height:52px;font-size:26px;padding:4px}
+  #play:not(.arrange-on) .key-hint{margin:4px 0;font-size:14px}
+  #play:not(.arrange-on) .check-btn{min-height:48px;margin-top:8px;font-size:20px}
+  #play:not(.arrange-on) .keypad{gap:6px}
+  #play:not(.arrange-on) .keypad-wrap{max-width:none}
+  #play:not(.arrange-on) .panel{padding:10px}
 }
 
 /* 英文：字母卡、聽力、模擬考。中文註解不出現在卡片上。 */

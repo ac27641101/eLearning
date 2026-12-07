@@ -48,9 +48,9 @@
 .semester-fold > summary .sem-min{font-size:15px;background:#ff9800;color:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 10px}
 .semester-fold > .subject-fold:first-of-type{margin-top:6px}
 .subject-fold{margin-top:12px;background:#fff;border:3px solid var(--ink);border-radius:10px;padding:8px 10px}
-.subject-fold > summary{cursor:pointer;font-size:22px;font-weight:900}
+.subject-fold > summary{cursor:pointer;font-size:22px;font-weight:900;display:flex;align-items:center;min-height:44px}
 .idle-fold{margin:6px 0 10px;color:#6a5a40}
-.idle-fold > summary{cursor:pointer;font-size:15px;font-weight:800}
+.idle-fold > summary{cursor:pointer;font-size:15px;font-weight:800;display:flex;align-items:center;min-height:44px}
 @media (max-width:700px){
   .kid-summary{grid-template-columns:1fr}
 }
@@ -64,12 +64,13 @@
 }
 .test-fold summary{
   cursor:pointer;font-size:18px;font-weight:900;color:#6d675c;padding:6px 2px;
+  display:flex;align-items:center;min-height:44px;
 }
 .test-fold .kid{background:#f4f1ea;color:#6d675c}
 .test-fold .kid h2,.test-fold .total-min,.test-fold .total-min b,.test-fold .account{color:#6d675c}
 .test-fold .subject-block h3,.test-fold .chapter-block h4,.test-fold .score-name{color:#6d675c}
 .wrong-fold{margin:0 0 8px;background:#fff;padding:8px 10px}
-.wrong-fold summary{cursor:pointer;font-size:15px}
+.wrong-fold summary{cursor:pointer;font-size:15px;display:flex;align-items:center;min-height:44px}
 .wrong-level{margin-top:8px;text-align:left}
 .wrong-item{margin:6px 0;line-height:1.45}
 .ans-bad{color:#b3261e}
