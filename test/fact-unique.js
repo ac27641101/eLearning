@@ -1,4 +1,4 @@
-/* Every quiz question declares factKey (the fact) and qtype (choice, tf, cloze, or match).
+/* Every quiz question declares factKey (the fact) and qtype (choice, tf, cloze, match, number for keypad answers, or order for tile/ordering questions).
    The same fact may be tested again only as a different question type.
    Within one type, a fact key may appear only once in a 小單元. */
 const fs = require('fs');
