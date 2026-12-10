@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<script src="../../assets/gate.js?v=20261210a"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>水溶液實驗室（試玩版）</title>
+<link rel="stylesheet" href="../../assets/subject.css?v=20261210a">
+<link rel="stylesheet" href="lab.css?v=20261210a">
+</head>
+<body class="lab-body">
+<div class="sky-deco" aria-hidden="true">
+<div class="cloud"></div>
+<div class="cloud c2"></div>
+</div>
+
+<div class="app lab-app" id="app">
+  <header class="topbar">
+    <button type="button" class="px-btn home-btn" id="backBtn">⬅ 回互動專區</button>
+    <div class="title px" id="topTitle">🧪 水溶液實驗室（試玩版）</div>
+    <button type="button" class="px-btn mute-btn" id="muteBtn" aria-label="音效開關">🔊</button>
+  </header>
+
+  <section class="screen active" id="mapScreen">
+    <h1 class="lobby-title lab-map-title">水溶液實驗室</h1>
+    <p class="lab-story px" id="story">酸雨魔王把實驗室的藥水全部弄亂了！<br>動手做實驗，找出真相，一站一站打倒怪物。</p>
+    <div class="lab-map px" id="map"></div>
+    <p class="lab-returning" id="returningNote" hidden></p>
+  </section>
+
+  <section class="screen" id="stageScreen">
+    <div class="lab-hud">
+      <div class="lab-foe px" id="foe">
+        <div class="lab-foe-art" id="foeArt" aria-hidden="true"></div>
+        <div class="lab-foe-info">
+          <div class="lab-foe-name" id="foeName"></div>
+          <div class="lab-hp" role="progressbar" aria-label="怪物血量" id="hpBar"><span id="hpFill"></span><b id="hpText"></b></div>
+        </div>
+        <div class="lab-pop" id="foePop" aria-hidden="true"></div>
+      </div>
+      <div class="lab-me px">
+        <div class="lab-hearts" id="hearts" aria-label="愛心"></div>
+        <div class="lab-energy" id="energy" aria-label="連擊能量"></div>
+      </div>
+    </div>
+    <div class="lab-task px">
+      <div class="lab-task-head"><span class="lab-badge" id="taskBadge" hidden>👾 回來的怪物</span><h2 id="taskTitle"></h2></div>
+      <p class="lab-task-ask" id="taskAsk"></p>
+    </div>
+    <div class="lab-bench" id="bench"></div>
+  </section>
+</div>
+
+<div class="lab-overlay" id="overlay" hidden><div class="lab-modal px" role="dialog" aria-modal="true" id="modal"></div></div>
+<div class="toast" id="toast" role="status" aria-live="assertive"></div>
+
+<script src="lab.js?v=20261210a"></script>
+</body>
+</html>
