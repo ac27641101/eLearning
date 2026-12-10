@@ -131,6 +131,8 @@
     const items = new Set();
     const targets = new Set();
     let sel = null;
+    /* 每一根手指各自記一個拖曳，兩根手指同時拖兩個東西也不會互相干擾 */
+    const drags = new Map();
     function ok(item, t) {
       if (!item || t === item || !t.isConnected || t.classList.contains('off')) return false;
       if (t.contains(item) && t._noSelf !== false) return false;
@@ -173,45 +175,61 @@
         el.classList.add('dd-item');
         el.addEventListener('pointerdown', e => {
           if (el.classList.contains('off') || (e.button != null && e.button > 0)) return;
+          /* 同一根手指已經在拖這個東西：不重複開始 */
+          if (drags.has(e.pointerId)) return;
           e.preventDefault();
           try { el.setPointerCapture(e.pointerId); } catch (err) { /* 略 */ }
+          const pid = e.pointerId;
           const sx = e.clientX;
           const sy = e.clientY;
-          let moved = false;
-          let over = null;
+          const d = { pid: pid, el: el, moved: false, over: null, lx: sx, ly: sy, done: false };
+          drags.set(pid, d);
           const mv = ev => {
+            if (ev.pointerId !== pid || d.done) return;
+            d.lx = ev.clientX;
+            d.ly = ev.clientY;
             const dx = ev.clientX - sx;
             const dy = ev.clientY - sy;
-            if (!moved && Math.hypot(dx, dy) > 8) { moved = true; el.classList.add('dragging'); select(null); }
-            if (!moved) return;
+            if (!d.moved && Math.hypot(dx, dy) > 8) { d.moved = true; el.classList.add('dragging'); if (sel === el) select(null); }
+            if (!d.moved) return;
             el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
             const t = hit(ev.clientX, ev.clientY, el);
-            if (t !== over) {
-              if (over) over.classList.remove('over');
-              over = t;
-              if (over) over.classList.add('over');
+            if (t !== d.over) {
+              if (d.over) d.over.classList.remove('over');
+              d.over = t;
+              if (d.over) d.over.classList.add('over');
             }
           };
-          const up = ev => {
+          const finish = (ev, cancelled) => {
+            if (ev.pointerId !== pid || d.done) return;
+            d.done = true;
+            drags.delete(pid);
             el.removeEventListener('pointermove', mv);
-            el.removeEventListener('pointerup', up);
-            el.removeEventListener('pointercancel', up);
+            el.removeEventListener('pointerup', onUp);
+            el.removeEventListener('pointercancel', onCancel);
             el.classList.remove('dragging');
             el.style.transform = '';
-            if (over) over.classList.remove('over');
-            if (ev.type === 'pointercancel') return;
-            if (moved) {
-              const t = hit(ev.clientX, ev.clientY, el);
+            if (d.over) d.over.classList.remove('over');
+            if (el.classList.contains('off')) return;
+            /* iPad 拖曳結束時偶爾送 pointercancel 而不是 pointerup：
+               放開的位置如果就在可以放的地方，一樣算放下去。 */
+            let x = ev.clientX;
+            let y = ev.clientY;
+            if (cancelled && d.moved && !hit(x, y, el)) { x = d.lx; y = d.ly; }
+            if (d.moved) {
+              const t = hit(x, y, el);
               if (t) onDrop(el, t);
-            } else {
+            } else if (!cancelled) {
               if (targets.has(el) && tapTarget(el)) return;
               Sound.click();
               select(el);
             }
           };
+          const onUp = ev => finish(ev, false);
+          const onCancel = ev => finish(ev, true);
           el.addEventListener('pointermove', mv);
-          el.addEventListener('pointerup', up);
-          el.addEventListener('pointercancel', up);
+          el.addEventListener('pointerup', onUp);
+          el.addEventListener('pointercancel', onCancel);
         });
       },
       target(el, accept) {
@@ -622,6 +640,13 @@
       let phase = 'drop';
       const board = Board((item, s) => {
         if (phase === 'drop') {
+          if (!item._b || item.classList.contains('used')) return;
+          /* 這片玻璃片已經滴過了：改滴到下一片空的，這瓶不會白白被跳過 */
+          if (s._b) {
+            const empty = sEls.find(x => !x._b);
+            if (!empty) return;
+            s = empty;
+          }
           Sound.drip();
           s._b = item._b;
           s.querySelector('.drop').classList.add('show');
@@ -643,7 +668,9 @@
         }
       });
       bEls.forEach(b => board.item(b));
-      sEls.forEach(s => board.target(s, it => (phase === 'drop' ? it.classList.contains('lab-bottle') && !s._b : it.classList.contains('lab-tag'))));
+      sEls.forEach(s => board.target(s, it => (phase === 'drop'
+        ? it.classList.contains('lab-bottle') && !it.classList.contains('used') && (!s._b || sEls.some(x => !x._b))
+        : it.classList.contains('lab-tag'))));
       const check = btn('✔ 確認', 'orange lab-go');
       go.addEventListener('click', async () => {
         go.disabled = true;
@@ -1375,7 +1402,7 @@
     hud('heal');
     await wait(500);
     if (run.hearts <= 0) { rest(why); return; }
-    await modal('<h3>差一點！看看發生了什麼</h3><p>' + why + '</p><p class="lab-m-small">' + run.st.foe.name + '回血了。👾 這個實驗等一下會變成「回來的怪物」，再挑戰一次！</p>',
+    await modal('<h3>差一點！看看發生了什麼</h3><p>' + why + '</p><p class="lab-m-small"><span>' + run.st.foe.name + '回血了。</span><span class="lab-inline"><span class="lab-emoji" aria-hidden="true">👾</span><span>這個實驗等一下會變成「回來的怪物」，再挑戰一次！</span></span></p>',
       [{ label: '繼續 ▶', value: 1 }]);
     next();
   }
