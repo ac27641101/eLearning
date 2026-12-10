@@ -252,6 +252,9 @@
 .lab-modal h3{margin:0 0 8px;font-size:24px}
 .lab-modal p{margin:6px 0;font-size:18px;line-height:1.6}
 .lab-m-small{font-size:16px !important;color:#6b4a1e}
+/* 👾 和文字排在同一條中線上（emoji 的字框比文字高，用 flex 置中） */
+.lab-m-small .lab-inline{display:inline}
+.lab-m-small .lab-emoji{display:inline-block;line-height:1;font-size:1.15em;position:relative;top:-0.02em;margin-right:.2em}
 .lab-burst{background:#fff1b8;border-radius:8px;padding:4px 10px}
 .lab-m-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 .lab-m-btns .px-btn{min-width:150px;min-height:52px}
