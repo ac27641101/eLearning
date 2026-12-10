@@ -1133,4 +1133,5 @@ require('./catalog.js').main();
 require('./hub-routes.js').main();
 require('./site-links.js').main();
 require('./dry-run.js').main();
+require('./lab-proto.js').main();
 require('./parent-fixture.js').main().catch(err => { console.error(err); process.exit(1); });

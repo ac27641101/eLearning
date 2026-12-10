@@ -1,0 +1,15 @@
+/* 互動專區：和首頁五科考卷題庫入口分開的另一種風格（紫色）。 */
+.play-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:12px;width:100%}
+.play-card{
+  display:flex;align-items:center;gap:16px;min-height:132px;padding:16px 20px;text-decoration:none;
+  background:linear-gradient(160deg,#7b5cc9,#52379a);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.35);
+  transition:transform .12s;touch-action:manipulation;position:relative;
+}
+.play-card:hover{transform:translateY(-4px)}
+.play-card:focus-visible{outline:4px solid var(--gold,#ffcf3f);outline-offset:3px}
+.play-icon{font-size:64px;line-height:1}
+.play-body{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.play-name{font-size:clamp(24px,3.4vw,32px);font-weight:900;letter-spacing:.04em}
+.play-desc{font-size:17px;font-weight:900;align-self:flex-start;background:rgba(0,0,0,.28);border-radius:99px;padding:3px 12px}
+.play-badge{position:absolute;right:-8px;top:-14px;background:#ffcf3f;color:#5a3000;border:3px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:900;text-shadow:none;transform:rotate(6deg)}
+.topbar .home-btn{font-size:16px;padding:8px 12px;background:var(--wood);white-space:nowrap;min-height:44px}

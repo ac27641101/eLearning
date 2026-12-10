@@ -34,6 +34,8 @@
   var backBtn = document.getElementById('subjectBack');
   var tabsEl = document.getElementById('semesterTabs');
   var emptyEl = document.getElementById('semesterEmpty');
+  /* 互動專區：只在五科那一層出現，進了科目的單元清單就收起來。 */
+  var playZone = document.getElementById('playZone');
   if (!subjectList || !unitList) return;
 
   var known = {};
@@ -239,6 +241,7 @@
     if (tabsEl) tabsEl.hidden = false;
     unitList.hidden = true;
     backBtn.hidden = true;
+    if (playZone) playZone.hidden = false;
     titleEl.textContent = '選擇一個科目';
     if (semester === LEGACY_SEMESTER) subEl.textContent = '五年級的遊戲化學習。點一個科目，再挑單元！';
     else subEl.textContent = sem.full + '的遊戲化學習。點一個科目，再挑單元！';
@@ -269,6 +272,7 @@
     subjectList.hidden = true;
     unitList.hidden = false;
     backBtn.hidden = false;
+    if (playZone) playZone.hidden = true;
     titleEl.textContent = group.subject.name;
     subEl.textContent = semester === LEGACY_SEMESTER && semester === CURRENT
       ? '點一張卡片，就出發！'
