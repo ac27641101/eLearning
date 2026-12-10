@@ -224,7 +224,7 @@
       '<div class="el-card">',
       '<div class="el-icon" aria-hidden="true">🧭</div>',
       '<h1 id="el-gate-title">學習島</h1>',
-      '<p id="el-gate-loading" class="el-loading">正在確認是誰在玩…</p>',
+      '<p id="el-gate-loading" class="el-loading"></p>',
       '<form id="el-gate-form" hidden novalidate>',
       '<label for="el-account">帳號</label>',
       '<input id="el-account" name="username" type="text" autocomplete="username" autocapitalize="none"',
@@ -237,6 +237,7 @@
       '</form></div>'
     ].join('');
     document.body.appendChild(gate);
+    showLoading(loadingText(false));
     setInert(true);
     var form = document.getElementById('el-gate-form');
     form.addEventListener('submit', onSubmit);
@@ -269,6 +270,47 @@
         setTimeout(tick, 30);
       })();
     });
+  }
+
+  /* 這台裝置的小記號（只存「做過了」，不存星星）。星星本身永遠以雲端為準，
+     這些記號只決定「要不要等」，不改變任何成績。 */
+  var PROFILE_REFRESH_MS = 12 * 3600 * 1000;
+  var HYDRATED_FRESH_MS = 14 * 24 * 3600 * 1000;
+  var FIRST_VISIT_WAIT_MS = 8000;
+
+  function lsGet(key) {
+    try { return root.localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function lsSet(key, value) {
+    try { root.localStorage.setItem(key, value); } catch (e) { /* 隱私模式：下次就多等一次，不影響成績 */ }
+  }
+
+  function profileSig(profile) {
+    return [profile.account, profile.role, profile.email, profile.displayName].join('|');
+  }
+
+  /* 登入資料（users/{uid} 那一筆）不用每換一頁就寫一次：簽名沒變、12 小時內寫成功過就跳過。
+     不跳過的話，每一頁都要為了這一筆另外開一條寫入連線（實測 ~2.5 秒）。 */
+  function profileFresh(uid, profile) {
+    try {
+      var rec = JSON.parse(lsGet('el-gate-profile-v1:' + uid) || 'null');
+      return !!rec && rec.sig === profileSig(profile) && Date.now() - rec.at < PROFILE_REFRESH_MS && rec.at <= Date.now() + 60000;
+    } catch (e) { return false; }
+  }
+
+  function markProfile(uid, profile) {
+    lsSet('el-gate-profile-v1:' + uid, JSON.stringify({ sig: profileSig(profile), at: Date.now() }));
+  }
+
+  /* 這個帳號在這台裝置上，雲端星星成功對過一次（14 天內）。 */
+  function hydratedRecently(uid) {
+    var at = Number(lsGet('el-gate-hydrated-v1:' + uid));
+    return isFinite(at) && at > 0 && Date.now() - at < HYDRATED_FRESH_MS && at <= Date.now() + 60000;
+  }
+
+  function markHydrated(uid) {
+    lsSet('el-gate-hydrated-v1:' + uid, String(Date.now()));
   }
 
   function writeProfile(user, profile) {
@@ -320,13 +362,25 @@
     }).catch(function () {});
   }
 
-  function hydrateScores(user) {
+  /* 把雲端星星對進這台裝置。
+     onReleased：可以開門的時候叫一次。
+       - 這台裝置 14 天內對過（有本機快取）：綁好帳號和寫入端就開門，雲端在背景補上，
+         有變動會發 el-scores-updated，畫面自己更新。之後存的星星一樣是走「讀雲端、合併、再寫」的交易，
+         不會用舊的蓋掉新的。
+       - 第一次（沒有快取）：等雲端回來，最多等 FIRST_VISIT_WAIT_MS，超過就先開門，雲端回來再補。
+     以前 12 秒的保險只會標記「準備好了」，門還是等到全部回來才開，所以才會卡到 20 秒。 */
+  function hydrateScores(user, onReleased) {
     var finished = false;
+    var warm = hydratedRecently(user.uid);
     function finish(updated) {
-      if (!root.UnitScore) return;
+      if (!root.UnitScore) {
+        if (!finished) { finished = true; onReleased(); }
+        return;
+      }
       if (!finished) {
         finished = true;
         root.UnitScore.markReady();
+        onReleased();
         return;
       }
       if (updated) document.dispatchEvent(new CustomEvent('el-scores-updated'));
@@ -340,6 +394,8 @@
       root.UnitScore.setReviewWriter(function (chapter, unitId, review) {
         return writeReview(user.uid, chapter, unitId, review);
       });
+      if (warm) finish(false);
+      var scoresOk = false;
       return Promise.all([
         fs.getDocs(fs.collection(db, 'users', user.uid, 'scores')).then(function (snap) {
           snap.forEach(function (docSnap) {
@@ -349,6 +405,7 @@
             var unitId = data.unitId || parts.slice(1).join('__');
             if (chapter && unitId) root.UnitScore.noteCloud(chapter, unitId, data);
           });
+          scoresOk = true;
         }),
         fs.getDocs(fs.collection(db, 'users', user.uid, 'reviews')).then(function (snap) {
           var entries = [];
@@ -363,14 +420,28 @@
           });
           root.UnitScore.replaceReviews(entries);
         }).catch(function () {})
-      ]);
+      ]).then(function () {
+        if (scoresOk) markHydrated(user.uid);
+      });
     }).then(function () {
       finish(true);
     }).catch(function () {
       finish(false);
     });
-    setTimeout(function () { finish(false); }, 12000);
+    if (!warm) setTimeout(function () { finish(false); }, FIRST_VISIT_WAIT_MS);
     return job;
+  }
+
+  /* 載入畫面寫出是要去哪一頁，換頁才不會像「又回到首頁」。 */
+  function pageName() {
+    var name = String(document.title || '').split('・')[0].replace(/\s+/g, ' ').trim();
+    if (!name || name === '學習島') return '';
+    return name;
+  }
+
+  function loadingText(withStars) {
+    var name = pageName();
+    return (name ? '正在打開「' + name + '」' : '正在打開首頁') + (withStars ? '，準備你的星星…' : '…');
   }
 
   var generation = 0;
@@ -384,15 +455,22 @@
       showForm();
       return;
     }
-    showLoading('正在準備你的星星…');
+    var usesScores = pageUsesScores();
+    showLoading(loadingText(usesScores));
     var profile = profileFromUser(user);
-    var tasks = [writeProfile(user, profile).catch(function () {})];
-    if (pageUsesScores()) tasks.push(hydrateScores(user));
-    Promise.all(tasks).then(function () {
-      if (gen !== generation) return;
+    var released = false;
+    function release() {
+      if (released || gen !== generation) return;
+      released = true;
       publishAuth(profile);
       unlock();
-    });
+    }
+    /* 登入資料在背景寫，不擋門（以前每一頁都要等它寫完）。 */
+    if (!profileFresh(user.uid, profile)) {
+      writeProfile(user, profile).then(function () { markProfile(user.uid, profile); }, function () {});
+    }
+    if (usesScores) hydrateScores(user, release);
+    else release();
   }
 
   async function onSubmit(event) {
