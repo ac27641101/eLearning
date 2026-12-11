@@ -120,9 +120,10 @@
     style.id = 'el-gate-style';
     style.textContent = [
       'html.el-locked,html.el-locked body{overflow:hidden}',
+      '#el-gate{-webkit-text-size-adjust:100%;text-size-adjust:100%}',
       'html.el-locked body{visibility:hidden !important}',
       'html.el-locked #el-gate,html.el-locked #el-gate *{visibility:visible !important}',
-      '#el-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;',
+      '#el-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-start;justify-content:center;overflow-x:hidden;overflow-y:auto;',
       'padding:24px 16px;background:linear-gradient(180deg,#7cc8ff 0%,#b9e6ff 62%,#5dbb3f 62%,#5dbb3f 66%,#8b5a2b 66%);',
       'font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Heiti TC","WenQuanYi Micro Hei",sans-serif;',
       'color:#232323;font-weight:700}',
@@ -131,7 +132,7 @@
       'box-shadow:24px -16px 0 #fff,56px -16px 0 #fff;pointer-events:none;animation:el-drift 60s linear infinite}',
       '#el-gate .el-cloud.c2{top:18%;width:90px;animation-duration:80s;animation-delay:-30s}',
       '@keyframes el-drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}',
-      '#el-gate .el-card{position:relative;width:min(520px,100%);background:#fff8e6;border:4px solid #232323;border-radius:8px;',
+      '#el-gate .el-card{position:relative;width:min(520px,100%);margin:auto;background:#fff8e6;border:4px solid #232323;border-radius:8px;',
       'box-shadow:inset -5px -5px 0 rgba(0,0,0,.22),inset 5px 5px 0 rgba(255,255,255,.35),0 5px 0 rgba(0,0,0,.35);',
       'padding:22px 18px 16px;text-align:center}',
       '#el-gate .el-card.el-shake{animation:el-shake .4s}',
@@ -140,19 +141,35 @@
       '#el-gate h1{margin:0 0 8px;font-size:32px;font-weight:900}',
       '#el-gate label{display:block;text-align:left;font-size:18px;margin:12px 0 6px}',
       '#el-gate input{display:block;width:100%;border:4px solid #232323;border-radius:12px;background:#fff;',
-      'font:900 22px/1.2 inherit;padding:14px 14px;text-align:center;min-height:56px;',
+      'font-family:inherit;font-weight:900;font-size:22px;line-height:1.2;padding:14px 14px;text-align:center;min-height:56px;',
       'box-shadow:inset -4px -4px 0 rgba(0,0,0,.12),inset 4px 4px 0 rgba(255,255,255,.6)}',
       '#el-gate input:focus{outline:4px solid #ff9800;outline-offset:2px}',
-      '#el-gate button{margin-top:12px;width:100%;border:4px solid #232323;border-radius:12px;padding:14px 16px;min-height:56px;',
-      'font:900 22px/1 inherit;color:#fff;background:#5dbb3f;text-shadow:2px 2px 0 rgba(0,0,0,.35);cursor:pointer;',
+      '#el-gate button{margin-top:16px;width:100%;border:4px solid #232323;border-radius:12px;padding:14px 16px;min-height:60px;',
+      'font-family:inherit;font-weight:900;font-size:24px;line-height:1;letter-spacing:.08em;color:#fff;background:#5dbb3f;text-shadow:2px 2px 0 rgba(0,0,0,.35);cursor:pointer;',
       'box-shadow:inset -5px -5px 0 rgba(0,0,0,.25),inset 5px 5px 0 rgba(255,255,255,.3),0 5px 0 rgba(0,0,0,.4);',
       'touch-action:manipulation}',
-      '#el-gate button.el-secondary{background:#c08a55;min-height:52px;font-size:18px}',
+      '#el-gate .el-pass-wrap{position:relative}',
+      '#el-gate .el-pass-wrap input{padding-left:58px;padding-right:58px}',
+      '#el-gate button.el-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;width:46px;min-width:46px;height:46px;min-height:46px;',
+      'padding:0;border:0;border-radius:10px;background:transparent;box-shadow:none;text-shadow:none;color:#5a3000;',
+      'font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center}',
+      '#el-gate button.el-eye:active{transform:translateY(-50%);box-shadow:none;background:rgba(0,0,0,.08)}',
+      '#el-gate button.el-eye:focus-visible{outline:3px solid #ff9800;outline-offset:-2px}',
+      '#el-gate button.el-eye[aria-pressed="true"]{background:rgba(192,138,85,.25)}',
       '#el-gate button:active{transform:translateY(4px);box-shadow:inset -5px -5px 0 rgba(0,0,0,.25),inset 5px 5px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,0,0,.4)}',
       '#el-gate button:disabled{opacity:.7;cursor:default;transform:none}',
       '#el-gate .el-loading{font-size:20px;margin:8px 0 0;color:#5a3000}',
       '#el-gate .el-msg{min-height:1.5em;margin:12px 0 0;font-size:18px;line-height:1.5;color:#b3261e}',
       '#el-gate [hidden]{display:none !important}',
+      '@media (max-height:560px){#el-gate{padding:4px 16px}',
+      '#el-gate .el-card{padding:8px 18px 8px}',
+      '#el-gate .el-icon{font-size:30px;margin-bottom:0}',
+      '#el-gate h1{font-size:26px;margin-bottom:0}',
+      '#el-gate label{margin:6px 0 4px}',
+      '#el-gate input{min-height:50px;padding-top:8px;padding-bottom:8px}',
+      '#el-gate button#el-go{margin-top:10px;min-height:54px;padding-top:10px;padding-bottom:10px}',
+      '#el-gate .el-msg{margin-top:6px;min-height:0}',
+      '#el-gate .el-msg:empty{display:none}}',
       '@media (prefers-reduced-motion:reduce){#el-gate .el-cloud{animation:none}#el-gate .el-card.el-shake{animation:none}}'
     ].join('');
     document.head.appendChild(style);
@@ -230,8 +247,10 @@
       '<input id="el-account" name="username" type="text" autocomplete="username" autocapitalize="none"',
       ' autocorrect="off" spellcheck="false" enterkeyhint="next">',
       '<label for="el-pass">密碼</label>',
+      '<div class="el-pass-wrap">',
       '<input id="el-pass" name="password" type="password" autocomplete="current-password" enterkeyhint="go">',
-      '<button type="button" class="el-secondary" id="el-show">顯示密碼</button>',
+      '<button type="button" class="el-eye" id="el-show" aria-label="顯示密碼" aria-pressed="false" aria-controls="el-pass"><span aria-hidden="true">👁</span></button>',
+      '</div>',
       '<button type="submit" id="el-go">進入</button>',
       '<p id="el-gate-msg" class="el-msg" role="alert" aria-live="assertive"></p>',
       '</form></div>'
@@ -245,7 +264,9 @@
       var input = document.getElementById('el-pass');
       var show = input.type === 'password';
       input.type = show ? 'text' : 'password';
-      this.textContent = show ? '隱藏密碼' : '顯示密碼';
+      this.setAttribute('aria-label', show ? '隱藏密碼' : '顯示密碼');
+      this.setAttribute('aria-pressed', show ? 'true' : 'false');
+      this.firstChild.textContent = show ? '🙈' : '👁';
       input.focus();
     });
     document.getElementById('el-account').addEventListener('input', function () {
