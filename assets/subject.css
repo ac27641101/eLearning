@@ -497,3 +497,185 @@ body.reward-open{overflow:hidden}
   #play.arrange-on .stage.arrange-stage:has(> .figwrap) .tile-bank{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden}
   #play.arrange-on .stage.arrange-stage:has(> .figwrap) .tile-bank .ltile{flex:0 1 auto;min-width:0;font-size:15px;padding:2px 6px}
 }
+
+/* 手機橫向：有圖表（.board）或題圖（.q-art）的排列題改成左圖右答，圖和字卡同時看得到，不必捲動 */
+@media (max-height:560px) and (orientation:landscape){
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board),
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:10px;align-content:stretch;min-height:100%;padding:6px 8px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .board,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .q-art{grid-column:1;grid-row:1 / -1;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:0;max-height:100%;overflow-y:auto;margin:0}
+  #play.arrange-on .stage.arrange-stage .panel > .stem{grid-column:2;grid-row:1;margin:0 0 4px;font-size:16px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > #tiles,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > #tiles{grid-column:2;grid-row:2}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board):not(:has(> .stem)) > #tiles,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art):not(:has(> .stem)) > #tiles{grid-row:1 / span 2}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .arrange-actions,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .arrange-actions{grid-column:2;grid-row:3}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > #why,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > #why{grid-column:2;grid-row:4}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .q-art{font-size:96px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  /* 面板高度固定在舞台內，左欄的圖表自己縮小字級以完整顯示 */
+  #play.arrange-on .stage.arrange-stage:has(.panel > .board),
+  #play.arrange-on .stage.arrange-stage:has(.panel > .q-art){overflow-y:hidden}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board),
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art){flex:1 1 auto;min-height:0;height:100%;overflow:hidden}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .board{align-self:stretch;padding:3px 6px;overflow:hidden}
+  #play.arrange-on .stage.arrange-stage .panel > .board .board-q{font-size:12px;margin:0 0 1px;line-height:1.2}
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-row{grid-template-columns:18px minmax(0,1fr) 18px;gap:0 5px;margin:1px 0;line-height:1.15}
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-track{height:8px;border-width:1.5px}
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-name,
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-who{font-size:10.5px;line-height:1.15}
+  #play.arrange-on .stage.arrange-stage .panel > .board .code,
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-n,
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-row > *{font-size:11px}
+  #play.arrange-on .stage.arrange-stage .panel > .board .board-note{font-size:10px;margin:1px 0 0;line-height:1.15}
+}
+@media (max-height:560px) and (orientation:landscape){
+  /* 圖表改成兩欄排列，字不必縮得太小也看得到全部 */
+  #play.arrange-on .stage.arrange-stage .panel > .board .bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+  #play.arrange-on .stage.arrange-stage .panel > .board .board-q{grid-column:1 / -1}
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-name,
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-who{font-size:12px}
+  /* 右欄：拼字格與字卡縮小，全部在按鈕列上方 */
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .slot-box,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) .slot-box{min-width:34px;min-height:36px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .build-line,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) .build-line{min-height:42px;padding:3px 6px;gap:4px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > #tiles,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > #tiles{align-self:start;overflow:visible}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .stem{font-size:15px;line-height:1.25}
+}
+@media (max-height:560px) and (orientation:landscape){
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .q-art{max-height:none;overflow:visible}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .q-art svg,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .q-art img{max-height:170px;width:auto}
+}
+@media (max-height:560px) and (orientation:landscape){
+  /* 右欄：作答線與按鈕列壓低，留兩列字卡的高度 */
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .arrange-actions,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .arrange-actions{padding-top:3px;margin-top:0;gap:6px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .arrange-actions .px-btn,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .arrange-actions .px-btn{min-height:42px;font-size:17px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .build-line,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) .build-line{min-height:34px;padding:2px 6px;margin-bottom:3px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .slot-box,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) .slot-box{min-height:28px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .tile-bank,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) .tile-bank{gap:4px;margin-top:3px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .ltile,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) .ltile{min-height:32px;padding:1px 8px;font-size:17px;border-width:3px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .arrange-actions .px-btn,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .arrange-actions .px-btn{padding:4px 12px;height:44px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  /* 練習模式橫幅或題目說明換行時舞台變矮：右欄把按鈕改成直排在最右邊，作答線與字卡有足夠高度 */
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board),
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art){grid-template-columns:minmax(0,0.9fr) minmax(0,1.45fr) auto}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .stem,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .stem{grid-column:2 / 4}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .arrange-actions:not(.done),
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .arrange-actions:not(.done){grid-column:3;grid-row:1 / 3;flex-direction:column;width:auto;align-self:end;padding:0 0 0 6px;gap:6px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board):has(> .stem) > .arrange-actions:not(.done),
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art):has(> .stem) > .arrange-actions:not(.done){grid-row:2 / 3}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .arrange-actions:not(.done) .px-btn,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > .arrange-actions:not(.done) .px-btn{flex:0 0 auto;width:118px;min-width:118px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > #why,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art) > #why{grid-column:2 / 4}
+}
+
+/* 手機直向：有圖表的排列題把圖表改成兩欄並縮小，圖表和字卡同時看得到，不必把圖表捲走 */
+@media (max-width:600px) and (orientation:portrait){
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .board{flex:0 0 auto;overflow:hidden;padding:4px 6px;margin:4px 0}
+  #play.arrange-on .stage.arrange-stage .panel > .board .bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+  #play.arrange-on .stage.arrange-stage .panel > .board .board-q{font-size:14px;margin:0 0 2px;line-height:1.25}
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-row{grid-template-columns:18px minmax(0,1fr) 20px;gap:0 5px;margin:2px 0;line-height:1.2}
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-track{height:10px}
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-name,
+  #play.arrange-on .stage.arrange-stage .panel > .board .bar-who{font-size:13px;line-height:1.2}
+  #play.arrange-on .stage.arrange-stage .panel > .board .board-note{font-size:12px;margin:2px 0 0;line-height:1.2}
+}
+@media (max-height:560px) and (orientation:landscape){
+  /* 有圖表／題圖的排列題：上方各列再壓低，練習橫幅或說明換行時也留高度給圖 */
+  #play.arrange-on:has(.stage .panel > .board),
+  #play.arrange-on:has(.stage .panel > .q-art){gap:3px}
+  #play.arrange-on:has(.stage .panel > .board) .practice-banner,
+  #play.arrange-on:has(.stage .panel > .q-art) .practice-banner{padding:1px 8px;font-size:13px;line-height:1.25;border-width:3px}
+  #play.arrange-on:has(.stage .panel > .board) .level-head,
+  #play.arrange-on:has(.stage .panel > .q-art) .level-head{padding-top:2px;padding-bottom:2px}
+  #play.arrange-on:has(.stage .panel > .board) .ask,
+  #play.arrange-on:has(.stage .panel > .q-art) .ask{padding-top:2px;padding-bottom:2px;line-height:1.3}
+  .app.playing:has(#play.arrange-on .stage .panel > .board),
+  .app.playing:has(#play.arrange-on .stage .panel > .q-art){padding-top:3px;gap:3px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  /* 作答後：恢復上下排列並可捲動，看得到作答、解答說明與「下一題」 */
+  #play.arrange-on .stage.arrange-stage:has(.panel > .board):has(.arrange-actions.done),
+  #play.arrange-on .stage.arrange-stage:has(.panel > .q-art):has(.arrange-actions.done){overflow-y:auto}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board):has(.arrange-actions.done),
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art):has(.arrange-actions.done){display:flex;flex-direction:column;height:auto;min-height:100%;overflow:visible}
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .board{flex:0 0 auto;height:auto;min-height:0;max-height:none;overflow:visible;padding:6px 8px}
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .q-art{flex:0 0 auto;max-height:none;font-size:64px}
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .board .bars{display:block}
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .board .board-q{font-size:18px}
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .board .bar-row{grid-template-columns:28px minmax(0,1fr) 28px;gap:2px 8px;margin:6px 0}
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .board .bar-track{height:auto}
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .board .bar-name,
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .board .bar-who{font-size:15px}
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .board .code,
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .board .bar-n,
+  #play.arrange-on .stage.arrange-stage .panel:has(.arrange-actions.done) > .board .bar-row > *{font-size:16px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board):has(.arrange-actions.done) > #tiles,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art):has(.arrange-actions.done) > #tiles{flex:0 0 auto}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board):has(.arrange-actions.done) .ltile,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art):has(.arrange-actions.done) .ltile{font-size:inherit;min-height:44px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board):has(.arrange-actions.done) > .arrange-actions.done,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art):has(.arrange-actions.done) > .arrange-actions.done{flex-direction:row}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board):has(.arrange-actions.done) > .arrange-actions.done .px-btn,
+  #play.arrange-on .stage.arrange-stage .panel:has(> .q-art):has(.arrange-actions.done) > .arrange-actions.done .px-btn{height:auto;min-height:46px}
+}
+@media (max-width:600px) and (orientation:portrait){
+  /* 作答線與字卡壓低、字卡排得更緊，讓圖表可以用較大的比例顯示 */
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .build-line{min-height:50px;padding:4px 8px;gap:5px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .slot-box{min-width:36px;min-height:40px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .tile-bank{margin-top:6px;gap:6px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .tile-bank .ltile{min-width:44px;padding:4px 8px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) > .board{margin:2px 0}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .arrange-actions{margin-top:4px}
+}
+@media (max-width:600px) and (orientation:portrait){
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .tile-bank .ltile{min-height:46px;padding:3px 8px;font-size:20px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .tile-bank{margin-top:5px;gap:5px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .build-line{min-height:46px;padding:3px 8px}
+  #play.arrange-on .stage.arrange-stage .panel:has(> .board) .slot-box{min-height:36px}
+}
+@media (max-width:600px) and (orientation:portrait){
+  /* 已完成關卡的提示橫幅在直向會排成三行，改小字級與左右留白讓它排成兩行，圖表就能放大 */
+  #play.arrange-on:has(.stage .panel > .board) .practice-banner{font-size:15px;padding:4px 6px;line-height:1.3}
+}
+@media (max-height:560px) and (orientation:landscape){
+  /* 沒有圖的排列題：左邊作答線、右邊字卡，按鈕直排在最右；短文題則左邊短文、右邊作答線＋字卡 */
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:8px;row-gap:4px;align-content:stretch;height:100%;min-height:0;overflow:hidden;padding:4px 8px}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) > #tiles{display:contents}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) .build-line{grid-column:1;grid-row:1 / -1;align-self:center;min-height:40px;padding:3px 6px;gap:4px}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) .tile-bank{grid-column:2;grid-row:1 / -1;align-self:center;margin-top:0;gap:5px;min-height:0;max-height:100%;overflow-y:auto}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)):has(> .passage),
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)):has(> .stem){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) > .passage,
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) > .stem{grid-column:1;grid-row:1 / -1;align-self:stretch;min-height:0;max-height:100%;overflow-y:auto;margin:0}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)):has(> .passage) .build-line,
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)):has(> .stem) .build-line{grid-column:2;grid-row:1;align-self:start}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)):has(> .passage) .tile-bank,
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)):has(> .stem) .tile-bank{grid-column:2;grid-row:2}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) .slot-box{min-width:32px;min-height:30px}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) .ltile{min-height:36px;padding:2px 8px;font-size:17px}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) > .arrange-actions{grid-column:3;grid-row:1 / -1;flex-direction:column;width:auto;align-self:center;position:static;padding:0 0 0 6px;margin:0;gap:6px}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) > .arrange-actions .px-btn{flex:0 0 auto;width:112px;min-width:112px;height:44px;min-height:42px;padding:4px 8px;font-size:17px}
+  #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) > #why{grid-column:1 / -1}
+  #play.arrange-on .stage.arrange-stage:has(> .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap))):not(:has(.arrange-actions.done)):not(:has(> .figwrap)){overflow-y:hidden}
+}

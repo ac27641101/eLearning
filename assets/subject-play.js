@@ -967,15 +967,92 @@
     });
   }
   // 排列題：若字卡被貼底的「清除重排／檢查」列擋住，就把面板往下捲到最後一張字卡露出來（不動答案與行為）。
+  function fitArrangeSideBySide(container, stage, actions) {
+    const pnl = container.closest('.panel');
+    if (!pnl || !stage) return;
+    const fig = pnl.querySelector(':scope > .board, :scope > .q-art');
+    pnl.querySelectorAll('.ltile').forEach(t => { t.style.fontSize = ''; t.style.minHeight = ''; t.style.padding = ''; });
+    if (fig) fig.style.zoom = '';
+    if (!fig || getComputedStyle(pnl).display !== 'grid') return;
+    stage.scrollTop = 0;
+    // 圖：整張縮到欄內
+    for (let i = 0; i < 4; i++) {
+      const need = fig.scrollHeight, have = fig.clientHeight;
+      if (need <= have + 1) break;
+      if (fig.classList.contains('q-art') && have >= 120 && need <= have * 1.2) break;
+      const cur = parseFloat(fig.style.zoom || '1');
+      fig.style.zoom = String(Math.max(0.3, cur * (have / need) * 0.98));
+    }
+    // 字卡：右欄放不下就逐步縮小
+    if (!actions) return;
+    const bank = container.querySelector('.tile-bank') || container;
+    const covered = () => {
+      const lim = actions.getBoundingClientRect().top - 2;
+      return [...container.querySelectorAll('.ltile')].some(t => t.getBoundingClientRect().bottom > lim + 0.5 && t.getBoundingClientRect().height > 0);
+    };
+    let fs = parseFloat(getComputedStyle(bank.querySelector('.ltile') || pnl).fontSize) || 17;
+    let mh = 32;
+    for (let i = 0; i < 6 && covered(); i++) {
+      fs -= 1; mh -= 2;
+      pnl.querySelectorAll('.ltile').forEach(t => { t.style.fontSize = Math.max(13, fs) + 'px'; t.style.minHeight = Math.max(26, mh) + 'px'; t.style.padding = '1px 6px'; });
+    }
+    if (!pnl._sbsWatch) {
+      pnl._sbsWatch = 1;
+      // 字卡從作答線放回字卡區、或畫面尺寸改變時，重新確認字卡不被按鈕列蓋住
+      const refit = () => { if (container.isConnected && !actions.classList.contains('done')) requestAnimationFrame(() => { try { fitArrangeSideBySide(container, stage, actions); } catch (e) {} }); };
+      pnl.addEventListener('click', refit);
+      root.addEventListener('resize', refit);
+    }
+  }
+  // 手機直向：有圖表的排列題，若圖表加字卡放不下，就縮小圖表（必要時再縮小字卡），並保持捲動在最上面，讓圖表和字卡同時看得到
+  function fitArrangePortraitChart(container, stage, actions) {
+    const pnl = container.closest('.panel');
+    if (!pnl || !stage || !actions) return false;
+    const fig = pnl.querySelector(':scope > .board');
+    if (!fig || getComputedStyle(pnl).display === 'grid') return false;
+    if (!(root.matchMedia && root.matchMedia('(max-width:600px) and (orientation:portrait)').matches)) return false;
+    fig.style.zoom = '';
+    pnl.querySelectorAll('.ltile').forEach(t => { t.style.fontSize = ''; t.style.minHeight = ''; t.style.padding = ''; });
+    stage.scrollTop = 0;
+    const fits = () => {
+      const lim = actions.getBoundingClientRect().top - 4;
+      const tilesOk = [...container.querySelectorAll('.ltile')].every(t => t.getBoundingClientRect().bottom <= lim + 0.5);
+      return tilesOk && stage.scrollHeight <= stage.clientHeight + 1;
+    };
+    for (let i = 0; i < 8 && !fits(); i++) {
+      const cur = parseFloat(fig.style.zoom || '1');
+      if (cur <= 0.4) break;
+      fig.style.zoom = String(Math.max(0.4, cur * 0.93));
+    }
+    let fs = parseFloat(getComputedStyle(container.querySelector('.ltile') || pnl).fontSize) || 20, mh = 44;
+    for (let i = 0; i < 5 && !fits(); i++) {
+      fs -= 1; mh -= 3;
+      pnl.querySelectorAll('.ltile').forEach(t => { t.style.fontSize = Math.max(14, fs) + 'px'; t.style.minHeight = Math.max(34, mh) + 'px'; t.style.padding = '2px 8px'; });
+    }
+    stage.scrollTop = 0;
+    if (!pnl._pcWatch) {
+      pnl._pcWatch = 1;
+      const refit = () => { if (container.isConnected && !actions.classList.contains('done')) requestAnimationFrame(() => { try { fitArrangePortraitChart(container, stage, actions); } catch (e) {} }); };
+      pnl.addEventListener('click', refit);
+      root.addEventListener('resize', refit);
+    }
+    return true;
+  }
   function revealArrangeTiles(container) {
     const run = () => {
       try {
         const play = $('play');
         if (!play || !play.classList.contains('arrange-on') || !container.isConnected) return;
         const panel = container.closest('.arrange-stage') || container.closest('.panel');
-        if (!panel || panel.scrollHeight <= panel.clientHeight + 1) return;
+        if (!panel) return;
+        if (panel.scrollHeight <= panel.clientHeight + 1) {
+          const acts0 = (container.closest('.panel') || panel).querySelector('.arrange-actions');
+          if (acts0 && !acts0.classList.contains('done')) { fitArrangeSideBySide(container, panel, acts0); fitArrangePortraitChart(container, panel, acts0); }
+          return;
+        }
         const actions = (container.closest('.panel') || panel).querySelector('.arrange-actions');
         if (!actions || actions.classList.contains('done')) return;
+        if (fitArrangePortraitChart(container, panel, actions)) return;
         const bank = container.querySelector('.tile-bank') || container;
         const tiles = [...bank.querySelectorAll('.ltile')];
         if (!tiles.length) return;
@@ -1012,10 +1089,32 @@
             }
           }
         }
+        // 手機橫向左圖右答：把左欄圖表／題圖整張縮小到欄內；右欄字卡太多時縮小字卡，讓字卡不被按鈕列蓋住
+        fitArrangeSideBySide(container, panel, actions);
       } catch (e) { /* 版面調整失敗不影響作答 */ }
     };
     run();
     if (root.requestAnimationFrame) root.requestAnimationFrame(run);
+  }
+  // 練習／重玩橫幅在排列題畫好之後才出現（或收起）時，舞台高度會變；重新計算字卡與按鈕列的位置
+  let arrangeRefitObs = null;
+  function watchArrangeStageSize(container) {
+    try {
+      if (!root.ResizeObserver) return;
+      const stage = container.closest('.arrange-stage') || container.closest('.panel');
+      if (!stage) return;
+      if (arrangeRefitObs) arrangeRefitObs.disconnect();
+      let last = -1, pending = false;
+      arrangeRefitObs = new ResizeObserver(() => {
+        const h = stage.clientHeight;
+        if (last < 0) { last = h; return; }
+        if (h === last || pending) return;
+        last = h;
+        pending = true;
+        root.requestAnimationFrame(() => { pending = false; if (container.isConnected) revealArrangeTiles(container); });
+      });
+      arrangeRefitObs.observe(stage);
+    } catch (e) { /* 不支援時維持原本行為 */ }
   }
   function mountTiles(container, tokens, clearBtn) {
     const origin = makePool(tokens);
@@ -1098,6 +1197,7 @@
     }
     draw();
     revealArrangeTiles(container);
+    watchArrangeStageSize(container);
     return {
       value() { return placed.map(p => p.t); },
       lock() { locked = true; draw(); }
@@ -1542,6 +1642,7 @@
     }
     draw();
     revealArrangeTiles(container);
+    watchArrangeStageSize(container);
     return {
       value() { return spec.mode === 'spell' ? placed.map(p => p.t).join('') : placed.map(p => p.t); },
       lock() { locked = true; draw(); }
