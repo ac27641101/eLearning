@@ -107,7 +107,7 @@ h1.lobby-title{
 .semester-tab.soon{background:#efe6d2;color:#8a7a5a}
 .semester-tab.soon.active{background:#b89a6a;color:#fff}
 .semester-tab:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
-.tab-soon{font-size:12px;font-weight:900;letter-spacing:.04em}
+.tab-soon{font-size:14px;font-weight:900;letter-spacing:.04em}
 .semester-empty{
   display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px auto 0;width:100%;max-width:560px;
   background:var(--paper);padding:24px 20px;text-align:center;

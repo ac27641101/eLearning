@@ -966,6 +966,57 @@
       bindNext(next);
     });
   }
+  // 排列題：若字卡被貼底的「清除重排／檢查」列擋住，就把面板往下捲到最後一張字卡露出來（不動答案與行為）。
+  function revealArrangeTiles(container) {
+    const run = () => {
+      try {
+        const play = $('play');
+        if (!play || !play.classList.contains('arrange-on') || !container.isConnected) return;
+        const panel = container.closest('.arrange-stage') || container.closest('.panel');
+        if (!panel || panel.scrollHeight <= panel.clientHeight + 1) return;
+        const actions = (container.closest('.panel') || panel).querySelector('.arrange-actions');
+        if (!actions || actions.classList.contains('done')) return;
+        const bank = container.querySelector('.tile-bank') || container;
+        const tiles = [...bank.querySelectorAll('.ltile')];
+        if (!tiles.length) return;
+        let bottom = -Infinity;
+        tiles.forEach(t => { bottom = Math.max(bottom, t.getBoundingClientRect().bottom); });
+        const limit = actions.getBoundingClientRect().top - 6;
+        if (bottom > limit + 0.5) panel.scrollTop += Math.ceil(bottom - limit);
+        // 數學方格圖在面板上方：若圖比舞台高，先把圖縮小到「舞台高度 − 字卡區 − 按鈕列」，讓圖和字卡同時看得到
+        const fig = panel.querySelector(':scope > .figwrap');
+        if (fig) {
+          const svg = fig.querySelector('svg');
+          if (svg) {
+            svg.style.maxHeight = ''; svg.style.width = '';
+            const pr = panel.getBoundingClientRect();
+            const tilesTop = container.getBoundingClientRect().top;
+            const below = Math.max(0, pr.bottom - tilesTop); // 提示、字卡與按鈕列（面板底部在按鈕列下緣附近）
+            const stageH = panel.clientHeight;
+            const figH = fig.getBoundingClientRect().height;
+            const room = stageH - below - 12;
+            if (figH > room && room >= 72) { svg.style.maxHeight = Math.floor(room) + 'px'; svg.style.width = 'auto'; }
+            else if (figH > room) { svg.style.maxHeight = '72px'; svg.style.width = 'auto'; }
+            // 縮圖後重新確認字卡沒有被按鈕列擋住
+            bottom = -Infinity;
+            tiles.forEach(t => { bottom = Math.max(bottom, t.getBoundingClientRect().bottom); });
+            const limit2 = actions.getBoundingClientRect().top - 6;
+            if (bottom > limit2 + 0.5) panel.scrollTop += Math.ceil(bottom - limit2);
+            // 若捲動後圖被捲出太多，盡量讓圖頂端回到舞台頂端，但不可再蓋住字卡
+            const figTop = fig.getBoundingClientRect().top, stageTop = panel.getBoundingClientRect().top;
+            if (figTop < stageTop - 1) {
+              const want = stageTop - figTop;
+              const spare = limit2 - bottom;
+              const back = Math.max(0, Math.min(want, spare));
+              panel.scrollTop -= back;
+            }
+          }
+        }
+      } catch (e) { /* 版面調整失敗不影響作答 */ }
+    };
+    run();
+    if (root.requestAnimationFrame) root.requestAnimationFrame(run);
+  }
   function mountTiles(container, tokens, clearBtn) {
     const origin = makePool(tokens);
     let pool = origin.slice();
@@ -1005,6 +1056,7 @@
       pool.forEach(p => frag.appendChild(tileEl(p)));
       bank.replaceChildren(frag);
       clearBtn.disabled = locked;
+      revealArrangeTiles(container);
     }
     function tileEl(p) {
       if (!p.el) {
@@ -1045,6 +1097,7 @@
       draw();
     }
     draw();
+    revealArrangeTiles(container);
     return {
       value() { return placed.map(p => p.t); },
       lock() { locked = true; draw(); }
@@ -1448,6 +1501,7 @@
       pool.forEach(p => frag.appendChild(tileEl(p)));
       bank.replaceChildren(frag);
       clearBtn.disabled = locked;
+      revealArrangeTiles(container);
     }
     function tileEl(p) {
       if (!p.el) {
@@ -1487,6 +1541,7 @@
       draw();
     }
     draw();
+    revealArrangeTiles(container);
     return {
       value() { return spec.mode === 'spell' ? placed.map(p => p.t).join('') : placed.map(p => p.t); },
       lock() { locked = true; draw(); }
