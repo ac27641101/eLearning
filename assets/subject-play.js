@@ -1038,6 +1038,39 @@
     }
     return true;
   }
+  // 手機直向：有題圖（.q-art）的拼字題，若練習／重玩橫幅出現且作答線排成兩列而放不下，
+  // 先收緊間距（panel 加上 pic-tight），仍放不下才稍微縮小題圖，並保持捲動在最上面，讓題圖完整看得到
+  function fitArrangePortraitPicture(container, stage, actions) {
+    const pnl = container.closest('.panel');
+    if (!pnl || !stage || !actions) return false;
+    const fig = pnl.querySelector(':scope > .q-art');
+    if (!fig || getComputedStyle(pnl).display === 'grid') return false;
+    if (!(root.matchMedia && root.matchMedia('(max-width:600px) and (orientation:portrait)').matches)) return false;
+    fig.style.zoom = '';
+    pnl.classList.remove('pic-tight');
+    stage.scrollTop = 0;
+    const fits = () => {
+      const lim = actions.getBoundingClientRect().top - 4;
+      const tilesOk = [...container.querySelectorAll('.ltile')].every(t => t.getBoundingClientRect().bottom <= lim + 0.5);
+      return tilesOk && stage.scrollHeight <= stage.clientHeight + 1;
+    };
+    if (!fits()) {
+      pnl.classList.add('pic-tight');
+      for (let i = 0; i < 6 && !fits(); i++) {
+        const cur = parseFloat(fig.style.zoom || '1');
+        if (cur <= 0.6) break;
+        fig.style.zoom = String(Math.max(0.6, cur * 0.94));
+      }
+    }
+    stage.scrollTop = 0;
+    if (!pnl._ppWatch) {
+      pnl._ppWatch = 1;
+      const refit = () => { if (container.isConnected && !actions.classList.contains('done')) requestAnimationFrame(() => { try { fitArrangePortraitPicture(container, stage, actions); } catch (e) {} }); };
+      pnl.addEventListener('click', refit);
+      root.addEventListener('resize', refit);
+    }
+    return true;
+  }
   function revealArrangeTiles(container) {
     const run = () => {
       try {
@@ -1047,12 +1080,13 @@
         if (!panel) return;
         if (panel.scrollHeight <= panel.clientHeight + 1) {
           const acts0 = (container.closest('.panel') || panel).querySelector('.arrange-actions');
-          if (acts0 && !acts0.classList.contains('done')) { fitArrangeSideBySide(container, panel, acts0); fitArrangePortraitChart(container, panel, acts0); }
+          if (acts0 && !acts0.classList.contains('done')) { fitArrangeSideBySide(container, panel, acts0); fitArrangePortraitChart(container, panel, acts0); fitArrangePortraitPicture(container, panel, acts0); }
           return;
         }
         const actions = (container.closest('.panel') || panel).querySelector('.arrange-actions');
         if (!actions || actions.classList.contains('done')) return;
         if (fitArrangePortraitChart(container, panel, actions)) return;
+        if (fitArrangePortraitPicture(container, panel, actions)) return;
         const bank = container.querySelector('.tile-bank') || container;
         const tiles = [...bank.querySelectorAll('.ltile')];
         if (!tiles.length) return;
