@@ -363,6 +363,9 @@ body.reward-open{overflow:hidden}
   #play:has(.figwrap):has(.keypad) .key{min-height:60px;font-size:36px;padding:6px}
   #play:has(.figwrap):has(.keypad) .key-hint{margin:4px 0;font-size:15px}
   #play:has(.figwrap):has(.keypad) .check-btn{min-height:52px;margin-top:8px;font-size:24px}
+  /* 上方出現練習／重玩橫幅時，按鍵高度與列距稍微收緊（字仍是 36px），最高的方格圖題「檢查」也完整看得到。 */
+  #play:has(> #practiceBanner:not([hidden])):has(.figwrap):has(.keypad) .key{height:60px;min-height:60px;padding:2px 6px;line-height:1}
+  #play:has(> #practiceBanner:not([hidden])):has(.figwrap):has(.keypad) .keypad{gap:6px}
 }
 
 /* iPad Air 橫式（1180x820）：有圖的題目改成左圖右答，鍵盤整組都看得到、不必往下捲。 */
