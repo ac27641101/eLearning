@@ -192,8 +192,8 @@ a.px-btn{text-decoration:none;display:inline-flex;align-items:center;justify-con
 .peek-bar{flex:0 1 64px;width:64px;height:10px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
 .peek-bar > span{display:block;height:100%;background:#5dbb3f}
 .peek-row.gold .peek-bar > span{background:#e0a000}
-.peek-count{flex:0 0 auto;font-size:12px;font-weight:900;white-space:nowrap}
-.peek-open{flex:0 0 auto;font-size:13px;line-height:1.2;color:#fff;background:var(--orange-dark);border-radius:99px;padding:3px 8px}
+.peek-count{flex:0 0 auto;font-size:14px;font-weight:900;white-space:nowrap}
+.peek-open{flex:0 0 auto;font-size:14px;line-height:1.2;color:#fff;background:var(--orange-dark);border-radius:99px;padding:3px 8px}
 .peek-row.gold .peek-open{background:#8a4a00}
 body.reward-open{overflow:hidden}
 @media (max-width:700px){
@@ -360,9 +360,9 @@ body.reward-open{overflow:hidden}
   #play:has(.figwrap):has(.keypad) .gridfig{width:min(100%,340px)}
   #play:has(.figwrap):has(.keypad) .figwrap{margin-bottom:6px}
   #play:has(.figwrap):has(.keypad) .key-screen{min-height:64px;font-size:32px;padding:6px 12px}
-  #play:has(.figwrap):has(.keypad) .key{min-height:60px;font-size:28px;padding:6px}
+  #play:has(.figwrap):has(.keypad) .key{min-height:60px;font-size:36px;padding:6px}
   #play:has(.figwrap):has(.keypad) .key-hint{margin:4px 0;font-size:15px}
-  #play:has(.figwrap):has(.keypad) .check-btn{min-height:52px;margin-top:8px;font-size:22px}
+  #play:has(.figwrap):has(.keypad) .check-btn{min-height:52px;margin-top:8px;font-size:24px}
 }
 
 /* iPad Air 橫式（1180x820）：有圖的題目改成左圖右答，鍵盤整組都看得到、不必往下捲。 */
@@ -678,4 +678,14 @@ body.reward-open{overflow:hidden}
   #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) > .arrange-actions .px-btn{flex:0 0 auto;width:112px;min-width:112px;height:44px;min-height:42px;padding:4px 8px;font-size:17px}
   #play.arrange-on .stage.arrange-stage .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap)):not(:has(.arrange-actions.done)) > #why{grid-column:1 / -1}
   #play.arrange-on .stage.arrange-stage:has(> .panel:not(:has(> .board)):not(:has(> .q-art)):not(:has(> .figwrap))):not(:has(.arrange-actions.done)):not(:has(> .figwrap)){overflow-y:hidden}
+}
+
+/* 手機直向：有題圖的拼字題放不下時（練習／重玩橫幅＋作答線兩列），收緊面板留白與間距，讓題圖完整看得到 */
+@media (max-width:600px) and (orientation:portrait){
+  #play.arrange-on .stage.arrange-stage .panel.pic-tight{padding-top:6px;padding-bottom:6px}
+  #play.arrange-on .stage.arrange-stage .panel.pic-tight > .stem{margin-bottom:4px}
+  #play.arrange-on .stage.arrange-stage .panel.pic-tight > .q-art{line-height:1.1}
+  #play.arrange-on .stage.arrange-stage .panel.pic-tight .build-line{padding-top:5px;padding-bottom:5px;gap:6px}
+  #play.arrange-on .stage.arrange-stage .panel.pic-tight .tile-bank{margin-top:6px;gap:7px}
+  #play.arrange-on .stage.arrange-stage .panel.pic-tight > .arrange-actions{margin-top:0;padding-top:4px}
 }
