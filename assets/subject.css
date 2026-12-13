@@ -47,7 +47,6 @@ a.px-btn{text-decoration:none;display:inline-flex;align-items:center;justify-con
 .topbar{display:flex;align-items:center;gap:8px}
 .home-btn{font-size:16px;padding:8px 12px;background:var(--wood);white-space:nowrap}
 .topbar .title{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.88);padding:6px 12px;font-size:clamp(15px,3.6vw,20px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mute-btn{width:46px;height:46px;padding:0;font-size:20px;background:var(--stone-dark);flex:0 0 auto}
 .screen{display:none;flex-direction:column;gap:10px}
 .screen.active{display:flex;animation:fadeIn .35s}
 @keyframes fadeIn{from{transform:translateY(8px)}to{transform:none}}
@@ -160,7 +159,6 @@ a.px-btn{text-decoration:none;display:inline-flex;align-items:center;justify-con
   .bin{min-height:96px;padding:6px}
   .bin h3{font-size:17px}
   .chipcard{font-size:16px;padding:6px 10px}
-  .mute-btn{margin-left:auto;width:44px;height:44px}
   .tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .tray > .chipcard{margin:0;max-width:none;justify-content:flex-start;text-align:left}
 }

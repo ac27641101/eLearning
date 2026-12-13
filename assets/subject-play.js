@@ -182,94 +182,9 @@
     }
   }
 
-  const Sound = (() => {
-    let ctx = null, muted = false, master = null, songTimer = null, songStep = 0, songNext = 0;
-    const ensure = () => {
-      if (!ctx) {
-        const AC = root.AudioContext || root.webkitAudioContext;
-        if (!AC) return null;
-        ctx = new AC();
-        master = ctx.createGain();
-        master.gain.value = 0.22;
-        master.connect(ctx.destination);
-      }
-      if (ctx.state === 'suspended') ctx.resume();
-      return ctx;
-    };
-    function tone(freq, start, dur, type, vol) {
-      const c = ensure();
-      if (!c || muted) return;
-      const t = c.currentTime + start;
-      const o = c.createOscillator();
-      const g = c.createGain();
-      o.type = type || 'square';
-      o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(.0001, t);
-      g.gain.exponentialRampToValueAtTime(vol || .12, t + .01);
-      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-      o.connect(g).connect(c.destination);
-      o.start(t);
-      o.stop(t + dur + .02);
-    }
-    function note(f, t, dur, type, vol) {
-      if (!ctx || muted) return;
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = type;
-      o.frequency.value = f;
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(vol, t + .03);
-      g.gain.exponentialRampToValueAtTime(.0001, t + dur + .2);
-      o.connect(g).connect(master);
-      o.start(t);
-      o.stop(t + dur + .3);
-    }
-    function startBgm() {
-      if (!ensure() || muted || songTimer) return;
-      const base = 62, spb = 0.28, prog = [0, 5, 3, 4], penta = [0, 2, 4, 7, 9];
-      songStep = 0;
-      songNext = ctx.currentTime + .05;
-      const tick = () => {
-        if (!ctx || muted) return;
-        const talking = root.speechSynthesis && root.speechSynthesis.speaking;
-        master.gain.setTargetAtTime(talking ? .05 : .22, ctx.currentTime, .08);
-        while (songNext < ctx.currentTime + .35) {
-          const i = songStep % 32;
-          const bar = Math.floor(i / 8);
-          const t = songNext;
-          const deg = penta[(i * 3 + bar) % 5];
-          if (i % 2 === 0) note(440 * Math.pow(2, (base + 12 + deg - 69) / 12), t, spb * 1.4, 'triangle', .12);
-          if (i % 8 === 0) note(440 * Math.pow(2, (base - 12 + [0, 2, 4, 5, 7, 9, 11][prog[bar]] - 69) / 12), t, spb * 6, 'sine', .1);
-          songNext += spb;
-          songStep++;
-        }
-      };
-      songTimer = setInterval(tick, 100);
-    }
-    function stopBgm() { if (songTimer) { clearInterval(songTimer); songTimer = null; } }
-    return {
-      unlock() { ensure(); startBgm(); },
-      toggle() {
-        muted = !muted;
-        if (muted) {
-          if (root.speechSynthesis) root.speechSynthesis.cancel();
-          stopBgm();
-          if (master) master.gain.setTargetAtTime(0, ctx ? ctx.currentTime : 0, .05);
-        } else startBgm();
-        return muted;
-      },
-      get muted() { return muted; },
-      click() { tone(880, 0, .05, 'square', .08); },
-      ding() { tone(1046, 0, .2, 'triangle', .2); tone(784, .15, .35, 'triangle', .2); },
-      bad() { tone(200, 0, .25, 'sawtooth', .08); tone(150, .12, .3, 'sawtooth', .08); },
-      win() { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => tone(f, i * .11, .2, 'square', .09)); },
-      tick() { tone(1400, 0, .03, 'square', .04); }
-    };
-  })();
-
   function speak(text) {
     if (!text || (game && game.quiet)) return;
-    if (!root.speechSynthesis || Sound.muted) return;
+    if (!root.speechSynthesis) return;
     root.speechSynthesis.cancel();
     const u = new root.SpeechSynthesisUtterance(String(text));
     u.lang = 'zh-TW';
@@ -318,7 +233,6 @@
     return new Promise(resolve => {
       $('modal').innerHTML = '<div class="m-icon">' + (opts.icon || '') + '</div><h3>' + esc(opts.title || '') + '</h3><div class="m-body ' + (opts.center ? 'center' : '') + '">' + (opts.html || '') + '</div><div class="m-btns">' + buttons.map((b, i) => '<button type="button" class="px-btn ' + (b.cls || '') + '" data-i="' + i + '">' + b.label + '</button>').join('') + '</div>';
       $('modal').querySelectorAll('.m-btns button').forEach(btn => btn.addEventListener('click', () => {
-        Sound.click();
         $('overlay').classList.remove('open');
         resolve(buttons[+btn.dataset.i].value);
       }));
@@ -381,7 +295,6 @@
     if (opts && opts.celebrate) {
       confetti();
       if (meta.tier === 'gold') confetti();
-      Sound.win();
     }
     return new Promise(resolve => {
       rewardCloser = () => {
@@ -433,10 +346,8 @@
         if (offer.locked) {
           const left = S.hintText(S.best(loadScore(u)));
           toast(left ? '🔒 ' + left : '再努力一下就解鎖囉！');
-          Sound.bad();
           return;
         }
-        Sound.click();
         showRewardCard(meta, { unitName: u.name });
       });
       list.appendChild(btn);
@@ -492,13 +403,9 @@
       (root.STANDALONE || []).forEach(u => cards.push(unitPortal(u)));
       $('portals').innerHTML = cards.join('');
       $('portals').querySelectorAll('[data-lesson]').forEach(p => p.addEventListener('click', () => {
-        Sound.click();
-        Sound.unlock();
         openLesson(lessons.find(ls => ls.id === p.dataset.lesson));
       }));
       $('portals').querySelectorAll('[data-u]').forEach(p => p.addEventListener('click', () => {
-        Sound.click();
-        Sound.unlock();
         const found = findUnit(p.dataset.u);
         if (found.unit) openUnit(found.unit);
       }));
@@ -506,8 +413,6 @@
       const UNITS = unitList();
       $('portals').innerHTML = UNITS.map(u => unitPortal(u)).join('');
       $('portals').querySelectorAll('[data-u]').forEach(p => p.addEventListener('click', () => {
-        Sound.click();
-        Sound.unlock();
         const found = findUnit(p.dataset.u);
         if (found.unit) openUnit(found.unit);
       }));
@@ -525,8 +430,6 @@
     $('lessonStars').textContent = '點一個小單元。每個小單元自己集星。';
     $('lessonPortals').innerHTML = (ls.units || []).map(unitPortal).join('');
     $('lessonPortals').querySelectorAll('[data-u]').forEach(p => p.addEventListener('click', () => {
-      Sound.click();
-      Sound.unlock();
       const found = findUnit(p.dataset.u);
       if (found.unit) openUnit(found.unit);
     }));
@@ -554,12 +457,10 @@
       return '<div class="lv-card px" role="button" tabindex="0" data-l="' + i + '"><span class="lv-ico">' + l.icon + '</span><span class="chip ' + meta[1] + '">' + meta[0] + '</span><span class="lv-name">第 ' + (i + 1) + ' 關：' + esc(l.name) + '</span><span class="lv-how">' + esc(S.howLine(l)) + '</span><span class="lv-st' + muted + '">' + esc(mark) + '</span>' + see + '</div>';
     }).join('');
     $('levels').querySelectorAll('.lv-card').forEach(c => wireActivate(c, () => {
-      Sound.click();
       startLevel(u.levels[+c.dataset.l]);
     }));
     $('levels').querySelectorAll('.lv-review').forEach(b => b.addEventListener('click', (e) => {
       e.stopPropagation();
-      Sound.click();
       const level = u.levels[+b.dataset.review];
       const lvRev = S.loadReview(CFG.chapter, u.id).levels[level.id];
       const stNow = loadScore(curUnit);
@@ -609,13 +510,11 @@
   function missItem(id, tip, detail) {
     S.noteWrong(game.tally, id);
     if (detail) S.rememberWrong(game.tally, Object.assign({ id: id }, detail));
-    Sound.bad();
     toast('🤔 ' + (tip || '這次沒答對，這顆星拿不到。'), 4200);
   }
   function goodItem(id) {
     const before = game.tally.right;
     S.noteRight(game.tally, id);
-    Sound.ding();
     if (game.tally.right === before) toast('放對了，可是這顆星剛剛已經拿不到了。', 2200);
   }
   function startTimer(sec) {
@@ -626,7 +525,6 @@
     timerId = setInterval(() => {
       left--;
       el.textContent = '⏱ ' + left + ' 秒';
-      if (left <= 10 && left > 0) Sound.tick();
       if (left <= 0) { stopTimer(); timeUp(); }
     }, 1000);
   }
@@ -682,9 +580,7 @@
     } catch (err) { /* 錯題寫入失敗不能擋住計分 */ }
     if (result.wrote) saveScore(curUnit, result.state);
     const after = result.wrote ? result.state : before;
-    if (stars && !game.practice) { Sound.win(); confetti(); }
-    else if (!game.practice && stars === 0) Sound.bad();
-    else if (game.practice) Sound.ding();
+    if (stars && !game.practice) confetti();
     const idx = curUnit.levels.indexOf(curLevel);
     const next = curUnit.levels[idx + 1];
     const btns = [{ label: '🔁 再玩一次', value: 'again', cls: 'wood' }];
@@ -778,7 +674,7 @@
   }
   function bindNext(next) {
     const btn = $('nextQ');
-    btn.addEventListener('click', () => { Sound.click(); next(); });
+    btn.addEventListener('click', () => { next(); });
     requestAnimationFrame(() => { try { btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (err) {} });
   }
   function gridSVG(fig) {
@@ -910,7 +806,6 @@
     paint();
     $('stage').querySelectorAll('.key').forEach(b => b.addEventListener('click', () => {
       if (locked || game.over) return;
-      Sound.click();
       buf = keypadPush(buf, b.dataset.k);
       paint();
     }));
@@ -1167,7 +1062,6 @@
     const bank = container.querySelector('.tile-bank');
     clearBtn.addEventListener('click', () => {
       if (locked) return;
-      Sound.click();
       placed = [];
       pool = shuffleTiles(origin, tokens);
       draw();
@@ -1276,7 +1170,6 @@
           findTarget: el => el && el.closest('.bin'),
           onDrop: drop,
           onTap: card => {
-            Sound.click();
             if (selected) selected.classList.remove('sel');
             selected = selected === card ? null : card;
             if (selected) selected.classList.add('sel');
@@ -1326,7 +1219,7 @@
             setProg(next, r.items.length);
             if (next === r.items.length) {
               $('why').innerHTML = '<div class="explain">💡 ' + esc(r.why || '順序完全正確！') + '</div><div class="next-row" style="margin-top:10px"><button type="button" class="px-btn orange" id="nextR">' + (ri + 1 < lv.rounds.length ? '下一回合 ▶' : '完成 🏁') + '</button></div>';
-              $('nextR').addEventListener('click', () => { Sound.click(); ri++; round(); });
+              $('nextR').addEventListener('click', () => { ri++; round(); });
             }
           } else {
             restartAnim(card, 'shake');
@@ -1388,7 +1281,6 @@
     CFG = cfg;
     if (!unitList().length) throw new Error('這個章節沒有小單元');
     $('homeBtn').addEventListener('click', async () => {
-      Sound.click();
       if ($('play').classList.contains('active') && curUnit) {
         if (game && game.graded && !game.over) { finishLevel(); return; }
         if (game && !game.over) {
@@ -1405,23 +1297,16 @@
     });
     const lessonBackBtn = $('lessonBackBtn');
     if (lessonBackBtn) lessonBackBtn.addEventListener('click', () => {
-      Sound.click();
       renderLobby();
     });
     const unitBackBtn = $('unitBackBtn');
     if (unitBackBtn) unitBackBtn.addEventListener('click', () => {
-      Sound.click();
       if (curLesson) openLesson(curLesson);
       else renderLobby();
-    });
-    $('muteBtn').addEventListener('click', () => {
-      const m = Sound.toggle();
-      $('muteBtn').textContent = m ? '🔇' : '🔊';
     });
     $('sayBtn').addEventListener('click', () => {
       const text = spokenStem(game && game.question);
       if (!text) return;
-      Sound.unlock();
       speak(text);
     });
     $('restartRunBtn').addEventListener('click', async () => {
@@ -1436,10 +1321,9 @@
       saveScore(curUnit, S.restartRun(loadScore(curUnit)));
       openUnit(curUnit);
     });
-    $('rewardClose').addEventListener('click', () => { Sound.click(); if (rewardCloser) rewardCloser(); });
-    $('rewardPrint').addEventListener('click', () => { Sound.click(); root.print(); });
+    $('rewardClose').addEventListener('click', () => { if (rewardCloser) rewardCloser(); });
+    $('rewardPrint').addEventListener('click', () => { root.print(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && rewardCloser) rewardCloser(); });
-    document.addEventListener('pointerdown', () => Sound.unlock(), { once: true });
     if (root.speechSynthesis) root.speechSynthesis.getVoices();
 
     const bootHash = S.parseScreenHash(location.hash);
@@ -1573,8 +1457,6 @@
       if (!again.length || !again.some(v => /^en/i.test(v.lang))) showFallback();
     }, 900);
     box.querySelectorAll('.say-en').forEach(btn => btn.addEventListener('click', () => {
-      Sound.unlock();
-      if (Sound.muted) { toast('音效關著，請先按右上角打開聲音。'); return; }
       speakEN(text, +btn.dataset.rate).then(status => { if (status !== 'ok') showFallback(); });
     }));
   }
@@ -1602,7 +1484,6 @@
     const bank = container.querySelector('.tile-bank');
     clearBtn.addEventListener('click', () => {
       if (locked) return;
-      Sound.click();
       placed = [];
       pool = S.shuffle(origin);
       draw();
@@ -1862,7 +1743,6 @@
         b.textContent = fills[q.id] || '____';
         b.addEventListener('click', () => {
           if (game.graded) return;
-          Sound.click();
           if (fills[q.id] && !selected) {
             bank.push(fills[q.id]);
             delete fills[q.id];
@@ -1886,7 +1766,6 @@
         t.textContent = w;
         t.addEventListener('click', () => {
           if (game.graded) return;
-          Sound.click();
           selected = selected === w ? null : w;
           draw();
         });
@@ -1915,7 +1794,6 @@
         b.innerHTML = '<span class="pic-no">' + (n || '') + '</span><span class="pic-art">' + q.art + '</span>';
         b.addEventListener('click', () => {
           if (game.graded) return;
-          Sound.click();
           if (assigned[q.id]) delete assigned[q.id];
           else {
             const used = Object.keys(assigned).map(id => Number(assigned[id]));
@@ -1968,7 +1846,6 @@
       const tiles = mountPieceTiles(box.querySelector('.tiles'), { pieces: q.tokens, extra: q.extra, mode: 'words' }, box.querySelector('[data-act="clear"]'));
       box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
         if (game.graded) return;
-        Sound.click();
         picked = +b.dataset.i;
         box.querySelectorAll('.opt').forEach(x => x.classList.toggle('picked', +x.dataset.i === picked));
       }));
@@ -1989,7 +1866,6 @@
     if (q.say) bindAudio(box, q.say);
     box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
       if (game.graded) return;
-      Sound.click();
       picked = +b.dataset.i;
       box.querySelectorAll('.opt').forEach(x => x.classList.toggle('picked', +x.dataset.i === picked));
     }));
@@ -2025,7 +1901,7 @@
     html += wrongHTML(sum.all ? sum.items : levelItems);
     html += '<button type="button" class="px-btn orange hand-in" id="donePaper">看星星結算</button></article>';
     $('stage').innerHTML = html;
-    $('donePaper').addEventListener('click', () => { Sound.click(); finishLevel(); });
+    $('donePaper').addEventListener('click', () => { finishLevel(); });
     root.scrollTo(0, 0);
   }
   function gradePaper(lv, qs, single, groups) {
@@ -2055,7 +1931,6 @@
       }
       return { id: q.id, part: q.part, points: q.points, ok: ok, prompt: promptText, yours: yours, answer: answer, why: q.why || '', note: note };
     });
-    if (items.some(it => !it.ok)) Sound.bad(); else Sound.ding();
     const saved = paperBag();
     saved.levels[lv.id] = { items: items };
     writePaper(saved);
@@ -2124,7 +1999,7 @@
     hand.className = 'px-btn orange hand-in';
     hand.id = 'handIn';
     hand.textContent = '交卷';
-    hand.addEventListener('click', () => { Sound.click(); gradePaper(lv, qs, single, groups); });
+    hand.addEventListener('click', () => { gradePaper(lv, qs, single, groups); });
     sheet.appendChild(hand);
     $('stage').appendChild(sheet);
   }
