@@ -264,7 +264,7 @@ function testCopyAndSubjectLinks() {
       assert.ok(!lesson.includes('回第三課'), 'lesson screen');
     }
   });
-  assert.ok(play.includes("if (lessonBackBtn) lessonBackBtn.addEventListener('click', () => {\n      Sound.click();\n      renderLobby();\n    });"), 'lesson back uses the lobby navigation');
+  assert.ok(play.includes("if (lessonBackBtn) lessonBackBtn.addEventListener('click', () => {\n      renderLobby();\n    });"), 'lesson back uses the lobby navigation');
   assert.ok(play.includes("if (unitBack) unitBack.textContent = curLesson ? '⬅ 回' + curLesson.tag : '⬅ 回單元';"), 'lesson units name the lesson');
   assert.ok(play.includes('if (curLesson) openLesson(curLesson);'), 'unit back is one level up');
   assert.ok(play.includes(dialog) === false, 'kid play no longer clears stars');

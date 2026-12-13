@@ -47,53 +47,6 @@
     try { if (s) s.setItem(KEY + who() + ':progress', JSON.stringify(p)); } catch (e) { /* 存不了就算了 */ }
   }
 
-  /* ---------- 音效（小小的 WebAudio，和其他頁的音色一樣） ---------- */
-  const Sound = (() => {
-    let ctx = null;
-    let muted = false;
-    try { muted = (store() && store().getItem(KEY + 'muted')) === '1'; } catch (e) { muted = false; }
-    function ensure() {
-      if (!ctx) {
-        const AC = root.AudioContext || root.webkitAudioContext;
-        if (!AC) return null;
-        try { ctx = new AC(); } catch (e) { return null; }
-      }
-      if (ctx.state === 'suspended') ctx.resume();
-      return ctx;
-    }
-    function tone(freq, start, dur, type, vol) {
-      if (muted) return;
-      const c = ensure();
-      if (!c) return;
-      const t = c.currentTime + start;
-      const o = c.createOscillator();
-      const g = c.createGain();
-      o.type = type || 'square';
-      o.frequency.setValueAtTime(freq, t);
-      g.gain.setValueAtTime(.0001, t);
-      g.gain.exponentialRampToValueAtTime(vol || .1, t + .01);
-      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-      o.connect(g).connect(c.destination);
-      o.start(t);
-      o.stop(t + dur + .02);
-    }
-    return {
-      get muted() { return muted; },
-      toggle() {
-        muted = !muted;
-        try { store() && store().setItem(KEY + 'muted', muted ? '1' : '0'); } catch (e) { /* 略 */ }
-        return muted;
-      },
-      click() { tone(880, 0, .05, 'square', .06); },
-      drip() { tone(1200, 0, .06, 'sine', .12); tone(900, .05, .08, 'sine', .08); },
-      ding() { tone(1046, 0, .2, 'triangle', .18); tone(784, .15, .35, 'triangle', .18); },
-      hit() { tone(330, 0, .08, 'square', .12); tone(220, .06, .15, 'sawtooth', .1); },
-      bad() { tone(200, 0, .25, 'sawtooth', .08); tone(150, .12, .3, 'sawtooth', .08); },
-      zap() { [660, 880, 1320].forEach((f, i) => tone(f, i * .05, .12, 'square', .07)); },
-      win() { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => tone(f, i * .11, .2, 'square', .08)); }
-    };
-  })();
-
   /* ---------- 小工具 ---------- */
   let toastTimer = 0;
   function toast(msg, ms) {
@@ -113,7 +66,6 @@
         const btn = h('button', 'px-btn ' + (b.cls || ''), b.label);
         btn.type = 'button';
         btn.addEventListener('click', () => {
-          Sound.click();
           $('overlay').hidden = true;
           resolve(b.value);
         });
@@ -221,7 +173,6 @@
               if (t) onDrop(el, t);
             } else if (!cancelled) {
               if (targets.has(el) && tapTarget(el)) return;
-              Sound.click();
               select(el);
             }
           };
@@ -257,7 +208,6 @@
       const b = h('button', 'px-btn stone lab-opt', o.t);
       b.type = 'button';
       b.addEventListener('click', () => {
-        Sound.click();
         grid.querySelectorAll('button').forEach(x => { x.disabled = true; });
         cb(o);
       });
@@ -353,7 +303,6 @@
         return w;
       }
       zero.addEventListener('click', () => {
-        Sound.click();
         if (plate.querySelector('.lab-thing')) { toast('先把東西拿下來，再歸零。'); return; }
         zeroed = true;
         reading();
@@ -365,20 +314,17 @@
       const board = Board((item, target) => {
         if (target === plate) {
           if (!zeroed) {
-            Sound.bad();
             toast('咦？秤上什麼都沒放，卻顯示 ' + OFFSET + '。先按「歸零」，量出來才正確。〔課本 p.74〕', 3400);
             zero.classList.add('wiggle');
             setTimeout(() => zero.classList.remove('wiggle'), 700);
             return;
           }
-          Sound.click();
           plate.appendChild(item);
           const w = reading();
           if (plate.querySelectorAll('.lab-thing').length === 2) weighed(w);
           return;
         }
         if (target === beaker && item === salt && phase === 'pour') {
-          Sound.drip();
           salt.querySelector('.lab-paper').classList.add('empty');
           salt.dataset.w = '16';
           beaker.dataset.w = '208';
@@ -408,7 +354,6 @@
         if (phase === 'before') {
           before = w;
           note.querySelector('[data-k=b]').textContent = w + ' 公克重';
-          Sound.ding();
           phase = 'busy';
           setTimeout(() => {
             table.appendChild(beaker);
@@ -419,7 +364,6 @@
           }, 900);
         } else if (phase === 'after') {
           note.querySelector('[data-k=a]').textContent = w + ' 公克重';
-          Sound.ding();
           phase = 'done';
           beaker.classList.add('off');
           salt.classList.add('off');
@@ -443,7 +387,6 @@
         beaker.querySelector('.grains').style.opacity = String(1 - stir / 100);
         if (stir >= 100) {
           phase = 'after';
-          Sound.ding();
           beaker.classList.remove('off', 'stirring');
           salt.classList.remove('off');
           beaker.querySelector('.grains').classList.remove('show');
@@ -509,7 +452,6 @@
       bench.appendChild(go);
 
       const board = Board((tag, slot) => {
-        Sound.click();
         const old = slot._tag;
         if (old) bank.appendChild(old);
         if (tag._slot) tag._slot._tag = null;
@@ -562,7 +504,6 @@
       go.disabled = true;
       bench.appendChild(go);
       const board = Board((item, box) => {
-        Sound.drip();
         box._lv = 100;
         box.querySelector('.liq').style.height = '';
         box.classList.add('filled');
@@ -594,7 +535,6 @@
           });
         }
         sun.classList.remove('shine');
-        Sound.ding();
         ctx.ask('晒完一段時間了，比一比。');
         choose(bench, '哪一個容器的食鹽水先晒乾、留下食鹽？', [
           { t: '較大的淺盤', ok: true },
@@ -647,7 +587,6 @@
             if (!empty) return;
             s = empty;
           }
-          Sound.drip();
           s._b = item._b;
           s.querySelector('.drop').classList.add('show');
           s.querySelector('.lab-slide-cap').textContent = '滴了' + item._b.code + '瓶';
@@ -655,7 +594,6 @@
           go.disabled = sEls.some(x => !x._b);
           if (!go.disabled) ctx.ask('三片都滴好了！讓水分蒸發吧。');
         } else {
-          Sound.click();
           if (s._tag) bank.appendChild(s._tag);
           if (item._slide) item._slide._tag = null;
           s._tag = item;
@@ -682,7 +620,6 @@
           s.querySelector('.res').className = 'res ' + r.cls;
           s.querySelector('.lab-slide-cap').innerHTML = s._b.code + '瓶：' + r.look;
         });
-        Sound.ding();
         phase = 'name';
         go.remove();
         ctx.ask('觀察留下的東西，把名字卡拖到對的玻璃片下面。');
@@ -762,13 +699,11 @@
         const s = target._s;
         if (item._paper === 'cabbage') {
           if (s.obs.cabbage) { toast('已經滴過了，看看試管的顏色。'); return; }
-          Sound.drip();
           s.obs.cabbage = CABBAGE[s.nature];
           const liq = target.querySelector('.liq');
           liq.className = 'liq cab-' + s.nature;
           target.querySelector('.lab-obs').innerHTML = '<i class="sw cab-' + s.nature + '"></i>' + (s.nature === 'neutral' ? '維持' : '變成') + s.obs.cabbage;
         } else {
-          Sound.drip();
           const after = litmus(s.nature, item._paper);
           s.obs[item._paper] = after;
           const obs = target.querySelector('.lab-obs');
@@ -790,7 +725,6 @@
         return;
       }
       if (item._s && target._k) {
-        Sound.click();
         target.querySelector('.lab-tray-in').appendChild(item);
         item._tray = target._k;
         check.disabled = bEls.some(b => !b._tray);
@@ -867,7 +801,6 @@
       }
       paint();
       const board = Board(item => {
-        Sound.drip();
         v = Math.max(-4, Math.min(6, v + item._d));
         drops++;
         count.textContent = '已加入：' + drops + ' 滴（最後一滴：' + item._n + '）';
@@ -937,11 +870,9 @@
       }
       const bd = Board((item, slot) => {
         if (slot.dataset.k !== item._k) {
-          Sound.bad();
           toast('這個位置放的不是它喔，再看看。');
           return;
         }
-        Sound.click();
         slot.innerHTML = '';
         slot.appendChild(item);
         item.classList.add('off');
@@ -952,7 +883,6 @@
       pEls.forEach(p => bd.item(p));
       board.querySelectorAll('.lab-cslot').forEach(s => bd.target(s, it => !!it._k && !st[s.dataset.k]));
       flip.addEventListener('click', () => {
-        Sound.click();
         st.flip = !st.flip;
         drawLed();
         board.classList.remove('lit');
@@ -962,7 +892,6 @@
           ctx.penalty('⚠️ 電路還沒設置完畢就打開電源很危險！<b>電路設置完畢以後，才能打開電源。</b>〔課本 p.95〕');
           return;
         }
-        Sound.click();
         st.power = !st.power;
         power.textContent = st.power ? '🔌 關掉電源' : '🔌 打開電源';
         board.classList.toggle('on', st.power);
@@ -975,14 +904,12 @@
         board.classList.remove('touching');
         if (!st.flip) {
           board.classList.add('lit', 'touching');
-          Sound.zap();
           touch.disabled = true;
           flip.disabled = true;
           power.disabled = true;
           await wait(700);
           ctx.finish(true, 'LED 亮了，表示<b>有電流通過</b>！電池、電線和 LED 連成一圈，就是電流通路。LED 的<b>長腳接正極、短腳接負極</b>，接反就不會亮。〔課本 p.94〕');
         } else {
-          Sound.bad();
           toast('LED 沒有亮……看看 LED 的長腳接到哪一極？', 3200);
         }
       });
@@ -1012,7 +939,6 @@
     bench.appendChild(top);
     let wet = false;
     tissue.addEventListener('click', () => {
-      Sound.click();
       if (!wet) { toast('電線已經是乾的了。'); return; }
       wet = false;
       probe.classList.remove('wet');
@@ -1021,7 +947,6 @@
     const board = Board((item, target) => {
       if (item === probe) {
         if (wet) {
-          Sound.bad();
           toast('先用衛生紙把電線擦乾，免得殘留的水溶液影響下一次。〔課本 p.97〕', 3400);
           tissue.classList.add('wiggle');
           setTimeout(() => tissue.classList.remove('wiggle'), 700);
@@ -1031,7 +956,6 @@
         target.classList.add('dipped');
         setTimeout(() => target.classList.remove('dipped'), 900);
         rig.classList.toggle('lit', yes);
-        if (yes) Sound.zap(); else Sound.click();
         target._seen = yes;
         target.querySelector('.lab-obs').innerHTML = yes ? '💡 LED 亮了' : '⚫ LED 不亮';
         wet = true;
@@ -1075,7 +999,6 @@
         },
         onSort(item, tray) {
           if (!tray._k) return;
-          Sound.click();
           tray.querySelector('.lab-tray-in').appendChild(item);
           item._tray = tray._k;
           check.disabled = lab.bEls.some(b => !b._tray);
@@ -1129,7 +1052,6 @@
         },
         onSort(item, target) {
           if (!item._paper) return;
-          Sound.drip();
           const n = target._n;
           const after = litmus(ACID[n], item._paper);
           const td = tbl.querySelector('tr[data-n="' + n + '"] td[data-c=' + item._paper + ']');
@@ -1158,7 +1080,6 @@
       const board = Board(() => {
         if (done) return;
         done = true;
-        Sound.drip();
         cup.querySelector('.liq').className = 'liq cab-rain';
         cup.querySelector('.lab-obs').innerHTML = '<i class="sw cab-rain"></i>變成粉紅色';
         drop.classList.add('off');
@@ -1209,7 +1130,6 @@
         },
         onSort(item) {
           if (!item._paper) return;
-          Sound.drip();
           const after = litmus(nature, item._paper);
           tbl.querySelector('td[data-c=' + item._paper + ']').innerHTML = '<i class="sw lit-' + after + '"></i>' + (after === item._paper ? '不變' : '變' + PAPER[after]);
           tested();
@@ -1268,7 +1188,6 @@
         '<span class="lab-node-state">' + (done ? '✅ 已通關' : open ? (s.boss ? '挑戰魔王！' : '出發！') : '先過前一站') + '</span>' +
         (here ? '<span class="lab-me-pin" aria-hidden="true">🧑‍🔬</span>' : '');
       node.addEventListener('click', () => {
-        Sound.click();
         if (!open) { toast('先打倒前一站的怪物，這裡才會打開。'); return; }
         startStage(s);
       });
@@ -1345,7 +1264,6 @@
       ask(t) { $('taskAsk').textContent = t; },
       penalty(msg) {
         if (finished) return;
-        Sound.bad();
         run.hearts--;
         run.energy = 0;
         hud('laugh');
@@ -1374,7 +1292,6 @@
         burst = true;
         if (run.hearts < 3) run.hearts++;
       }
-      Sound.hit();
       hud('hit');
       if (q.back && run.st.boss) {
         prog.returning = prog.returning.filter(r => r !== q.id);
@@ -1387,7 +1304,6 @@
       next();
       return;
     }
-    Sound.bad();
     run.hearts--;
     run.energy = 0;
     const before = q.w;
@@ -1419,7 +1335,6 @@
     prog.cleared[run.st.id] = 1;
     if (run.st.boss) prog.returning = [];
     saveProg(prog);
-    Sound.win();
     $('foe').classList.add('down');
     burstConfetti();
     await wait(600);
@@ -1461,14 +1376,11 @@
 
   /* 返回鍵：地圖 → 水溶液大廳；關卡 → 地圖（只往上一層） */
   $('backBtn').addEventListener('click', async () => {
-    Sound.click();
     if (!run) { root.location.href = '../../interactive/'; return; }
     const v = await modal('<h3>要回地圖嗎？</h3><p>這一站還沒打完，回地圖的話，下次要從頭開始。</p>',
       [{ label: '⬅ 回地圖', value: 'map', cls: 'wood' }, { label: '繼續實驗', value: 'stay' }]);
     if (v === 'map') toMap();
   });
-  $('muteBtn').textContent = Sound.muted ? '🔇' : '🔊';
-  $('muteBtn').addEventListener('click', () => { $('muteBtn').textContent = Sound.toggle() ? '🔇' : '🔊'; });
   doc.addEventListener('el-auth', () => { if (!run) renderMap(); });
   renderMap();
 
