@@ -61,7 +61,9 @@ const FROZEN_G5A = {
   },
   'math-exam': {
     'mock1': ['hand', 'idea', 'boss', 'adv'],
-    'mock2': ['hand', 'idea', 'boss', 'adv']
+    'mock2': ['hand', 'idea', 'boss', 'adv'],
+    'mock3': ['hand', 'idea', 'boss', 'adv'],
+    'mock4': ['hand', 'idea', 'boss', 'adv']
   },
   'social-ch3': {
     'sugar': ['sugar-hand', 'sugar-idea', 'sugar-boss', 'sugar-adv'],

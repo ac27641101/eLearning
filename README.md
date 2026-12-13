@@ -26,7 +26,7 @@
     - [第 8 單元・整數四則運算](math-u8/)（`math-u8`：`8-1`、`8-2`、`8-3`、`8-4`）
     - [第 9 單元・面積](math-u9/)（`math-u9`：`9-1`、`9-2`、`9-3`、`9-4`）
     - [第 10 單元・柱體、錐體和球](math-u10/)（`math-u10`：`10-1`、`10-2`、`10-3`、`10-5`）
-    - [第 6～10 單元・段考模擬考](math-exam/)（`math-exam`：`mock1`、`mock2`）
+    - [第 6～10 單元・段考模擬考](math-exam/)（`math-exam`：`mock1`、`mock2`、`mock3`、`mock4`）
   - 社會
     - [第 3 單元・臺灣的物產資源](social-ch3/)（`social-ch3`：`sugar`、`variety`、`agri-future`、`livestock`、`fishery`、`forest`、`forestry`、`mineral`、`railway`、`mountain-town`、`inquiry`、`review`）
     - [第 4 單元・看見福爾摩沙](social-g5/)（`social-g5`：`u1`、`u2`、`u3`、`u4`）
@@ -92,7 +92,7 @@ Email/Password 登入維持開啟。孩子帳號是 `ysc@kids.local`、`ytc@kids
 
 ## 發佈時要換版本
 
-GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要跑 `node scripts/bump-version.js`（或自己指定版本，例如 `node scripts/bump-version.js 20261207b`），把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261213b`），包含 `gate.js`、`catalog.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
+GitHub Pages 會把 JS 和 CSS 快取約 10 分鐘。每次發佈都要跑 `node scripts/bump-version.js`（或自己指定版本，例如 `node scripts/bump-version.js 20261207b`），把頁面上本地 `<script>` 和 `<link rel="stylesheet">` 的 `?v=` 換成新的一組（目前全部是 `?v=20261213c`），包含 `gate.js`、`catalog.js`、`unit-score.js`、`reward-approve.js`、`hub.js`、`hub.css`、`subject.css`、`subject-play.js`、`data.js`、`game.js`，以及家長頁的 `parent.css`、`parent.js`。HTML 重新整理後才會載入新程式；版本沒換時，回單元按鈕可能點了沒反應。
 
 ## 獎勵
 

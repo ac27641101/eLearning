@@ -161,7 +161,9 @@
       parentName: '第 6～10 單元・段考模擬考',
       units: [
         { id: 'mock1', name: '模擬考一' },
-        { id: 'mock2', name: '模擬考二' }
+        { id: 'mock2', name: '模擬考二' },
+        { id: 'mock3', name: '模擬考三' },
+        { id: 'mock4', name: '模擬考四' }
       ]
     },
     {
