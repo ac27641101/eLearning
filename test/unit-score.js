@@ -209,7 +209,7 @@ function testPreviewDoesNotWrite() {
   assert.ok(!fn.includes('saveScore'));
   assert.ok(!fn.includes('S.save('));
   assert.ok(playSrc.includes('preview: true'));
-  ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34', 'social-exam', 'science-exam'].forEach(unit => {
+  ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34', 'social-exam', 'science-exam', 'math-exam'].forEach(unit => {
     const src = fs.readFileSync(path.join(root, unit, 'game.js'), 'utf8');
     assert.ok(!src.includes('S.save('), unit);
     assert.ok(!src.includes('saveScore'), unit);
@@ -219,7 +219,7 @@ function testPreviewDoesNotWrite() {
 function testCopyAndSubjectLinks() {
   const dialog = '這一單元的星星和獎勵卡日期會清掉。用過的計分次數不會回來，不能清掉後再重新計分 3 次。其他單元不會動。';
   const play = fs.readFileSync(path.join(root, 'assets/subject-play.js'), 'utf8');
-  ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34', 'social-exam', 'science-exam'].forEach(unit => {
+  ['social-ch3', 'social-g5', 'science-ch3', 'science-ch4', 'english-u34', 'social-exam', 'science-exam', 'math-exam'].forEach(unit => {
     const html = fs.readFileSync(path.join(root, unit, 'index.html'), 'utf8');
     const js = fs.readFileSync(path.join(root, unit, 'game.js'), 'utf8');
     assert.ok(!html.includes('回學習島'), unit);
@@ -241,9 +241,9 @@ function testCopyAndSubjectLinks() {
     });
     assert.ok(js.includes('"chapter": "' + unit + '"') || js.includes("chapter: '" + unit + "'"), unit);
     assert.ok(!js.includes('爸爸簽名'), unit);
-    const subject = unit.startsWith('social-') ? 'social' : (unit.startsWith('science-') ? 'science' : 'english');
+    const subject = unit.startsWith('social-') ? 'social' : (unit.startsWith('science-') ? 'science' : (unit.startsWith('math-') ? 'math' : 'english'));
     const subjectHash = '../#/' + subject;
-    ['social', 'science', 'english'].forEach(s => {
+    ['social', 'science', 'english', 'math'].forEach(s => {
       if (s !== subject) assert.ok(!html.includes('#/' + s), unit + ' should not link to ' + s);
     });
     const lobbyEnd = html.indexOf('id="lesson"') > 0 && unit === 'social-ch3'

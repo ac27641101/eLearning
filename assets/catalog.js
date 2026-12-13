@@ -151,6 +151,20 @@
       ]
     },
     {
+      id: 'math-exam',
+      semester: 'g5a',
+      subject: 'math',
+      legacy: true,
+      icon: '📝',
+      title: '第 6～10 單元\n・段考模擬考',
+      desc: '分數、對稱、四則、面積、形體・他校段考題改寫',
+      parentName: '第 6～10 單元・段考模擬考',
+      units: [
+        { id: 'mock1', name: '模擬考一' },
+        { id: 'mock2', name: '模擬考二' }
+      ]
+    },
+    {
       id: 'social-ch3',
       semester: 'g5a',
       subject: 'social',
