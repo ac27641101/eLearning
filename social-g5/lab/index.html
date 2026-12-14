@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<script src="../../assets/gate.js?v=20261214a"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>福爾摩沙探險隊・社會互動闖關</title>
+<link rel="stylesheet" href="../../assets/subject.css?v=20261214a">
+<link rel="stylesheet" href="lab.css?v=20261214a">
+</head>
+<body class="sl-body">
+<div class="sky-deco" aria-hidden="true">
+<div class="cloud"></div>
+<div class="cloud c2"></div>
+</div>
+
+<div class="app sl-app" id="app">
+  <header class="topbar">
+    <button type="button" class="px-btn home-btn" id="backBtn">⬅ 回互動專區</button>
+    <div class="title px" id="topTitle">🧭 福爾摩沙探險隊</div>
+  </header>
+
+  <section class="screen active" id="mapScreen">
+    <h1 class="lobby-title sl-map-title">福爾摩沙探險隊</h1>
+    <p class="sl-story px" id="story">時光亂流魔王把福爾摩沙的記憶弄亂了！<br>走遍臺灣，在地圖上動手拖一拖、排一排，解開線索、收集史事卡。</p>
+    <div class="sl-adv">
+      <div class="sl-advmap px" id="advMap"></div>
+      <div class="sl-stlist" id="stList"></div>
+    </div>
+    <div class="sl-actions">
+      <button type="button" class="px-btn orange" id="albumBtn">📚 史事卡冊</button>
+    </div>
+    <p class="sl-returning" id="returningNote" hidden></p>
+  </section>
+
+  <section class="screen" id="stageScreen">
+    <div class="sl-hud">
+      <div class="sl-foe px" id="foe">
+        <div class="sl-foe-art" id="foeArt" aria-hidden="true"></div>
+        <div class="sl-foe-info">
+          <div class="sl-foe-name" id="foeName"></div>
+          <div class="sl-hp" role="progressbar" aria-label="怪物血量" id="hpBar"><span id="hpFill"></span><b id="hpText"></b></div>
+        </div>
+        <div class="sl-pop" id="foePop" aria-hidden="true"></div>
+      </div>
+      <div class="sl-me px">
+        <div class="sl-hearts" id="hearts" aria-label="愛心"></div>
+        <div class="sl-energy" id="energy" aria-label="連擊能量"></div>
+      </div>
+    </div>
+    <div class="sl-task px">
+      <div class="sl-task-head"><span class="sl-badge" id="taskBadge" hidden>👾 回來的怪物</span><h2 id="taskTitle"></h2></div>
+      <p class="sl-task-ask" id="taskAsk"></p>
+    </div>
+    <div class="sl-bench" id="bench"></div>
+  </section>
+
+  <section class="screen" id="albumScreen">
+    <h1 class="lobby-title sl-map-title">史事卡冊</h1>
+    <p class="sl-story px">在闖關裡用線索解鎖的史事卡，都收在這裡。</p>
+    <div id="albumBody"></div>
+  </section>
+</div>
+
+<div class="sl-overlay" id="overlay" hidden><div class="sl-modal px" role="dialog" aria-modal="true" id="modal"></div></div>
+<div class="toast" id="toast" role="status" aria-live="assertive"></div>
+
+<script src="data.js?v=20261214a"></script>
+<script src="lab.js?v=20261214a"></script>
+</body>
+</html>
