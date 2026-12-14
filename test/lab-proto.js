@@ -116,7 +116,7 @@ function testInteractiveHub() {
   const zone = /<section class="play-zone"[\s\S]*?<\/section>/.exec(home);
   assert.ok(zone, 'home page has a 互動專區 section');
   assert.ok(zone[0].includes('href="interactive/"'), '互動專區 links to the interactive hub');
-  assert.ok(zone[0].includes('動手玩實驗、闖關打怪'));
+  assert.ok(zone[0].includes('五科都能玩：動手操作、闖關打怪'));
   assert.ok(home.indexOf('id="subject-list"') < home.indexOf('class="play-zone"'), '互動專區 is below the five subject cards');
 
   const hub = fs.readFileSync(path.join(root, 'interactive', 'index.html'), 'utf8');
