@@ -1,0 +1,218 @@
+/* 福爾摩沙探險隊（社會互動闖關）。iPad Air 直式 820×1180、橫式 1180×820 優先，iPhone 390 和桌機也要好用。 */
+.sl-app{max-width:1100px}
+.sl-map-title{margin-top:2px}
+.sl-story{align-self:center;background:var(--paper);padding:10px 16px;margin:0;text-align:center;line-height:1.6;font-size:18px;max-width:720px}
+.sl-returning{align-self:center;margin:0;background:#2b2140;color:#fff;border:4px solid var(--ink);border-radius:10px;padding:8px 14px;font-size:17px}
+.sl-actions{display:flex;justify-content:center}
+.sl-actions .px-btn{min-height:52px;font-size:20px}
+
+/* 地圖共用：用經緯度換算，比例固定 */
+:root{--mapw:min(400px,calc(60vh * .694))}
+.sl-mapbox,.sl-advmap{position:relative;aspect-ratio:486/700;width:min(100%,var(--mapw));background:#cfeeff;overflow:hidden;margin:0 auto}
+.sl-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sl-sea{font-size:17px;fill:#5b8fb8;font-weight:900;letter-spacing:.1em}
+.sl-compass{position:absolute;right:8px;bottom:8px;font-size:14px;line-height:1.1;text-align:center;background:rgba(255,255,255,.85);border:2px solid var(--ink);border-radius:8px;padding:2px 7px;pointer-events:none}
+
+/* 闖關地圖 */
+.sl-adv{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.sl-advmap{width:min(100%,var(--mapw))}
+.sl-stlist{display:grid;grid-template-columns:1fr;gap:10px}
+.sl-spin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:4px solid var(--ink);background:#fff8e6;color:var(--ink);font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 rgba(0,0,0,.35);z-index:2}
+.sl-spin.here{background:#ffcf3f;animation:slPulse 1.6s ease-in-out infinite}
+.sl-spin.done{background:#e6ffd9}
+.sl-spin.locked{background:#d7d2c4;color:#6b6b6b}
+.sl-spin.boss{background:#3a2f55;color:#fff;width:52px;height:52px}
+.sl-spin.boss.locked{background:#6d6880}
+@keyframes slPulse{0%,100%{box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 0 0 rgba(255,152,0,.75)}50%{box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 0 12px rgba(255,152,0,0)}}
+.sl-node{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center;text-align:left;background:var(--paper);color:var(--ink);padding:8px 14px;min-height:76px;font-size:18px;cursor:pointer;touch-action:manipulation;width:100%}
+.sl-node-icon{grid-row:1/4;font-size:40px;line-height:1;text-align:center}
+.sl-node-tag{font-size:14px;color:#7a4b00}
+.sl-node-name{font-size:21px;font-weight:900;line-height:1.25}
+.sl-node-state{font-size:15px;color:#3f6f2a}
+.sl-node.locked{background:#d7d2c4;color:#6b6b6b;filter:saturate(.3)}
+.sl-node.locked .sl-node-state{color:#6b6b6b}
+.sl-node.here{animation:slPulseBox 1.6s ease-in-out infinite}
+.sl-node.boss{background:#3a2f55;color:#fff}
+.sl-node.boss .sl-node-tag,.sl-node.boss .sl-node-state{color:#ffcf3f}
+.sl-node.boss.locked{background:#6d6880;color:#ddd}
+.sl-node.done{background:#e6ffd9}
+@keyframes slPulseBox{0%,100%{box-shadow:inset -5px -5px 0 rgba(0,0,0,.22),inset 5px 5px 0 rgba(255,255,255,.35),0 5px 0 rgba(0,0,0,.35),0 0 0 0 rgba(255,152,0,.7)}50%{box-shadow:inset -5px -5px 0 rgba(0,0,0,.22),inset 5px 5px 0 rgba(255,255,255,.35),0 5px 0 rgba(0,0,0,.35),0 0 0 10px rgba(255,152,0,0)}}
+@media (min-width:700px){
+  .sl-adv{grid-template-columns:var(--mapw) minmax(0,1fr);gap:18px}
+}
+
+/* 戰鬥列 */
+.sl-hud{display:grid;grid-template-columns:1fr auto;gap:10px}
+.sl-foe{position:relative;display:flex;align-items:center;gap:12px;background:#fff3f8;padding:8px 12px;min-width:0}
+.sl-foe.boss{background:#ece6ff}
+.sl-foe-art{font-size:56px;line-height:1;width:66px;text-align:center}
+.sl-foe-info{flex:1;min-width:0}
+.sl-foe-name{font-size:20px;font-weight:900}
+.sl-hp{position:relative;height:24px;border:3px solid var(--ink);border-radius:8px;background:#3b3b3b;overflow:hidden;margin-top:4px}
+.sl-hp span{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#ff6b5f,#d1352b);transition:width .5s}
+.sl-hp b{position:absolute;inset:0;text-align:center;color:#fff;font-size:15px;line-height:18px;text-shadow:1px 1px 0 #000}
+.sl-foe.hit .sl-foe-art{animation:slShake .45s}
+.sl-foe.heal .sl-hp{animation:slHeal .7s}
+.sl-foe.laugh .sl-foe-art{animation:slLaugh .6s}
+.sl-foe.down .sl-foe-art{transition:transform .6s,opacity .6s;transform:rotate(90deg) scale(.6);opacity:.3}
+.sl-pop{position:absolute;left:58px;top:-6px;font-size:26px;font-weight:900;opacity:0;pointer-events:none}
+.sl-pop.show{animation:slPop 1.1s forwards}
+.sl-pop.hit{color:#d1352b;text-shadow:2px 2px 0 #fff}
+.sl-pop.heal{color:#1f9a3f;text-shadow:2px 2px 0 #fff}
+.sl-pop.laugh{color:#6b3a9a;text-shadow:2px 2px 0 #fff}
+@keyframes slShake{0%,100%{transform:none}20%{transform:translateX(-10px) rotate(-8deg)}40%{transform:translateX(10px) rotate(8deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes slHeal{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 6px #5dff7a}}
+@keyframes slLaugh{0%,100%{transform:none}50%{transform:scale(1.2)}}
+@keyframes slPop{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.sl-me{display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--paper);padding:8px 12px}
+.sl-hearts{font-size:26px;letter-spacing:2px;white-space:nowrap}
+.sl-energy{display:flex;align-items:center;gap:5px;font-size:15px;white-space:nowrap}
+.sl-energy i{width:22px;height:14px;border:3px solid var(--ink);border-radius:4px;background:#fff}
+.sl-energy i.on{background:#ffcf3f;box-shadow:0 0 6px #ffcf3f}
+
+/* 任務 */
+.sl-task{background:var(--paper);padding:8px 14px}
+.sl-task-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sl-task h2{margin:0;font-size:22px}
+.sl-badge{background:#2b2140;color:#fff;border-radius:99px;padding:3px 10px;font-size:15px}
+.sl-task-ask{margin:4px 0 0;font-size:18px;line-height:1.5;color:#5a3000;min-height:1.5em}
+.sl-bench{display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.92);border:4px solid var(--ink);border-radius:10px;padding:12px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.sl-sort-title{margin:0;font-size:19px;font-weight:900;color:#5a3000}
+.sl-hint-line{margin:0;font-size:16px;color:#555}
+
+/* 拖拉物品（卡片） */
+.sl-bank{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;justify-content:center;min-height:60px;background:#f6f1e6;border-radius:10px;padding:8px}
+.sl-chip{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:52px;max-width:100%;padding:8px 12px;background:#fffbe0;border:3px solid var(--ink);border-radius:10px;font-size:17px;line-height:1.35;text-align:left;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;position:relative}
+.sl-chip b{font-weight:900}
+.sl-chip small{font-size:14px;color:#7a4b00;font-weight:700}
+.sl-chip.dragging{z-index:50;cursor:grabbing;box-shadow:0 10px 18px rgba(0,0,0,.3);transition:none;opacity:.94}
+.sl-chip.sel{background:#ffe0a6;border-color:#ff9800}
+.sl-chip.off{cursor:default}
+.sl-chip.good{background:#e6ffd9;border-color:#2f8f3f}
+.sl-chip.bad{background:#ffd6d2;border-color:#d1352b}
+.sl-chip.wiggle{animation:slShake .5s}
+.dd-target.can{outline:4px dashed #ff9800;outline-offset:2px}
+.dd-target.over{outline:5px solid #ff9800;outline-offset:2px;background-color:#fff4dc}
+.sl-go{align-self:center;min-width:220px;min-height:54px}
+
+/* 地圖題 */
+.sl-maplab{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+.sl-leftcol{display:flex;flex-direction:column;gap:8px}
+.sl-maplab .sl-bank{justify-content:flex-start}
+@media (min-width:700px){
+  .sl-maplab{grid-template-columns:minmax(0,1fr) var(--mapw)}
+  .sl-maplab .sl-mapbox{width:100%}
+}
+.sl-pin{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;z-index:2}
+.sl-dot{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff;border:4px solid #d1352b;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.sl-pin-name{position:absolute;left:50%;top:calc(50% + 14px);transform:translateX(-50%);font-size:15px;font-weight:900;color:#1d2b55;white-space:nowrap;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 4px #fff;pointer-events:none}
+.sl-pin.can .sl-dot,.sl-pin.over .sl-dot{background:#ffcf3f;transform:scale(1.25)}
+.sl-pin.can,.sl-pin.over{outline:none;background:transparent}
+.sl-pin.ok .sl-dot{background:#2fbf4f;border-color:#1b7a31}
+.sl-placed{position:absolute;left:50%;bottom:calc(50% + 14px);transform:translateX(-50%);background:#e6ffd9;border:3px solid #2f8f3f;border-radius:8px;padding:1px 8px;font-size:14px;font-weight:900;white-space:nowrap;color:var(--ink)}
+
+/* 分類題 */
+.sl-bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sl-bins.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sl-bin{min-height:132px;background:#fff8e6;padding:8px;display:flex;flex-direction:column;gap:6px}
+.sl-bin h3{margin:0;font-size:19px;line-height:1.3}
+.sl-bin-drop{display:flex;flex-direction:column;gap:6px}
+.sl-bin-drop .sl-chip{min-height:0;padding:5px 8px;font-size:15px;background:#e6ffd9;border-color:#2f8f3f}
+@media (max-width:640px){
+  .sl-bins,.sl-bins.n2{grid-template-columns:1fr}
+  .sl-bin{min-height:0}
+}
+
+/* 時間軸題 */
+.sl-order{display:flex;flex-direction:column;gap:12px}
+.sl-slots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;position:relative}
+.sl-slot{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:62px;padding:4px 8px;border:3px dashed #b59a4b;border-radius:12px;background:#fffdf3}
+.sl-slot.locked{border-style:solid;border-color:#2f8f3f;background:#f2fff0}
+.sl-no{width:36px;height:36px;border-radius:50%;background:#2b2140;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900}
+.sl-slot-body{min-height:46px;display:flex;align-items:center}
+.sl-slot-body .sl-chip{width:100%}
+.sl-when{font-size:16px;font-weight:900;color:#7a4b00;background:#ffe7a3;border:2px solid var(--ink);border-radius:8px;padding:3px 8px;white-space:nowrap}
+.sl-when[hidden]{display:none}
+@media (max-width:640px){
+  .sl-slot{grid-template-columns:34px minmax(0,1fr)}
+  .sl-when{grid-column:2;justify-self:start}
+  .sl-no{width:32px;height:32px;font-size:18px}
+}
+
+/* 因果題 */
+.sl-causes{display:flex;flex-direction:column;gap:10px}
+.sl-cause{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;background:#fff8e6;padding:8px}
+.sl-cause small{display:block;font-size:13px;color:#7a4b00;margin-bottom:2px}
+.sl-cause-c{font-size:17px;line-height:1.4;align-self:center}
+.sl-arrow{align-self:center;font-size:26px;color:#d1352b}
+.sl-cause-e{min-height:56px;border:3px dashed #b59a4b;border-radius:10px;padding:4px 6px;background:#fff}
+.sl-cause-e:empty::after{content:attr(data-empty)}
+.sl-cause-e .sl-chip{background:#e6ffd9;border-color:#2f8f3f;font-size:16px}
+.sl-cause.done{background:#f2fff0}
+@media (max-width:640px){
+  .sl-cause{grid-template-columns:1fr}
+  .sl-arrow{transform:rotate(90deg);justify-self:center;font-size:22px;line-height:1}
+}
+
+/* 史事卡 */
+.sl-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sl-cards.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sl-card{background:#e9e4f5;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.sl-card-top{display:flex;align-items:center;gap:8px}
+.sl-lock{font-size:34px;line-height:1}
+.sl-card-name{font-size:20px;line-height:1.3}
+.sl-card-cnt{font-size:14px;color:#5a4a8a}
+.sl-card-clues{display:flex;flex-direction:column;gap:6px}
+.sl-card-clues .sl-chip{min-height:0;padding:5px 8px;font-size:15px;background:#fffbe0}
+.sl-card-story{margin:2px 0 0;font-size:16px;line-height:1.5;color:#2c2c2c;background:#fff;border-radius:8px;padding:6px 8px}
+.sl-card-story[hidden]{display:none}
+.sl-card.open{background:#fff2c2;animation:slFlip .6s}
+@keyframes slFlip{0%{transform:rotateY(90deg)}100%{transform:none}}
+@media (max-width:640px){
+  .sl-cards,.sl-cards.n4{grid-template-columns:1fr}
+  .sl-card{min-height:0}
+}
+
+/* 史事卡冊 */
+.sl-album-sec{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.sl-album-h{margin:0;font-size:22px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.sl-album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.sl-acard{background:#fff2c2;padding:10px;display:flex;flex-direction:column;gap:6px}
+.sl-acard.lock{background:#d7d2c4;color:#555}
+.sl-acard-top{display:flex;align-items:center;gap:8px;font-size:20px}
+.sl-acard-top span{font-size:34px;line-height:1}
+.sl-acard p{margin:0;font-size:16px;line-height:1.5}
+.sl-speak{align-self:flex-start;min-height:44px;font-size:16px}
+
+/* 視窗 */
+.sl-overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.sl-overlay[hidden]{display:none}
+.sl-modal{background:var(--paper);max-width:640px;width:100%;padding:16px 20px;max-height:90dvh;overflow:auto}
+.sl-modal h3{margin:0 0 8px;font-size:24px}
+.sl-modal p{margin:6px 0;font-size:18px;line-height:1.6}
+.sl-recap{margin:6px 0;padding-left:22px;font-size:17px;line-height:1.55}
+.sl-recap li{margin:2px 0}
+.sl-m-small{font-size:16px !important;color:#6b4a1e}
+.sl-m-small .sl-inline{display:inline}
+.sl-m-small .sl-emoji{display:inline-block;line-height:1;font-size:1.15em;margin-right:.2em}
+.sl-burst{background:#fff1b8;border-radius:8px;padding:4px 10px}
+.sl-m-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.sl-m-btns .px-btn{min-width:150px;min-height:52px}
+.sl-confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.sl-confetti i{position:absolute;top:-20px;width:12px;height:18px;animation:slFall 1.8s ease-in forwards}
+@keyframes slFall{to{transform:translateY(105vh) rotate(540deg)}}
+
+/* 橫式 iPad／桌機：戰鬥列和任務放左邊，工作桌放右邊 */
+@media (min-width:1000px) and (orientation:landscape){
+  #stageScreen{display:none}
+  #stageScreen.active{display:grid;grid-template-columns:330px 1fr;grid-template-rows:auto 1fr;gap:10px;align-items:start}
+  #stageScreen .sl-hud{grid-column:1;grid-row:1;grid-template-columns:1fr}
+  #stageScreen .sl-task{grid-column:1;grid-row:2}
+  #stageScreen .sl-bench{grid-column:2;grid-row:1/3}
+  .sl-foe{flex-wrap:wrap}
+}
+@media (max-width:600px){
+  .sl-hud{grid-template-columns:1fr}
+  .sl-bench{padding:8px}
+  .sl-chip{font-size:16px}
+}
